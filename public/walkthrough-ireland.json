@@ -1,0 +1,3064 @@
+{
+ "mapId": "ireland",
+ "names": [
+  "Isla",
+  "Rory"
+ ],
+ "seed": 5009,
+ "first": 0,
+ "frames": [
+  {
+   "type": "talk",
+   "chapter": "Before the first tile",
+   "title": "What you are about to see",
+   "text": [
+    "Isla (red discs) and Rory (blue squares) play a whole game on the Ireland map. Every move is explained: why it was chosen, what it scored, and which other spaces were considered.",
+    "You can see both players’ tiles and missions here. In a real game you see only your own. Neither of them uses what the other is hiding.",
+    "The highest score at the end wins."
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "Before the first tile",
+   "title": "The map",
+   "text": [
+    "Barley spaces are for food, hills are for energy, and plain green takes either. Walled spaces are settlements. Castles and round towers are never built on: you build beside them.",
+    "With two players, the crossed-out spaces are closed. They still count as land, so they make no coast."
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "Before the first tile",
+   "title": "Missions and towers",
+   "text": [
+    "Eight public missions lie face up: Four around a Castle, Link Four Towers, Four Medium Settlements, Two Food Farms, Four Coast Spaces, Two Medium Settlements, Three Offshore Farms, Three Small Settlements.",
+    "Each round tower has a bonus, dealt at random before the game. Each player can use each tower once."
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "Before the first tile",
+   "title": "The tiles",
+   "text": [
+    "Each player has the same 36 tiles: 12 food, 12 energy and 12 settlements, three each of 1, 2, 3 and 4 houses. Four are set aside at random. Only second-tile towers bring them back. That leaves 32 turns each.",
+    "With four players, everyone first takes out the same nine tiles: three food, three energy and one settlement each of 2, 3 and 4 houses.",
+    "A turn is short: place your tile, score it, then draw the next one. You draw at the end so you can plan while the other player moves."
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "5,8",
+    "handIndex": 0
+   },
+   "title": "Isla places a 4-house settlement beside the Hill of Tara and Dublin Castle",
+   "why": [
+    "Isla gets into this settlement first, with 4 houses of influence and 3 spaces still open.",
+    "Dublin Castle was empty, and one tile is enough to take it.",
+    "The tower adds 3 points on top.",
+    "Another space would score 4 now, but Isla wants a place in this settlement first."
+   ],
+   "what": [
+    "The settlement has 3 empty spaces left, so it does not score yet. Influence so far: Isla 4.",
+    "The +3 tower pays 3 points.",
+    "It is the first tile beside Dublin Castle, so Isla takes the castle."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Settlements",
+     "text": "A walled settlement scores only when all its spaces are full. Until then the houses on each player’s tiles add up as influence."
+    },
+    {
+     "kind": "rule",
+     "title": "Castles",
+     "text": "The first tile beside an empty castle takes it. Each castle you hold at the end of the game is worth 5 points."
+    },
+    {
+     "kind": "strategy",
+     "title": "Points now or points later",
+     "text": "The highest score this turn is not always the best move. Castles, missions and a growing farm pay more by the end."
+    }
+   ],
+   "options": [
+    {
+     "id": "9,1",
+     "mark": "B",
+     "text": "Beside Dunluce Castle and the +3 tower. It scores 4 now and takes Dunluce Castle and uses the +3 tower, but leaves the settlement at A to Rory."
+    },
+    {
+     "id": "1,13",
+     "mark": "C",
+     "text": "Beside Kilkenny Castle and the second-tile tower. It uses the second-tile tower and takes Kilkenny Castle and gains influence in a settlement, but leaves the settlement at A to Rory."
+    }
+   ],
+   "scores": [
+    3,
+    0
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "4,10",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside Dublin Castle and the second-tile tower",
+   "why": [
+    "Isla was holding Dublin Castle. Taking it moves 5 points from one side to the other.",
+    "The tower gives a whole extra tile, which is worth more than most single moves.",
+    "Rory wants a new farm with room to spread."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "Dublin Castle changes hands: the tiles beside it are level at 1, and Rory has more farms, 1 to 0.",
+    "The second-tile tower: Rory turns over one of the tiles set aside at the start and must place it now."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Farms",
+     "text": "A farm tile scores the number of tiles in its farm, counting itself. A farm is your own touching tiles of one kind. Food and energy never mix, and neither do two players’ tiles."
+    },
+    {
+     "kind": "rule",
+     "title": "Blank spaces",
+     "text": "A plain green space takes either kind of farm. Food also goes on barley, and energy also goes on hills. If a farm’s own spaces and the blanks are all full, it may use the other kind’s spaces."
+    },
+    {
+     "kind": "strategy",
+     "title": "A stolen castle counts twice",
+     "text": "You gain 5 and your rival loses 5. With two players that is a swing of 10, more than most farms pay."
+    }
+   ],
+   "options": [
+    {
+     "id": "10,1",
+     "mark": "B",
+     "text": "Beside the +3 tower. It scores 2 now and uses the +3 tower, but leaves Dublin Castle with Isla."
+    },
+    {
+     "id": "-6,16",
+     "mark": "C",
+     "text": "Beside Ross Castle and the second-tile tower. It scores 1 now and uses the second-tile tower and takes Ross Castle, but leaves Dublin Castle with Isla."
+    }
+   ],
+   "scores": [
+    3,
+    1
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "8,2",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside the +3 tower and Belfast Castle",
+   "why": [
+    "Nobody held Belfast Castle, so this tile brings a castle with it.",
+    "The tower adds 3 points on top.",
+    "There is open ground around it, so this can grow into a bigger farm."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "The +3 tower pays 3 points.",
+    "It is the first tile beside Belfast Castle, so Rory takes the castle."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "A second tile",
+     "text": "The second tile scores in full. It can take castles, finish missions and use other towers."
+    },
+    {
+     "kind": "rule",
+     "title": "The +3 towers",
+     "text": "Each pays 3 points the first time you build beside it. Every tower works once for each player, so nobody can take it away from you."
+    },
+    {
+     "kind": "strategy",
+     "title": "Take empty castles early",
+     "text": "An empty castle costs one tile and is worth 5 at the end. A farm holds it better than a settlement: a single rival farm can take a castle from a lone settlement tile, but needs help against a farm."
+    }
+   ],
+   "options": [
+    {
+     "id": "10,1",
+     "mark": "B",
+     "text": "Beside the +3 tower. It scores 2 now and uses the +3 tower, but leaves Belfast Castle empty for Isla."
+    },
+    {
+     "id": "8,0",
+     "mark": "C",
+     "text": "Beside Dunluce Castle and the mission tower. It scores 1 now and takes Dunluce Castle and uses the mission tower, but leaves Belfast Castle empty for Isla."
+    }
+   ],
+   "scores": [
+    3,
+    5
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-5,17",
+    "handIndex": 0
+   },
+   "title": "Isla places a 1-house settlement beside Blarney Castle and the second-tile tower",
+   "why": [
+    "Isla gets into this settlement first, with 1 house of influence and 2 spaces still open.",
+    "The tower gives a whole extra tile, which is worth more than most single moves.",
+    "Blarney Castle was empty, and one tile is enough to take it."
+   ],
+   "what": [
+    "The settlement has 2 empty spaces left, so it does not score yet. Influence so far: Isla 1.",
+    "It is the first tile beside Blarney Castle, so Isla takes the castle.",
+    "The second-tile tower: Isla turns over one of the tiles set aside at the start and must place it now."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "The second-tile tower",
+     "text": "You turn over one of your four set-aside tiles at random and place it at once. It scores like any other tile. You can do this only once a turn."
+    },
+    {
+     "kind": "strategy",
+     "title": "Use big tiles where people compete",
+     "text": "A 3 or 4-house tile usually wins a shared settlement. A 1-house tile is better in a one-space settlement or on a port."
+    }
+   ],
+   "options": [
+    {
+     "id": "9,1",
+     "mark": "B",
+     "text": "Beside Dunluce Castle and the +3 tower. It scores 1 now and takes Dunluce Castle and uses the +3 tower, but leaves the settlement at A to Rory."
+    },
+    {
+     "id": "1,13",
+     "mark": "C",
+     "text": "Beside Kilkenny Castle and the second-tile tower. It uses the second-tile tower and takes Kilkenny Castle and gains influence in a settlement, but leaves the settlement at A to Rory."
+    }
+   ],
+   "scores": [
+    3,
+    5
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "4,9",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Dublin Castle",
+   "why": [
+    "It takes Dublin Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5.",
+    "There is open ground around it, so this can grow into a bigger farm.",
+    "It moves Four around a Castle along: 2 of 4."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "Dublin Castle changes hands: Isla now has 2 tiles beside it to 1."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Taking a castle",
+     "text": "A castle moves as soon as someone else has more tiles beside it than its owner. It can change hands many times."
+    },
+    {
+     "kind": "strategy",
+     "title": "Be first",
+     "text": "The first player gains 2 to 4 points more than everyone after. Work on the missions your farms already fit."
+    }
+   ],
+   "options": [
+    {
+     "id": "10,1",
+     "mark": "B",
+     "text": "Beside the +3 tower. It scores 2 now and uses the +3 tower, but leaves Dublin Castle with Rory."
+    },
+    {
+     "id": "8,0",
+     "mark": "C",
+     "text": "Beside Dunluce Castle and the mission tower. It scores 1 now and takes Dunluce Castle and uses the mission tower, but leaves Dublin Castle with Rory."
+    }
+   ],
+   "scores": [
+    4,
+    5
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-5,16",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside Blarney Castle and the second-tile tower",
+   "why": [
+    "Isla was holding Blarney Castle. Taking it moves 5 points from one side to the other.",
+    "The tower gives a whole extra tile, which is worth more than most single moves."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "Blarney Castle changes hands: the tiles beside it are level at 1, and Rory has more farms, 1 to 0.",
+    "The second-tile tower: Rory turns over one of the tiles set aside at the start and must place it now."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Level at a castle",
+     "text": "When the tiles beside a castle are level, the player with more farms among them takes it. Settlements count as tiles, but they lose this tie."
+    },
+    {
+     "kind": "strategy",
+     "title": "Towers are free extras",
+     "text": "A tower bonus comes on top of the tile’s own points. Early on, a space beside a tower usually beats one that isn’t."
+    }
+   ],
+   "options": [
+    {
+     "id": "6,7",
+     "mark": "B",
+     "text": "Beside the Hill of Tara. It scores 2 now and uses the +3 tower, but leaves Blarney Castle with Isla."
+    },
+    {
+     "id": "-6,16",
+     "mark": "C",
+     "text": "Beside Ross Castle and the second-tile tower. It scores 1 now and uses the second-tile tower and takes Ross Castle, but leaves Blarney Castle with Isla."
+    }
+   ],
+   "scores": [
+    4,
+    6
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "8,1",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside Dunluce Castle and the mission tower",
+   "why": [
+    "Dunluce Castle was empty, and one tile is enough to take it.",
+    "The tower gives a private mission, and only its owner can score it.",
+    "It moves Link Four Towers along: 2 of 4."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "It is the first tile beside Dunluce Castle, so Rory takes the castle.",
+    "The mission tower gives a private mission, Two Energy Farms. It scores at the end of the game."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "The mission tower",
+     "text": "You draw one of the four public missions that were left out. It is yours alone and pays its higher value at the end if you have met it."
+    }
+   ],
+   "options": [
+    {
+     "id": "-6,16",
+     "mark": "B",
+     "text": "Beside Ross Castle and the second-tile tower. It scores 2 now and takes Ross Castle, but leaves Dunluce Castle empty for Isla."
+    },
+    {
+     "id": "-1,10",
+     "mark": "C",
+     "text": "Beside Dunguaire Castle and the 13-point tower. It scores 1 now and takes Dunguaire Castle and counts towards the 13-point towers, but leaves Dunluce Castle empty for Isla."
+    }
+   ],
+   "scores": [
+    4,
+    7
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "2,11",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside the second-tile tower and Kilkenny Castle",
+   "why": [
+    "The tower gives a whole extra tile, which is worth more than most single moves.",
+    "Kilkenny Castle was still free: 5 points at the end if Isla can hold it.",
+    "Isla wants a new farm with room to spread."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "The second-tile tower: Isla turns over one of the tiles set aside at the start and must place it now.",
+    "It is the first tile beside Kilkenny Castle, so Isla takes the castle."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "10,1",
+     "mark": "B",
+     "text": "Beside the +3 tower. It scores 2 now and uses the +3 tower, but misses the second-tile tower."
+    },
+    {
+     "id": "-4,15",
+     "mark": "C",
+     "text": "Beside Blarney Castle. It scores 1 now and takes Blarney Castle from Rory, but misses the second-tile tower."
+    }
+   ],
+   "scores": [
+    5,
+    7
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-3,15",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Blarney Castle",
+   "why": [
+    "It takes Blarney Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "Blarney Castle changes hands: Isla now has 2 tiles beside it to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "10,1",
+     "mark": "B",
+     "text": "Beside the +3 tower. It scores 2 now and uses the +3 tower, but leaves Blarney Castle with Rory."
+    },
+    {
+     "id": "-1,10",
+     "mark": "C",
+     "text": "Beside Dunguaire Castle and the 13-point tower. It scores 1 now and takes Dunguaire Castle and counts towards the 13-point towers, but leaves Blarney Castle with Rory."
+    }
+   ],
+   "scores": [
+    6,
+    7
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-2,10",
+    "handIndex": 0
+   },
+   "title": "Rory places a 1-house settlement beside Dunguaire Castle and the 13-point tower",
+   "why": [
+    "Dunguaire Castle was empty, and one tile is enough to take it.",
+    "Rory gets into this settlement first, with 1 house of influence and 1 space still open.",
+    "It counts towards the 13-point bonus: 1 of 3 towers."
+   ],
+   "what": [
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Rory 1.",
+    "It is the first tile beside Dunguaire Castle, so Rory takes the castle.",
+    "That is 1 of the three 13-point towers."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "The 13-point towers",
+     "text": "There are three. Once you have a tile beside each of them, you score 13. Beside one or two they pay nothing."
+    }
+   ],
+   "options": [
+    {
+     "id": "-6,14",
+     "mark": "B",
+     "text": "Beside the draw-3 tower and Ross Castle. It scores 1 now and takes Ross Castle and uses the draw-3 tower, but leaves Dunguaire Castle empty for Isla."
+    },
+    {
+     "id": "-3,12",
+     "mark": "C",
+     "text": "Beside the 13-point tower and Bunratty Castle. It takes Bunratty Castle and gains influence in a settlement and counts towards the 13-point towers, but leaves Dunguaire Castle empty for Isla."
+    }
+   ],
+   "scores": [
+    6,
+    7
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "7,0",
+    "handIndex": 0
+   },
+   "title": "Isla places a 2-house settlement beside Doe Castle and the mission tower",
+   "why": [
+    "Doe Castle was still free: 5 points at the end if Isla can hold it.",
+    "Isla gets into this settlement first, with 2 houses of influence and 1 space still open.",
+    "The tower gives a private mission, and only its owner can score it.",
+    "Another space would score 5 now, but a castle is worth 5 at the end and may not be free next turn."
+   ],
+   "what": [
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Isla 2.",
+    "It is the first tile beside Doe Castle, so Isla takes the castle.",
+    "The mission tower gives a private mission, Three Large Settlements. It scores at the end of the game."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-2,9",
+     "mark": "B",
+     "text": "Beside Dunguaire Castle. It finishes a settlement for 5, but it pays Rory 3 as well."
+    },
+    {
+     "id": "9,3",
+     "mark": "C",
+     "text": "Beside the +3 tower and Belfast Castle. It gains influence in a settlement and uses the +3 tower, but leaves Doe Castle empty for Rory."
+    }
+   ],
+   "scores": [
+    6,
+    7
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-4,15",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Blarney Castle",
+   "why": [
+    "Isla was holding Blarney Castle. Taking it moves 5 points from one side to the other.",
+    "It moves Four around a Castle along: 2 of 4."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Blarney Castle changes hands: the tiles beside it are level at 2, and Rory has more farms, 2 to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "6,7",
+     "mark": "B",
+     "text": "Beside the Hill of Tara. It scores 2 now and uses the +3 tower, but leaves Blarney Castle with Isla."
+    },
+    {
+     "id": "0,14",
+     "mark": "C",
+     "text": "Beside the second-tile tower and Cahir Castle. It scores 1 now and uses the second-tile tower and takes Cahir Castle, but leaves Blarney Castle with Isla."
+    }
+   ],
+   "scores": [
+    6,
+    8
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "9,3",
+    "handIndex": 0
+   },
+   "title": "Isla places a 1-house settlement beside the +3 tower and Belfast Castle",
+   "why": [
+    "Isla gets into this settlement first, with 1 house of influence and 2 spaces still open.",
+    "The tower adds 3 points on top.",
+    "It helps the private mission Three Large Settlements: 2 of 3.",
+    "Another space would score 8 now, but Isla wants a place in this settlement first."
+   ],
+   "what": [
+    "The settlement has 2 empty spaces left, so it does not score yet. Influence so far: Isla 1.",
+    "The +3 tower pays 3 points.",
+    "Belfast Castle stays with Rory: the tiles are level at 1, but Isla does not have more farms.",
+    "Isla moves into the lead, 9 to 8."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "When everything is level",
+     "text": "If tiles and farms are both level, or you are level on tiles with fewer farms, the castle stays where it is."
+    },
+    {
+     "kind": "strategy",
+     "title": "Keep your missions quiet",
+     "text": "Most missions compare you with the others, and ties pay. Being level is enough, so spend the spare tiles elsewhere."
+    }
+   ],
+   "options": [
+    {
+     "id": "6,1",
+     "mark": "B",
+     "text": "Beside the mission tower and Doe Castle. It finishes a settlement for 8, but leaves the settlement at A to Rory."
+    },
+    {
+     "id": "-3,16",
+     "mark": "C",
+     "text": "Beside Blarney Castle. It takes Blarney Castle from Rory, but leaves the settlement at A to Rory."
+    }
+   ],
+   "scores": [
+    9,
+    8
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-4,13",
+    "handIndex": 0
+   },
+   "title": "Rory places a 1-house settlement beside Bunratty Castle and the draw-3 tower",
+   "why": [
+    "Bunratty Castle was still free: 5 points at the end if Rory can hold it.",
+    "Rory gets into this settlement first, with 1 house of influence and 1 space still open.",
+    "Drawing three tiles next turn gives a real choice instead of whatever turns up.",
+    "Another space would score 8 now, but an empty castle will not wait."
+   ],
+   "what": [
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Rory 1.",
+    "It is the first tile beside Bunratty Castle, so Rory takes the castle.",
+    "The draw-3 tower: Rory will draw three tiles, use one and shuffle the others back."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "The draw-3 towers",
+     "text": "At the end of this turn you draw three tiles. Next turn you use one and shuffle the other two back."
+    }
+   ],
+   "options": [
+    {
+     "id": "-2,9",
+     "mark": "B",
+     "text": "Beside Dunguaire Castle. It finishes a settlement for 8, but leaves Bunratty Castle empty for Isla."
+    },
+    {
+     "id": "1,13",
+     "mark": "C",
+     "text": "Beside Kilkenny Castle and the second-tile tower. It uses the second-tile tower and gains influence in a settlement, but leaves Bunratty Castle empty for Isla."
+    }
+   ],
+   "scores": [
+    9,
+    8
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-3,16",
+    "handIndex": 0
+   },
+   "title": "Isla places a 1-house settlement beside Blarney Castle",
+   "why": [
+    "It takes Blarney Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5.",
+    "It moves Four around a Castle along: 3 of 4.",
+    "Another space would score 8 now, but the castle matters more."
+   ],
+   "what": [
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Isla 2.",
+    "Blarney Castle changes hands: Isla now has 3 tiles beside it to 2."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "6,1",
+     "mark": "B",
+     "text": "Beside the mission tower and Doe Castle. It finishes a settlement for 8, but leaves Blarney Castle with Rory."
+    },
+    {
+     "id": "0,13",
+     "mark": "C",
+     "text": "Beside the ×2 tower and Cahir Castle. It takes Cahir Castle and gains influence in a settlement and counts towards the ×2 towers, but leaves Blarney Castle with Rory."
+    }
+   ],
+   "scores": [
+    9,
+    8
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-4,17",
+    "handIndex": 0
+   },
+   "title": "Rory places a 2-house settlement beside Blarney Castle",
+   "why": [
+    "Rory drew a 2-house settlement and 2 food farms, and can use only one.",
+    "Isla was holding Blarney Castle. Taking it moves 5 points from one side to the other.",
+    "It moves Four around a Castle along: 3 of 4.",
+    "Finishing it pays Isla more, 8 to 5, but Rory could not have won it and takes the points while the space is free.",
+    "Another space would score 8 now, but a swing of 10 is worth more."
+   ],
+   "what": [
+    "That fills the settlement, so it scores now. Influence: Isla 2, Rory 2. Points: 8 to Isla, 5 to Rory.",
+    "The influence is tied, and whoever finishes the settlement loses the tie.",
+    "Blarney Castle changes hands: the tiles beside it are level at 3, and Rory has more farms, 2 to 1.",
+    "Blarney Castle is locked: nobody can take it now."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Ties in a settlement",
+     "text": "Whoever places the last tile loses every tie. Any other tie goes to the tied player who sits first clockwise from them."
+    },
+    {
+     "kind": "rule",
+     "title": "Settlement prizes",
+     "text": "Most influence takes the first prize and second place takes the next. Two spaces pay 5 and 3. Three pay 8 and 5. Ireland’s four-space settlement pays 12, 8 and 5."
+    },
+    {
+     "kind": "strategy",
+     "title": "Count before you finish",
+     "text": "The last tile sets off the scoring for everyone and loses ties. Finish a settlement when you win it. Otherwise make your rival do it."
+    }
+   ],
+   "options": [
+    {
+     "id": "-2,9",
+     "mark": "B",
+     "text": "Beside Dunguaire Castle. It finishes a settlement for 8, but leaves Blarney Castle with Isla."
+    },
+    {
+     "id": "1,13",
+     "mark": "C",
+     "text": "Beside Kilkenny Castle and the second-tile tower. It uses the second-tile tower and gains influence in a settlement, but leaves Blarney Castle with Isla."
+    }
+   ],
+   "scores": [
+    17,
+    13
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "8,4",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Belfast Castle and the 13-point tower",
+   "why": [
+    "It takes Belfast Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5.",
+    "It counts towards the 13-point bonus: 1 of 3 towers.",
+    "It moves Link Four Towers along: 2 of 4."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Belfast Castle changes hands: Isla now has 2 tiles beside it to 1.",
+    "That is 1 of the three 13-point towers."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-2,16",
+     "mark": "B",
+     "text": "South of Cahir Castle. It scores 2 now, but leaves Belfast Castle with Rory."
+    },
+    {
+     "id": "-2,12",
+     "mark": "C",
+     "text": "Beside the 13-point tower and Bunratty Castle. It scores 1 now and takes Bunratty Castle from Rory and counts towards the 13-point towers, but leaves Belfast Castle with Rory."
+    }
+   ],
+   "scores": [
+    18,
+    13
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "7,3",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Belfast Castle",
+   "why": [
+    "Isla was holding Belfast Castle. Taking it moves 5 points from one side to the other.",
+    "The farm still has room, so the next food tile joined to it would score 3."
+   ],
+   "what": [
+    "The food farm is now 2 tiles, so it scores 2.",
+    "Belfast Castle changes hands: the tiles beside it are level at 2, and Rory has more farms, 2 to 1."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Growing a farm",
+     "text": "Every tile you add scores the whole farm again. Building one farm of five pays 1, 2, 3, 4 and 5: that is 15 points. Five separate farms pay 5."
+    },
+    {
+     "kind": "strategy",
+     "title": "Feed one big farm",
+     "text": "The fifth tile of a farm is worth five times the first. Choose a place with room around it and keep coming back."
+    }
+   ],
+   "options": [
+    {
+     "id": "0,14",
+     "mark": "B",
+     "text": "Beside the second-tile tower and Cahir Castle. It scores 1 now and uses the second-tile tower and takes Cahir Castle, but leaves Belfast Castle with Isla."
+    },
+    {
+     "id": "5,0",
+     "mark": "C",
+     "text": "Beside Doe Castle. It scores 1 now and takes Doe Castle from Isla, but leaves Belfast Castle with Isla."
+    }
+   ],
+   "scores": [
+    18,
+    15
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-2,12",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside the 13-point tower and Bunratty Castle",
+   "why": [
+    "It takes Bunratty Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5.",
+    "It counts towards the 13-point bonus: 2 of 3 towers."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "That is 2 of the three 13-point towers.",
+    "Bunratty Castle changes hands: the tiles beside it are level at 1, and Isla has more farms, 1 to 0."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-2,14",
+     "mark": "B",
+     "text": "Beside Cahir Castle and the ×2 tower. It scores 2 now and takes Cahir Castle and counts towards the ×2 towers, but leaves Bunratty Castle with Rory."
+    },
+    {
+     "id": "-1,10",
+     "mark": "C",
+     "text": "Beside Dunguaire Castle and the 13-point tower. It scores 1 now and takes Dunguaire Castle from Rory and counts towards the 13-point towers, but leaves Bunratty Castle with Rory."
+    }
+   ],
+   "scores": [
+    19,
+    15
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "0,14",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside the second-tile tower and Cahir Castle",
+   "why": [
+    "The tower gives a whole extra tile, which is worth more than most single moves.",
+    "Cahir Castle was still free: 5 points at the end if Rory can hold it."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "The second-tile tower: Rory turns over one of the tiles set aside at the start and must place it now.",
+    "It is the first tile beside Cahir Castle, so Rory takes the castle."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-6,16",
+     "mark": "B",
+     "text": "Beside Ross Castle and the second-tile tower. It scores 2 now and takes Ross Castle, but misses the second-tile tower."
+    },
+    {
+     "id": "5,1",
+     "mark": "C",
+     "text": "Beside Doe Castle. It scores 1 now and takes Doe Castle from Isla, but misses the second-tile tower."
+    }
+   ],
+   "scores": [
+    19,
+    16
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "5,1",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside Doe Castle",
+   "why": [
+    "It takes Doe Castle from Isla. That is worth 10: Rory gains 5 and Isla loses 5."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "Doe Castle changes hands: the tiles beside it are level at 1, and Rory has more farms, 1 to 0."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-6,16",
+     "mark": "B",
+     "text": "Beside Ross Castle and the second-tile tower. It scores 2 now and takes Ross Castle, but leaves Doe Castle with Isla."
+    },
+    {
+     "id": "-1,12",
+     "mark": "C",
+     "text": "Beside Birr Castle and the ×2 tower. It scores 1 now and takes Birr Castle and counts towards the ×2 towers, but leaves Doe Castle with Isla."
+    }
+   ],
+   "scores": [
+    19,
+    17
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "6,1",
+    "handIndex": 0
+   },
+   "title": "Isla places a 4-house settlement beside the mission tower and Doe Castle",
+   "why": [
+    "Rory was holding Doe Castle. Taking it moves 5 points from one side to the other.",
+    "Isla is alone here, so finishing it collects all 8 points before Rory can join in.",
+    "It moves Two Medium Settlements along: 1 of 2."
+   ],
+   "what": [
+    "That fills the settlement, so it scores now. Influence: Isla 6. Points: 8 to Isla.",
+    "Nobody else is here, so one player collects every prize.",
+    "Doe Castle changes hands: Isla now has 2 tiles beside it to 1."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Alone in a settlement",
+     "text": "If there are fewer players than prizes, the leader also takes the prizes nobody claims."
+    }
+   ],
+   "options": [
+    {
+     "id": "-1,7",
+     "mark": "B",
+     "text": "Beside the 13-point tower. It scores 4 now and counts towards the 13-point towers, but leaves Doe Castle with Rory."
+    },
+    {
+     "id": "-6,14",
+     "mark": "C",
+     "text": "Beside the draw-3 tower and Ross Castle. It scores 4 now and takes Ross Castle and uses the draw-3 tower, but leaves Doe Castle with Rory."
+    }
+   ],
+   "scores": [
+    27,
+    17
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "5,0",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Doe Castle",
+   "why": [
+    "It takes Doe Castle from Isla. That is worth 10: Rory gains 5 and Isla loses 5.",
+    "Another space would score 3 now, but moving a castle across the table is worth more."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Doe Castle changes hands: the tiles beside it are level at 2, and Rory has more farms, 2 to 0.",
+    "Doe Castle is locked: nobody can take it now."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Locked castles",
+     "text": "The lock is a help from this table, not a rule. It appears when the empty spaces beside a castle can no longer change its owner."
+    }
+   ],
+   "options": [
+    {
+     "id": "7,4",
+     "mark": "B",
+     "text": "Beside Belfast Castle. It scores 3 now, but leaves Doe Castle with Isla."
+    },
+    {
+     "id": "-4,14",
+     "mark": "C",
+     "text": "Beside Bunratty Castle. It scores 2 now and takes Bunratty Castle from Isla, but leaves Doe Castle with Isla."
+    }
+   ],
+   "scores": [
+    27,
+    18
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "7,4",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Belfast Castle",
+   "why": [
+    "Rory was holding Belfast Castle. Taking it moves 5 points from one side to the other.",
+    "The farm still has room, so the next food tile joined to it would score 3."
+   ],
+   "what": [
+    "The food farm is now 2 tiles, so it scores 2.",
+    "Belfast Castle changes hands: Isla now has 3 tiles beside it to 2.",
+    "Belfast Castle is locked: nobody can take it now."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-2,8",
+     "mark": "B",
+     "text": "Beside the 13-point tower. It scores 1 now and counts towards the 13-point towers, but leaves Belfast Castle with Rory."
+    },
+    {
+     "id": "-1,8",
+     "mark": "C",
+     "text": "Beside the ×2 tower and Dunguaire Castle. It scores 1 now and takes Dunguaire Castle from Rory and counts towards the ×2 towers, but leaves Belfast Castle with Rory."
+    }
+   ],
+   "scores": [
+    29,
+    18
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-4,14",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Bunratty Castle",
+   "why": [
+    "It takes Bunratty Castle from Isla. That is worth 10: Rory gains 5 and Isla loses 5."
+   ],
+   "what": [
+    "The food farm is now 2 tiles, so it scores 2.",
+    "Bunratty Castle changes hands: Rory now has 2 tiles beside it to 1.",
+    "Bunratty Castle is locked: nobody can take it now."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "6,4",
+     "mark": "B",
+     "text": "South-west of Belfast Castle. It scores 3 now, but leaves Bunratty Castle with Isla."
+    },
+    {
+     "id": "-5,15",
+     "mark": "C",
+     "text": "Beside Ross Castle. It scores 2 now and takes Ross Castle, but leaves Bunratty Castle with Isla."
+    }
+   ],
+   "scores": [
+    29,
+    20
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,7",
+    "handIndex": 0
+   },
+   "title": "Isla places a 3-house settlement beside the 13-point tower",
+   "why": [
+    "This is the last of the three 13-point towers.",
+    "It moves Three Small Settlements along: 1 of 3.",
+    "Another space would score 5 now, but the tower bonus is worth more."
+   ],
+   "what": [
+    "A one-space settlement scores its houses at once: 3 points.",
+    "That is a tile beside all three 13-point towers: 13 points."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "One-space settlements",
+     "text": "A settlement with a single space scores its houses straight away."
+    }
+   ],
+   "options": [
+    {
+     "id": "-2,9",
+     "mark": "B",
+     "text": "Beside Dunguaire Castle. It finishes a settlement for 5, but it pays Rory 3 as well."
+    },
+    {
+     "id": "-6,14",
+     "mark": "C",
+     "text": "Beside the draw-3 tower and Ross Castle. It scores 3 now and takes Ross Castle and uses the draw-3 tower, but misses the 13-point tower."
+    }
+   ],
+   "scores": [
+    45,
+    20
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-3,12",
+    "handIndex": 0
+   },
+   "title": "Rory places a 4-house settlement beside the 13-point tower and Bunratty Castle",
+   "why": [
+    "Rory is alone here, so finishing it collects all 8 points before Isla can join in.",
+    "It moves Link Four Towers along: 3 of 4.",
+    "It moves Two Medium Settlements along: 1 of 2."
+   ],
+   "what": [
+    "That fills the settlement, so it scores now. Influence: Rory 5. Points: 8 to Rory.",
+    "Nobody else is here, so one player collects every prize."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "9,4",
+     "mark": "B",
+     "text": "Beside the 13-point tower. It gains influence in a settlement and counts towards the 13-point towers, but leaves the settlement at A open."
+    },
+    {
+     "id": "1,10",
+     "mark": "C",
+     "text": "Beside Birr Castle. It takes Birr Castle and gains influence in a settlement, but leaves the settlement at A open."
+    }
+   ],
+   "scores": [
+    45,
+    28
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "0,9",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside the ×2 tower and Dunguaire Castle",
+   "why": [
+    "Rory was holding Dunguaire Castle. Taking it moves 5 points from one side to the other.",
+    "It is a first step towards the ×2 marker."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "That is one of the two ×2 towers. Both are needed for the marker.",
+    "Dunguaire Castle changes hands: the tiles beside it are level at 1, and Isla has more farms, 1 to 0."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "The ×2 towers",
+     "text": "There are two. Once you have a tile beside both, you place your ×2 marker on a public mission you have not completed."
+    }
+   ],
+   "options": [
+    {
+     "id": "-1,12",
+     "mark": "B",
+     "text": "Beside Birr Castle and the ×2 tower. It scores 2 now and takes Birr Castle and counts towards the ×2 towers, but leaves Dunguaire Castle with Rory."
+    },
+    {
+     "id": "2,13",
+     "mark": "C",
+     "text": "Beside Kilkenny Castle and the second-tile tower. It scores 1 now and uses the second-tile tower, but leaves Dunguaire Castle with Rory."
+    }
+   ],
+   "scores": [
+    46,
+    28
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,10",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside Dunguaire Castle and the 13-point tower",
+   "why": [
+    "It takes Dunguaire Castle from Isla. That is worth 10: Rory gains 5 and Isla loses 5.",
+    "Another space would score 3 now, but moving a castle across the table is worth more."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "Dunguaire Castle changes hands: Rory now has 2 tiles beside it to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "4,1",
+     "mark": "B",
+     "text": "North of Donegal Castle. It scores 3 now, but leaves Dunguaire Castle with Isla."
+    },
+    {
+     "id": "4,2",
+     "mark": "C",
+     "text": "Beside Donegal Castle. It scores 2 now and takes Donegal Castle, but leaves Dunguaire Castle with Isla."
+    }
+   ],
+   "scores": [
+    46,
+    29
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-6,14",
+    "handIndex": 0
+   },
+   "title": "Isla places a 3-house settlement beside the draw-3 tower and Ross Castle",
+   "why": [
+    "Nobody held Ross Castle, so this tile brings a castle with it.",
+    "Drawing three tiles next turn gives a real choice instead of whatever turns up.",
+    "It moves Three Small Settlements along: 2 of 3.",
+    "Another space would score 5 now, but an empty castle will not wait."
+   ],
+   "what": [
+    "A one-space settlement scores its houses at once: 3 points.",
+    "The draw-3 tower: Isla will draw three tiles, use one and shuffle the others back.",
+    "It is the first tile beside Ross Castle, so Isla takes the castle."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-2,9",
+     "mark": "B",
+     "text": "Beside Dunguaire Castle. It finishes a settlement for 5, but it pays Rory 3 as well."
+    },
+    {
+     "id": "1,13",
+     "mark": "C",
+     "text": "Beside Kilkenny Castle and the second-tile tower. It uses the second-tile tower and gains influence in a settlement, but leaves Ross Castle empty for Rory."
+    }
+   ],
+   "scores": [
+    49,
+    29
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-2,9",
+    "handIndex": 0
+   },
+   "title": "Rory places a 4-house settlement beside Dunguaire Castle",
+   "why": [
+    "Rory is alone here, so finishing it collects all 8 points before Isla can join in.",
+    "It completes Two Medium Settlements for 8.",
+    "It moves Four Coast Spaces along: 2 of 4."
+   ],
+   "what": [
+    "That fills the settlement, so it scores now. Influence: Rory 5. Points: 8 to Rory.",
+    "Nobody else is here, so one player collects every prize.",
+    "Dunguaire Castle is locked: nobody can take it now.",
+    "Two Medium Settlements is complete: 8 points, the higher value, for getting there first."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Public missions",
+     "text": "Eight missions lie face up in Ireland. They are checked right after your tile scores. The first player to complete one takes the higher value."
+    },
+    {
+     "kind": "strategy",
+     "title": "One tile, several rewards",
+     "text": "The best moves score a farm, touch a castle and finish a mission together. Look for spaces that do two jobs."
+    }
+   ],
+   "options": [
+    {
+     "id": "9,4",
+     "mark": "B",
+     "text": "Beside the 13-point tower. It gains influence in a settlement and counts towards the 13-point towers, but leaves the settlement at A open."
+    },
+    {
+     "id": "1,10",
+     "mark": "C",
+     "text": "Beside Birr Castle. It takes Birr Castle and gains influence in a settlement, but leaves the settlement at A open."
+    }
+   ],
+   "scores": [
+    49,
+    45
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,12",
+    "handIndex": 1
+   },
+   "title": "Isla places an energy farm beside Birr Castle and the ×2 tower",
+   "why": [
+    "Isla drew 2 food farms and an energy farm, and can use only one.",
+    "Birr Castle was still free: 5 points at the end if Isla can hold it.",
+    "This is the second ×2 tower, so the marker is earned.",
+    "The farm still has room, so the next energy tile joined to it would score 3."
+   ],
+   "what": [
+    "The energy farm is now 2 tiles, so it scores 2.",
+    "It is the first tile beside Birr Castle, so Isla takes the castle.",
+    "That is both ×2 towers, which earns the doubling marker."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "6,4",
+     "mark": "B",
+     "text": "South-west of Belfast Castle. The food farm scores 3 now, but leaves Birr Castle empty for Rory."
+    },
+    {
+     "id": "-2,14",
+     "mark": "C",
+     "text": "Beside Cahir Castle and the ×2 tower. It scores 2 now and counts towards the ×2 towers, but leaves Birr Castle empty for Rory."
+    }
+   ],
+   "scores": [
+    51,
+    45
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "mark",
+    "missionId": "castle-4"
+   },
+   "title": "Isla places the ×2 marker on Four around a Castle",
+   "why": [
+    "Isla is at 3 of 4 there, and doubling turns 8 into 16. The marker belongs on a mission that is both likely and well paid.",
+    "Three Small Settlements was the next choice, at 2 of 3."
+   ],
+   "what": [
+    "The ×2 marker goes on Four around a Castle. It stays there for the rest of the game."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "The ×2 marker",
+     "text": "The marked mission pays you double when you complete it with a later tile. The marker cannot move, and it never doubles a mission already scored."
+    }
+   ],
+   "options": [],
+   "scores": [
+    51,
+    45
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "9,4",
+    "handIndex": 0
+   },
+   "title": "Rory places a 3-house settlement beside the 13-point tower",
+   "why": [
+    "Rory leads this settlement 3 to 1, with 1 space still open.",
+    "It counts towards the 13-point bonus: 2 of 3 towers.",
+    "Another space would score 3 now, but this settlement can pay more once it fills."
+   ],
+   "what": [
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Isla 1, Rory 3.",
+    "That is 2 of the three 13-point towers."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "2,5",
+     "mark": "B",
+     "text": "Beside the second-tile tower. It scores 3 now and uses the second-tile tower, but leaves the settlement at A to Isla."
+    },
+    {
+     "id": "9,1",
+     "mark": "C",
+     "text": "Beside Dunluce Castle and the +3 tower. It scores 3 now, but leaves the settlement at A to Isla."
+    }
+   ],
+   "scores": [
+    51,
+    45
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "2,13",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Kilkenny Castle and the second-tile tower",
+   "why": [
+    "The tower gives a whole extra tile, which is worth more than most single moves.",
+    "It makes Kilkenny Castle safer: 2 to 0, with 3 spaces left beside it.",
+    "Another space would score 3 now, but the tower bonus is worth more."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "The second-tile tower: Isla turns over one of the tiles set aside at the start and must place it now."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "6,4",
+     "mark": "B",
+     "text": "South-west of Belfast Castle. It scores 3 now, but misses the second-tile tower."
+    },
+    {
+     "id": "2,3",
+     "mark": "C",
+     "text": "Beside Donegal Castle. It scores 1 now and takes Donegal Castle, but misses the second-tile tower."
+    }
+   ],
+   "scores": [
+    52,
+    45
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "3,2",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Donegal Castle",
+   "why": [
+    "Nobody held Donegal Castle, so this tile brings a castle with it.",
+    "Another space would score 3 now, but an empty castle will not wait."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "It is the first tile beside Donegal Castle, so Isla takes the castle."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-1,11",
+     "mark": "B",
+     "text": "Beside Birr Castle and the 13-point tower. It scores 3 now, but leaves Donegal Castle empty for Rory."
+    },
+    {
+     "id": "-2,16",
+     "mark": "C",
+     "text": "South of Cahir Castle. It scores 2 now, but leaves Donegal Castle empty for Rory."
+    }
+   ],
+   "scores": [
+    53,
+    45
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,6",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside the 13-point tower",
+   "why": [
+    "This is the last of the three 13-point towers.",
+    "Another space would score 3 now, but the tower bonus is worth more."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "That is a tile beside all three 13-point towers: 13 points.",
+    "Rory moves into the lead, 59 to 53."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "4,1",
+     "mark": "B",
+     "text": "North of Donegal Castle. It scores 3 now, but misses the 13-point tower."
+    },
+    {
+     "id": "-6,16",
+     "mark": "C",
+     "text": "Beside Ross Castle and the second-tile tower. It scores 2 now and takes Ross Castle from Isla, but misses the 13-point tower."
+    }
+   ],
+   "scores": [
+    53,
+    59
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "1,6",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside the second-tile tower",
+   "why": [
+    "The tower gives a whole extra tile, which is worth more than most single moves.",
+    "Another space would score 3 now, but the tower bonus is worth more."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "The second-tile tower: Isla turns over one of the tiles set aside at the start and must place it now."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "4,1",
+     "mark": "B",
+     "text": "North of Donegal Castle. It scores 3 now, but misses the second-tile tower."
+    },
+    {
+     "id": "-2,16",
+     "mark": "C",
+     "text": "South of Cahir Castle. It scores 2 now, but misses the second-tile tower."
+    }
+   ],
+   "scores": [
+    54,
+    59
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "9,1",
+    "handIndex": 0
+   },
+   "title": "Isla places a 2-house settlement beside Dunluce Castle and the +3 tower",
+   "why": [
+    "It completes Three Small Settlements for 6.",
+    "It closes in on Dunluce Castle: Rory has 1 tile there and Isla has 1.",
+    "Another space would score 5 now, but completing the mission is worth more."
+   ],
+   "what": [
+    "A one-space settlement scores its houses at once: 2 points.",
+    "Dunluce Castle stays with Rory: the tiles are level at 1, but Isla does not have more farms.",
+    "Three Small Settlements is complete: 6 points, the higher value, for getting there first.",
+    "Isla moves into the lead, 62 to 59."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "10,2",
+     "mark": "B",
+     "text": "Beside the +3 tower. It finishes a settlement for 5, but it pays Rory 8 as well."
+    },
+    {
+     "id": "1,10",
+     "mark": "C",
+     "text": "Beside Birr Castle. It gains influence in a settlement, but does not complete Three Small Settlements."
+    }
+   ],
+   "scores": [
+    62,
+    59
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-6,16",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside Ross Castle and the second-tile tower",
+   "why": [
+    "Isla was holding Ross Castle. Taking it moves 5 points from one side to the other.",
+    "The farm still has room, so the next energy tile joined to it would score 3."
+   ],
+   "what": [
+    "The energy farm is now 2 tiles, so it scores 2.",
+    "Ross Castle changes hands: the tiles beside it are level at 1, and Rory has more farms, 1 to 0."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-1,5",
+     "mark": "B",
+     "text": "South-west of Donegal Castle. It scores 3 now, but leaves Ross Castle with Isla."
+    },
+    {
+     "id": "-7,16",
+     "mark": "C",
+     "text": "Beside Ross Castle. It scores 1 now and takes Ross Castle from Isla, but that is 1 fewer."
+    }
+   ],
+   "scores": [
+    62,
+    61
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "8,0",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Dunluce Castle and the mission tower",
+   "why": [
+    "It takes Dunluce Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5.",
+    "It moves Four Coast Spaces along: 2 of 4.",
+    "Another space would score 3 now, but moving a castle across the table is worth more."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Dunluce Castle changes hands: Isla now has 2 tiles beside it to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "6,4",
+     "mark": "B",
+     "text": "South-west of Belfast Castle. It scores 3 now, but leaves Dunluce Castle with Rory."
+    },
+    {
+     "id": "-5,14",
+     "mark": "C",
+     "text": "Beside the draw-3 tower and Ross Castle. It scores 1 now and takes Ross Castle from Rory, but leaves Dunluce Castle with Rory."
+    }
+   ],
+   "scores": [
+    63,
+    61
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "6,6",
+    "handIndex": 0
+   },
+   "title": "Rory places a 3-house settlement beside the Hill of Tara",
+   "why": [
+    "Rory gets into this settlement first, with 3 houses of influence and 1 space still open.",
+    "The tower adds 3 points on top.",
+    "It moves Four Medium Settlements along: 3 of 4.",
+    "Another space would score 8 now, but this settlement can pay more once it fills."
+   ],
+   "what": [
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Rory 3.",
+    "The +3 tower pays 3 points.",
+    "Rory moves into the lead, 64 to 63."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "10,2",
+     "mark": "B",
+     "text": "Beside the +3 tower. It finishes a settlement for 8, but it pays Isla 5 as well."
+    },
+    {
+     "id": "2,5",
+     "mark": "C",
+     "text": "Beside the second-tile tower. It scores 3 now and uses the second-tile tower, but leaves the settlement at A to Isla."
+    }
+   ],
+   "scores": [
+    63,
+    64
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-7,16",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Ross Castle",
+   "why": [
+    "It takes Ross Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5.",
+    "Another space would score 3 now, but a swing of 10 is worth more."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "Ross Castle changes hands: Isla now has 2 tiles beside it to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-1,11",
+     "mark": "B",
+     "text": "Beside Birr Castle and the 13-point tower. It scores 3 now, but leaves Ross Castle with Rory."
+    },
+    {
+     "id": "3,6",
+     "mark": "C",
+     "text": "Beside the draw-3 tower. It scores 1 now and uses the draw-3 tower, but leaves Ross Castle with Rory."
+    }
+   ],
+   "scores": [
+    64,
+    64
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-5,14",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside the draw-3 tower and Ross Castle",
+   "why": [
+    "Isla was holding Ross Castle. Taking it moves 5 points from one side to the other.",
+    "3 points is the best score on the board this turn.",
+    "It moves Two Food Farms along: 1 of 2."
+   ],
+   "what": [
+    "The food farm is now 3 tiles, so it scores 3.",
+    "Ross Castle changes hands: the tiles beside it are level at 2, and Rory has more farms, 2 to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "10,0",
+     "mark": "B",
+     "text": "Beside Dunluce Castle. It scores 1 now and takes Dunluce Castle from Isla, but leaves Ross Castle with Isla."
+    },
+    {
+     "id": "-1,8",
+     "mark": "C",
+     "text": "Beside the ×2 tower and Dunguaire Castle. It scores 1 now and completes Four around a Castle and counts towards the ×2 towers, but leaves Ross Castle with Isla."
+    }
+   ],
+   "scores": [
+    64,
+    67
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-5,15",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Ross Castle",
+   "why": [
+    "It takes Ross Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5.",
+    "It also blocks Rory, who could have scored 4 here.",
+    "Another space would score 3 now, but the castle matters more."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Ross Castle changes hands: Isla now has 3 tiles beside it to 2.",
+    "Ross Castle is locked: nobody can take it now."
+   ],
+   "notes": [
+    {
+     "kind": "strategy",
+     "title": "The space your rival wants",
+     "text": "A space that would score a lot for your rival is worth more than its points to you. Taking it costs them that score."
+    }
+   ],
+   "options": [
+    {
+     "id": "6,4",
+     "mark": "B",
+     "text": "South-west of Belfast Castle. It scores 3 now, but leaves Ross Castle with Rory."
+    },
+    {
+     "id": "0,7",
+     "mark": "C",
+     "text": "Beside the ×2 tower. It scores 1 now, but leaves Ross Castle with Rory."
+    }
+   ],
+   "scores": [
+    65,
+    67
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "0,13",
+    "handIndex": 0
+   },
+   "title": "Rory places a 4-house settlement beside the ×2 tower and Cahir Castle",
+   "why": [
+    "It completes Four Medium Settlements for 8.",
+    "Rory gets into this settlement first, with 4 houses of influence and 1 space still open.",
+    "It is a first step towards the ×2 marker.",
+    "Another space would score 8 now, but completing the mission is worth more."
+   ],
+   "what": [
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Rory 4.",
+    "That is one of the two ×2 towers. Both are needed for the marker.",
+    "Four Medium Settlements is complete: 8 points, the higher value, for getting there first."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "7,6",
+     "mark": "B",
+     "text": "Beside the 13-point tower. It finishes a settlement for 8, but does not complete Four Medium Settlements."
+    },
+    {
+     "id": "2,5",
+     "mark": "C",
+     "text": "Beside the second-tile tower. It scores 4 now and uses the second-tile tower, but does not complete Four Medium Settlements."
+    }
+   ],
+   "scores": [
+    65,
+    75
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,11",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Birr Castle and the 13-point tower",
+   "why": [
+    "No other space scores more this turn: 3 points.",
+    "It makes Birr Castle safer: 2 to 0, with 4 spaces left beside it.",
+    "The farm still has room, so the next energy tile joined to it would score 4."
+   ],
+   "what": [
+    "The energy farm is now 3 tiles, so it scores 3."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "3,6",
+     "mark": "B",
+     "text": "Beside the draw-3 tower. It scores 1 now and uses the draw-3 tower, but that is 2 fewer."
+    },
+    {
+     "id": "4,2",
+     "mark": "C",
+     "text": "Beside Donegal Castle. It scores 2 now, but that is 1 fewer."
+    }
+   ],
+   "scores": [
+    68,
+    75
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "10,0",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Dunluce Castle",
+   "why": [
+    "Isla was holding Dunluce Castle. Taking it moves 5 points from one side to the other.",
+    "Another space would score 3 now, but the castle matters more."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Dunluce Castle changes hands: the tiles beside it are level at 2, and Rory has more farms, 2 to 1.",
+    "Dunluce Castle is locked: nobody can take it now."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "6,4",
+     "mark": "B",
+     "text": "South-west of Belfast Castle. It scores 3 now and completes Two Food Farms, but leaves Dunluce Castle with Isla."
+    },
+    {
+     "id": "-1,8",
+     "mark": "C",
+     "text": "Beside the ×2 tower and Dunguaire Castle. It scores 1 now and completes Four around a Castle and counts towards the ×2 towers, but leaves Dunluce Castle with Isla."
+    }
+   ],
+   "scores": [
+    68,
+    76
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "0,10",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Birr Castle",
+   "why": [
+    "No other space scores more this turn: 5 points.",
+    "It moves Link Four Towers along: 3 of 4.",
+    "The farm still has room, so the next energy tile joined to it would score 6."
+   ],
+   "what": [
+    "It joins energy farms of 1 and 3 into one farm of 5 tiles, so it scores 5.",
+    "Birr Castle is locked: nobody can take it now."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Joining farms",
+     "text": "One tile can connect two farms. It scores the full size of the joined farm."
+    }
+   ],
+   "options": [
+    {
+     "id": "0,12",
+     "mark": "B",
+     "text": "Beside Birr Castle and the ×2 tower. It scores 4 now, but does less for Link Four Towers."
+    },
+    {
+     "id": "4,1",
+     "mark": "C",
+     "text": "North of Donegal Castle. It scores 3 now, but that is 2 fewer."
+    }
+   ],
+   "scores": [
+    73,
+    76
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,8",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside the ×2 tower and Dunguaire Castle",
+   "why": [
+    "It completes Four around a Castle for 8.",
+    "This is the second ×2 tower, so the marker is earned.",
+    "Another space would score 3 now, but completing the mission is worth more."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "That is both ×2 towers, which earns the doubling marker.",
+    "Four around a Castle is complete: 8 points, the higher value, for getting there first."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "6,4",
+     "mark": "B",
+     "text": "South-west of Belfast Castle. It scores 3 now and completes Two Food Farms, but does not complete Four around a Castle."
+    },
+    {
+     "id": "0,5",
+     "mark": "C",
+     "text": "Beside the second-tile tower. It scores 1 now and uses the second-tile tower, but does not complete Four around a Castle."
+    }
+   ],
+   "scores": [
+    73,
+    85
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "mark",
+    "missionId": "link-towers"
+   },
+   "title": "Rory places the ×2 marker on Link Four Towers",
+   "why": [
+    "Rory is at 3 of 4 there, and doubling turns 12 into 24. The marker belongs on a mission that is both likely and well paid.",
+    "Two Food Farms was the next choice, at 1 of 2."
+   ],
+   "what": [
+    "The ×2 marker goes on Link Four Towers. It stays there for the rest of the game."
+   ],
+   "notes": [],
+   "options": [],
+   "scores": [
+    73,
+    85
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "0,12",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Birr Castle and the ×2 tower",
+   "why": [
+    "It completes Four around a Castle for 10.",
+    "Another space would score 3 now, but completing the mission is worth more."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Four around a Castle is complete: 5 doubled to 10 points, the lower value, because someone was first."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Second to a mission",
+     "text": "Everyone else can still complete the same mission once, for the lower value."
+    }
+   ],
+   "options": [
+    {
+     "id": "6,4",
+     "mark": "B",
+     "text": "South-west of Belfast Castle. It scores 3 now, but does not complete Four around a Castle."
+    },
+    {
+     "id": "5,4",
+     "mark": "C",
+     "text": "Beside the draw-3 tower. It scores 1 now and uses the draw-3 tower, but does not complete Four around a Castle."
+    }
+   ],
+   "scores": [
+    84,
+    85
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-3,11",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside the 13-point tower",
+   "why": [
+    "It completes Link Four Towers for 24.",
+    "It moves Four Coast Spaces along: 3 of 4.",
+    "Another space would score 3 now, but completing the mission is worth more."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "Link Four Towers is complete: 12 doubled to 24 points, the higher value, for getting there first."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-7,17",
+     "mark": "B",
+     "text": "Beside the second-tile tower. It scores 3 now, but does not complete Link Four Towers."
+    },
+    {
+     "id": "4,2",
+     "mark": "C",
+     "text": "Beside Donegal Castle. It scores 2 now, but does not complete Link Four Towers."
+    }
+   ],
+   "scores": [
+    84,
+    110
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "1,12",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Kilkenny Castle",
+   "why": [
+    "It completes Link Four Towers for 8.",
+    "3 points is the best score on the board this turn.",
+    "It moves Two Food Farms along: 1 of 2."
+   ],
+   "what": [
+    "It joins food farms of 1 and 1 into one farm of 3 tiles, so it scores 3.",
+    "Kilkenny Castle is locked: nobody can take it now.",
+    "Link Four Towers is complete: 8 points, the lower value, because someone was first."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "6,4",
+     "mark": "B",
+     "text": "South-west of Belfast Castle. It scores 3 now, but does not complete Link Four Towers."
+    },
+    {
+     "id": "5,4",
+     "mark": "C",
+     "text": "Beside the draw-3 tower. It scores 1 now and uses the draw-3 tower, but does not complete Link Four Towers."
+    }
+   ],
+   "scores": [
+    95,
+    110
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "6,8",
+    "handIndex": 0
+   },
+   "title": "Rory places a 3-house settlement beside Dublin Castle",
+   "why": [
+    "Rory is behind here, 3 to 4, but second place pays too.",
+    "It closes in on Dublin Castle: Isla has 2 tiles there and Rory has 2.",
+    "Another space would score 8 now, but Rory wants a place in this settlement first."
+   ],
+   "what": [
+    "The settlement has 2 empty spaces left, so it does not score yet. Influence so far: Isla 4, Rory 3.",
+    "Dublin Castle stays with Isla: the tiles are level at 2, but Rory does not have more farms."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "7,6",
+     "mark": "B",
+     "text": "Beside the 13-point tower. It finishes a settlement for 8, but leaves the settlement at A to Isla."
+    },
+    {
+     "id": "2,5",
+     "mark": "C",
+     "text": "Beside the second-tile tower. It scores 3 now and uses the second-tile tower, but leaves the settlement at A to Isla."
+    }
+   ],
+   "scores": [
+    95,
+    110
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "1,9",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm north of Birr Castle",
+   "why": [
+    "6 points is the best score on the board this turn."
+   ],
+   "what": [
+    "The energy farm is now 6 tiles, so it scores 6."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "4,1",
+     "mark": "B",
+     "text": "North of Donegal Castle. It scores 3 now, but that is 3 fewer."
+    },
+    {
+     "id": "3,6",
+     "mark": "C",
+     "text": "Beside the draw-3 tower. It scores 1 now and uses the draw-3 tower, but that is 5 fewer."
+    }
+   ],
+   "scores": [
+    101,
+    110
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "6,9",
+    "handIndex": 0
+   },
+   "title": "Rory places a 2-house settlement beside Dublin Castle",
+   "why": [
+    "It takes Dublin Castle from Isla. That is worth 10: Rory gains 5 and Isla loses 5.",
+    "Rory leads this settlement 5 to 4, with 1 space still open.",
+    "Another space would score 8 now, but the castle matters more."
+   ],
+   "what": [
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Isla 4, Rory 5.",
+    "Dublin Castle changes hands: Rory now has 3 tiles beside it to 2.",
+    "Dublin Castle is locked: nobody can take it now."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "7,6",
+     "mark": "B",
+     "text": "Beside the 13-point tower. It finishes a settlement for 8, but leaves Dublin Castle with Isla."
+    },
+    {
+     "id": "2,5",
+     "mark": "C",
+     "text": "Beside the second-tile tower. It scores 2 now and uses the second-tile tower, but leaves Dublin Castle with Isla."
+    }
+   ],
+   "scores": [
+    101,
+    110
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "6,4",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm south-west of Belfast Castle",
+   "why": [
+    "It completes Two Food Farms for 8."
+   ],
+   "what": [
+    "The food farm is now 3 tiles, so it scores 3.",
+    "Two Food Farms is complete: 8 points, the higher value, for getting there first.",
+    "Isla moves into the lead, 112 to 110."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "2,10",
+     "mark": "B",
+     "text": "North-east of Birr Castle. It scores 4 now, but does not complete Two Food Farms."
+    },
+    {
+     "id": "5,4",
+     "mark": "C",
+     "text": "Beside the draw-3 tower. It scores 1 now and uses the draw-3 tower, but does not complete Two Food Farms."
+    }
+   ],
+   "scores": [
+    112,
+    110
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-4,12",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside the draw-3 tower",
+   "why": [
+    "It completes Four Coast Spaces for 8."
+   ],
+   "what": [
+    "The energy farm is now 2 tiles, so it scores 2.",
+    "Four Coast Spaces is complete: 8 points, the higher value, for getting there first.",
+    "Rory moves into the lead, 120 to 112."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-7,17",
+     "mark": "B",
+     "text": "Beside the second-tile tower. It scores 3 now, but does not complete Four Coast Spaces."
+    },
+    {
+     "id": "4,2",
+     "mark": "C",
+     "text": "Beside Donegal Castle. It scores 2 now, but does not complete Four Coast Spaces."
+    }
+   ],
+   "scores": [
+    112,
+    120
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "5,10",
+    "handIndex": 0
+   },
+   "title": "Isla places a 3-house settlement beside Dublin Castle",
+   "why": [
+    "Isla has the most influence, so finishing it now secures 17 against Rory’s 8."
+   ],
+   "what": [
+    "That fills the settlement, so it scores now. Influence: Isla 7, Rory 5. Points: 17 to Isla, 8 to Rory.",
+    "Dublin Castle stays with Rory: the tiles are level at 3, but Isla does not have more farms.",
+    "Isla moves into the lead, 129 to 128."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "1,10",
+     "mark": "B",
+     "text": "Beside Birr Castle. It gains influence in a settlement, but leaves the settlement at A open."
+    },
+    {
+     "id": "2,5",
+     "mark": "C",
+     "text": "Beside the second-tile tower. It scores 3 now, but leaves the settlement at A open."
+    }
+   ],
+   "scores": [
+    129,
+    128
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "0,5",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside the second-tile tower",
+   "why": [
+    "The tower gives a whole extra tile, which is worth more than most single moves.",
+    "Another space would score 3 now, but the tower bonus is worth more."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "The second-tile tower: Rory turns over one of the tiles set aside at the start and must place it now."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "10,1",
+     "mark": "B",
+     "text": "Beside the +3 tower. It scores 3 now, but misses the second-tile tower."
+    },
+    {
+     "id": "0,7",
+     "mark": "C",
+     "text": "Beside the ×2 tower. It scores 2 now, but misses the second-tile tower."
+    }
+   ],
+   "scores": [
+    129,
+    129
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "7,6",
+    "handIndex": 0
+   },
+   "title": "Rory places a 1-house settlement beside the 13-point tower",
+   "why": [
+    "Rory is alone here, so finishing it collects all 8 points before Isla can join in."
+   ],
+   "what": [
+    "That fills the settlement, so it scores now. Influence: Rory 4. Points: 8 to Rory.",
+    "Nobody else is here, so one player collects every prize.",
+    "Rory moves into the lead, 137 to 129."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "1,10",
+     "mark": "B",
+     "text": "Beside Birr Castle. It gains influence in a settlement, but leaves the settlement at A open."
+    },
+    {
+     "id": "2,5",
+     "mark": "C",
+     "text": "Beside the second-tile tower. It scores 1 now, but leaves the settlement at A open."
+    }
+   ],
+   "scores": [
+    129,
+    137
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "5,4",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside the draw-3 tower",
+   "why": [
+    "No other space scores more this turn: 4 points.",
+    "Drawing three tiles next turn gives a real choice instead of whatever turns up."
+   ],
+   "what": [
+    "The food farm is now 4 tiles, so it scores 4.",
+    "The draw-3 tower: Isla will draw three tiles, use one and shuffle the others back."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "10,1",
+     "mark": "B",
+     "text": "Beside the +3 tower. It scores 2 now, but that is 2 fewer."
+    },
+    {
+     "id": "2,3",
+     "mark": "C",
+     "text": "Beside Donegal Castle. It scores 1 now, but that is 3 fewer."
+    }
+   ],
+   "scores": [
+    133,
+    137
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-7,17",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside the second-tile tower",
+   "why": [
+    "3 points is the best score on the board this turn.",
+    "It helps the private mission Two Energy Farms: 1 of 2."
+   ],
+   "what": [
+    "The energy farm is now 3 tiles, so it scores 3."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "4,4",
+     "mark": "B",
+     "text": "Beside the draw-3 tower. It scores 1 now and uses the draw-3 tower, but that is 2 fewer."
+    },
+    {
+     "id": "4,2",
+     "mark": "C",
+     "text": "Beside Donegal Castle. It scores 2 now, but that is 1 fewer."
+    }
+   ],
+   "scores": [
+    133,
+    140
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "2,9",
+    "handIndex": 2
+   },
+   "title": "Isla places an energy farm north-east of Birr Castle",
+   "why": [
+    "Isla drew a 4-house settlement, a food farm and an energy farm, and can use only one.",
+    "It scores 7 and gives Rory nothing."
+   ],
+   "what": [
+    "The energy farm is now 7 tiles, so it scores 7."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "10,2",
+     "mark": "B",
+     "text": "Beside the +3 tower. The 4-house settlement finishes a settlement for 8, but it pays Rory 5 as well."
+    },
+    {
+     "id": "4,4",
+     "mark": "C",
+     "text": "Beside the draw-3 tower. The food farm scores 5 now, but that is 2 fewer."
+    }
+   ],
+   "scores": [
+    140,
+    140
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-8,18",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm south of Ross Castle",
+   "why": [
+    "5 points is the best score on the board this turn."
+   ],
+   "what": [
+    "The energy farm is now 4 tiles, so it scores 4, plus 1 for the offshore farm."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Offshore farms",
+     "text": "The +1 on Ireland’s coast is an offshore farm space. It pays 1 extra point when you build there."
+    }
+   ],
+   "options": [
+    {
+     "id": "4,4",
+     "mark": "B",
+     "text": "Beside the draw-3 tower. It scores 1 now and uses the draw-3 tower, but that is 4 fewer."
+    },
+    {
+     "id": "-7,18",
+     "mark": "C",
+     "text": "Beside the second-tile tower. It scores 4 now, but adds up to a little less."
+    }
+   ],
+   "scores": [
+    140,
+    145
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "1,10",
+    "handIndex": 0
+   },
+   "title": "Isla places a 2-house settlement beside Birr Castle",
+   "why": [
+    "Isla gets into this settlement first, with 2 houses of influence and 1 space still open.",
+    "Another space would score 5 now, but Isla wants a place in this settlement first."
+   ],
+   "what": [
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Isla 2."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "10,2",
+     "mark": "B",
+     "text": "Beside the +3 tower. It finishes a settlement for 5, but it pays Rory 8 as well."
+    },
+    {
+     "id": "2,5",
+     "mark": "C",
+     "text": "Beside the second-tile tower. It scores 2 now, but leaves the settlement at A to Rory."
+    }
+   ],
+   "scores": [
+    140,
+    145
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,5",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm south-west of Donegal Castle",
+   "why": [
+    "3 points is the best score on the board this turn.",
+    "It moves Three Offshore Farms along: 2 of 3."
+   ],
+   "what": [
+    "The food farm is now 2 tiles, so it scores 2, plus 1 for the offshore farm."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "4,4",
+     "mark": "B",
+     "text": "Beside the draw-3 tower. It scores 1 now and uses the draw-3 tower, but that is 2 fewer."
+    },
+    {
+     "id": "6,7",
+     "mark": "C",
+     "text": "Beside the Hill of Tara. It scores 2 now, but that is 1 fewer."
+    }
+   ],
+   "scores": [
+    140,
+    148
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "4,4",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside the draw-3 tower",
+   "why": [
+    "No other space scores more this turn: 5 points."
+   ],
+   "what": [
+    "The food farm is now 5 tiles, so it scores 5."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "2,10",
+     "mark": "B",
+     "text": "North-east of Birr Castle. It scores 4 now, but adds up to a little less."
+    },
+    {
+     "id": "10,1",
+     "mark": "C",
+     "text": "Beside the +3 tower. It scores 2 now, but that is 3 fewer."
+    }
+   ],
+   "scores": [
+    145,
+    148
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "10,1",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside the +3 tower",
+   "why": [
+    "It completes Three Offshore Farms for 8.",
+    "3 points is the best score on the board this turn."
+   ],
+   "what": [
+    "The food farm is now 2 tiles, so it scores 2, plus 1 for the offshore farm.",
+    "Three Offshore Farms is complete: 8 points, the higher value, for getting there first."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "6,7",
+     "mark": "B",
+     "text": "Beside the Hill of Tara. It scores 2 now and completes Three Offshore Farms, but that is 1 fewer."
+    },
+    {
+     "id": "3,5",
+     "mark": "C",
+     "text": "Beside the draw-3 tower. It scores 1 now and uses the draw-3 tower, but does not complete Three Offshore Farms."
+    }
+   ],
+   "scores": [
+    145,
+    159
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "1,11",
+    "handIndex": 0
+   },
+   "title": "Isla places a 4-house settlement beside Birr Castle",
+   "why": [
+    "Isla is alone here, so finishing it collects all 8 points before Rory can join in.",
+    "It completes Two Medium Settlements for 5."
+   ],
+   "what": [
+    "That fills the settlement, so it scores now. Influence: Isla 6. Points: 8 to Isla.",
+    "Nobody else is here, so one player collects every prize.",
+    "Two Medium Settlements is complete: 5 points, the lower value, because someone was first."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "2,5",
+     "mark": "B",
+     "text": "Beside the second-tile tower. It scores 4 now, but leaves the settlement at A open."
+    }
+   ],
+   "scores": [
+    158,
+    159
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "1,13",
+    "handIndex": 0
+   },
+   "title": "Rory places a 2-house settlement beside Kilkenny Castle and the second-tile tower",
+   "why": [
+    "Rory is alone here, so finishing it collects all 8 points before Isla can join in."
+   ],
+   "what": [
+    "That fills the settlement, so it scores now. Influence: Rory 6. Points: 8 to Rory.",
+    "Nobody else is here, so one player collects every prize.",
+    "Kilkenny Castle stays with Isla, 3 to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "2,5",
+     "mark": "B",
+     "text": "Beside the second-tile tower. It scores 2 now, but leaves the settlement at A open."
+    }
+   ],
+   "scores": [
+    158,
+    167
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "4,3",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Donegal Castle",
+   "why": [
+    "No other space scores more this turn: 6 points.",
+    "It makes Donegal Castle safer: 2 to 0, with 3 spaces left beside it."
+   ],
+   "what": [
+    "The food farm is now 6 tiles, so it scores 6."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "2,10",
+     "mark": "B",
+     "text": "North-east of Birr Castle. It scores 4 now, but that is 2 fewer."
+    },
+    {
+     "id": "-7,18",
+     "mark": "C",
+     "text": "Beside the second-tile tower. It scores 1 now, but that is 5 fewer."
+    }
+   ],
+   "scores": [
+    164,
+    167
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-2,6",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside the 13-point tower",
+   "why": [
+    "It completes Two Food Farms for 5.",
+    "3 points is the best score on the board this turn."
+   ],
+   "what": [
+    "The food farm is now 3 tiles, so it scores 3.",
+    "Two Food Farms is complete: 5 points, the lower value, because someone was first.",
+    "That was the last tile. Now the end-of-game points are added."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "3,5",
+     "mark": "B",
+     "text": "Beside the draw-3 tower. It scores 1 now and uses the draw-3 tower, but does not complete Two Food Farms."
+    },
+    {
+     "id": "3,9",
+     "mark": "C",
+     "text": "South-west of the Hill of Tara. It scores 1 now, but does not complete Two Food Farms."
+    }
+   ],
+   "scores": [
+    164,
+    175
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "Final scoring",
+   "title": "Unfinished settlements",
+   "text": [
+    "A settlement that was never filled pays no prizes. Each tile in one scores its houses instead.",
+    "1 settlement with tiles in it was left open. Isla gets 1 and Rory gets 3.",
+    "Score: Isla 165, Rory 178."
+   ],
+   "scores": [
+    165,
+    178
+   ],
+   "over": true
+  },
+  {
+   "type": "talk",
+   "chapter": "Final scoring",
+   "title": "Castles",
+   "text": [
+    "Each castle pays 5. Isla holds 5 for 25, and Rory holds 7 for 35.",
+    "Score: Isla 190, Rory 213."
+   ],
+   "scores": [
+    190,
+    213
+   ],
+   "over": true
+  },
+  {
+   "type": "talk",
+   "chapter": "Final scoring",
+   "title": "Private missions",
+   "text": [
+    "Isla, Three Large Settlements: 2 of 3, no points.",
+    "Rory, Two Energy Farms: 1 of 2, no points.",
+    "Score: Isla 190, Rory 213."
+   ],
+   "scores": [
+    190,
+    213
+   ],
+   "over": true
+  },
+  {
+   "type": "talk",
+   "chapter": "Final scoring",
+   "title": "Rory wins, 213 to 190",
+   "text": [
+    "If the leaders are level, the one who holds Blarney Castle wins. If none of them does, the player with the most tiles beside the Hill of Tara wins, even from behind. If that is level too, the win is shared."
+   ],
+   "scores": [
+    190,
+    213
+   ],
+   "over": true
+  },
+  {
+   "type": "talk",
+   "chapter": "Final scoring",
+   "title": "Where the points came from",
+   "text": [
+    "Farms: Isla 59, Rory 42.",
+    "Castles: Isla 25, Rory 35.",
+    "Everything else, mostly settlements, missions and towers: Isla 106, Rory 136."
+   ],
+   "scores": [
+    190,
+    213
+   ],
+   "over": true
+  },
+  {
+   "type": "talk",
+   "chapter": "Final scoring",
+   "title": "Rules this game did not need",
+   "text": [
+    "Two of them in one turn. If the second tile touches another second-tile tower, that tower does nothing and is used up for you.",
+    "When a farm has nowhere to go. If every space of a farm’s own kind and every blank is full, that farm may go on the other kind’s spaces. This is rare."
+   ],
+   "scores": [
+    190,
+    213
+   ],
+   "over": true
+  },
+  {
+   "type": "talk",
+   "chapter": "Final scoring",
+   "title": "More strategy",
+   "text": [
+    "Lead by two. A lead of one tile can vanish in a single move, because a rival who draws level with more farms takes the castle. A lead of two is much safer."
+   ],
+   "scores": [
+    190,
+    213
+   ],
+   "over": true
+  },
+  {
+   "type": "talk",
+   "chapter": "Final scoring",
+   "title": "What to remember",
+   "text": [
+    "Grow one or two big farms instead of many small ones.",
+    "Look for spaces that do two jobs: a farm that also touches a castle, a cathedral or a tower.",
+    "Taking a castle from a rival counts twice. Lead by two where you want to keep one.",
+    "Use big settlement tiles where you compete, and small ones where you are alone.",
+    "Before you finish a settlement, count the influence. You lose ties.",
+    "Check the public missions every turn, and be first where your farms already fit."
+   ],
+   "scores": [
+    190,
+    213
+   ],
+   "over": true
+  }
+ ]
+}

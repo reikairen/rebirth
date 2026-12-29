@@ -8,7 +8,7 @@
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
-    "test": "node --test test/rules.test.js test/rooms.test.js",
+    "test": "node --test test/rules.test.js test/rooms.test.js test/learn.test.js",
     "smoke": "node tools/smoke.js"
   },
   "dependencies": {

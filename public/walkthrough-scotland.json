@@ -1,0 +1,2810 @@
+{
+ "mapId": "scotland",
+ "names": [
+  "Isla",
+  "Rory"
+ ],
+ "seed": 5004,
+ "first": 0,
+ "frames": [
+  {
+   "type": "talk",
+   "chapter": "Before the first tile",
+   "title": "What you are about to see",
+   "text": [
+    "Isla (red discs) and Rory (blue squares) play a whole game on the Scotland map. Every move is explained: why it was chosen, what it scored, and which other spaces were considered.",
+    "You can see both players’ tiles and missions here. In a real game you see only your own. Neither of them uses what the other is hiding.",
+    "The highest score at the end wins."
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "Before the first tile",
+   "title": "The map",
+   "text": [
+    "Barley spaces are for food, hills are for energy, and plain green takes either. Walled spaces are settlements. Castles and cathedrals are never built on: you build beside them.",
+    "With two players, the crossed-out spaces are closed. They still count as land, so they make no coast."
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "Before the first tile",
+   "title": "The tiles",
+   "text": [
+    "Each player has the same 36 tiles: 12 food, 12 energy and 12 settlements, three each of 1, 2, 3 and 4 houses. Two are set aside at random and stay out of the game. That leaves 34 turns each.",
+    "With four players, everyone first takes out the same nine tiles: three food, three energy and one settlement each of 2, 3 and 4 houses.",
+    "A turn is short: place your tile, score it, then draw the next one. You draw at the end so you can plan while the other player moves."
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,8",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Invergarry Castle and Oban Cathedral",
+   "why": [
+    "Invergarry Castle was empty, and one tile is enough to take it.",
+    "A first visit to Oban Cathedral is worth a card: 3 points for certain, or 5 with a condition.",
+    "There is open ground around it, so this can grow into a bigger farm."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "It is the first tile beside Invergarry Castle, so Isla takes the castle.",
+    "First visit to Oban Cathedral: Isla draws a secret mission, Cathedral Bonus."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Farms",
+     "text": "A farm tile scores the number of tiles in its farm, counting itself. A farm is your own touching tiles of one kind. Food and energy never mix, and neither do two players’ tiles."
+    },
+    {
+     "kind": "rule",
+     "title": "Castles",
+     "text": "The first tile beside an empty castle takes it. Each castle you hold at the end of the game is worth 5 points."
+    },
+    {
+     "kind": "strategy",
+     "title": "Take empty castles early",
+     "text": "An empty castle costs one tile and is worth 5 at the end. A farm holds it better than a settlement: a single rival farm can take a castle from a lone settlement tile, but needs help against a farm."
+    }
+   ],
+   "options": [
+    {
+     "id": "0,11",
+     "mark": "B",
+     "text": "Beside Stirling Castle and Perth Cathedral. It scores 1 now and takes Stirling Castle and draws a mission at Perth Cathedral, but leaves Invergarry Castle empty for Rory."
+    },
+    {
+     "id": "0,13",
+     "mark": "C",
+     "text": "Beside Edinburgh Cathedral and Neidpath Castle. It scores 1 now and takes Neidpath Castle and draws a mission at Edinburgh Cathedral, but leaves Invergarry Castle empty for Rory."
+    }
+   ],
+   "scores": [
+    1,
+    0
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "1,5",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Inverness Cathedral and Eilean Donan Castle",
+   "why": [
+    "Eilean Donan Castle was still free: 5 points at the end if Rory can hold it.",
+    "Rory has not visited Inverness Cathedral yet, so this also draws a mission.",
+    "Rory wants a new farm with room to spread."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "First visit to Inverness Cathedral: Rory draws a secret mission, Inverness Cathedral.",
+    "It is the first tile beside Eilean Donan Castle, so Rory takes the castle."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Cathedrals",
+     "text": "The first time you build beside a cathedral you draw a secret mission. It scores at the end if you have the most of what it asks. A tie for most still pays. Having none never does."
+    },
+    {
+     "kind": "strategy",
+     "title": "Visit cathedrals early",
+     "text": "A mission drawn early can guide the whole game. One drawn late has to be met by what is already on the board."
+    }
+   ],
+   "options": [
+    {
+     "id": "6,5",
+     "mark": "B",
+     "text": "Beside Elgin Cathedral and Aberdeen Castle. It scores 1 now and takes Aberdeen Castle and draws a mission at Elgin Cathedral, but leaves Eilean Donan Castle empty for Isla."
+    },
+    {
+     "id": "-2,16",
+     "mark": "C",
+     "text": "Beside Dumfries Cathedral and Caerlaverock Castle. It scores 1 now and takes Caerlaverock Castle and draws a mission at Dumfries Cathedral, but leaves Eilean Donan Castle empty for Isla."
+    }
+   ],
+   "scores": [
+    1,
+    1
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "3,5",
+    "handIndex": 0
+   },
+   "title": "Isla places a 1-house settlement beside Inverness Castle and Inverness Cathedral",
+   "why": [
+    "Isla gets into this settlement first, with 1 house of influence and 2 spaces still open.",
+    "Nobody held Inverness Castle, so this tile brings a castle with it.",
+    "A first visit to Inverness Cathedral is worth a card: 3 points for certain, or 5 with a condition.",
+    "Another space would score 2 now, but Isla wants a place in this settlement first."
+   ],
+   "what": [
+    "The settlement has 2 empty spaces left, so it does not score yet. Influence so far: Isla 1.",
+    "It is the first tile beside Inverness Castle, so Isla takes the castle.",
+    "First visit to Inverness Cathedral: Isla draws a secret mission, Medium Settlements Ownership."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Settlements",
+     "text": "A walled settlement scores only when all its spaces are full. Until then the houses on each player’s tiles add up as influence."
+    },
+    {
+     "kind": "strategy",
+     "title": "Points now or points later",
+     "text": "The highest score this turn is not always the best move. Castles, missions and a growing farm pay more by the end."
+    }
+   ],
+   "options": [
+    {
+     "id": "-2,7",
+     "mark": "B",
+     "text": "Beside Armadale Castle. It scores 2 now and takes Armadale Castle, but leaves the settlement at A to Rory."
+    },
+    {
+     "id": "5,4",
+     "mark": "C",
+     "text": "Beside Elgin Cathedral and Inverness Castle. It takes Inverness Castle and draws a mission at Elgin Cathedral and gains influence in a settlement, but leaves the settlement at A to Rory."
+    }
+   ],
+   "scores": [
+    1,
+    1
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "0,11",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside Stirling Castle and Perth Cathedral",
+   "why": [
+    "Stirling Castle was empty, and one tile is enough to take it.",
+    "Rory has not visited Perth Cathedral yet, so this also draws a mission.",
+    "Rory wants a new farm with room to spread."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "It is the first tile beside Stirling Castle, so Rory takes the castle.",
+    "First visit to Perth Cathedral: Rory draws a secret mission, Eilean Donan Castle."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "0,13",
+     "mark": "B",
+     "text": "Beside Edinburgh Cathedral and Neidpath Castle. It scores 1 now and takes Neidpath Castle and draws a mission at Edinburgh Cathedral, but leaves Stirling Castle empty for Isla."
+    },
+    {
+     "id": "-2,12",
+     "mark": "C",
+     "text": "Beside Inveraray Castle and Glasgow Cathedral. It scores 1 now and takes Inveraray Castle and draws a mission at Glasgow Cathedral, but leaves Stirling Castle empty for Isla."
+    }
+   ],
+   "scores": [
+    1,
+    2
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "6,5",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Elgin Cathedral and Aberdeen Castle",
+   "why": [
+    "Aberdeen Castle was still free: 5 points at the end if Isla can hold it.",
+    "A first visit to Elgin Cathedral is worth a card: 3 points for certain, or 5 with a condition.",
+    "There is open ground around it, so this can grow into a bigger farm."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "First visit to Elgin Cathedral: Isla draws a secret mission, Medium Settlements Presence.",
+    "It is the first tile beside Aberdeen Castle, so Isla takes the castle."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-2,16",
+     "mark": "B",
+     "text": "Beside Dumfries Cathedral and Caerlaverock Castle. It scores 1 now and takes Caerlaverock Castle and draws a mission at Dumfries Cathedral, but leaves Aberdeen Castle empty for Rory."
+    },
+    {
+     "id": "1,9",
+     "mark": "C",
+     "text": "Beside Blair Castle and Perth Cathedral. It scores 1 now and takes Blair Castle and draws a mission at Perth Cathedral, but leaves Aberdeen Castle empty for Rory."
+    }
+   ],
+   "scores": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "2,13",
+    "handIndex": 0
+   },
+   "title": "Rory places a 2-house settlement beside Edinburgh Castle and Edinburgh Cathedral",
+   "why": [
+    "Rory gets into this settlement first, with 2 houses of influence and 2 spaces still open.",
+    "Nobody held Edinburgh Castle, so this tile brings a castle with it.",
+    "Rory has not visited Edinburgh Cathedral yet, so this also draws a mission.",
+    "Another space would score 3 now, but this settlement can pay more once it fills."
+   ],
+   "what": [
+    "The settlement has 2 empty spaces left, so it does not score yet. Influence so far: Rory 2.",
+    "It is the first tile beside Edinburgh Castle, so Rory takes the castle.",
+    "First visit to Edinburgh Cathedral: Rory draws a secret mission, Most Castles."
+   ],
+   "notes": [
+    {
+     "kind": "strategy",
+     "title": "Use big tiles where people compete",
+     "text": "A 3 or 4-house tile usually wins a shared settlement. A 1-house tile is better in a one-space settlement or on a port."
+    }
+   ],
+   "options": [
+    {
+     "id": "-2,7",
+     "mark": "B",
+     "text": "Beside Armadale Castle. It scores 3 now and takes Armadale Castle, but leaves the settlement at A to Isla."
+    },
+    {
+     "id": "-2,9",
+     "mark": "C",
+     "text": "Beside Oban Cathedral and Duart Castle. It takes Duart Castle and draws a mission at Oban Cathedral and gains influence in a settlement, but leaves the settlement at A to Isla."
+    }
+   ],
+   "scores": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,17",
+    "handIndex": 0
+   },
+   "title": "Isla places a 4-house settlement beside Dumfries Cathedral and Caerlaverock Castle",
+   "why": [
+    "Caerlaverock Castle was empty, and one tile is enough to take it.",
+    "Isla gets into this settlement first, with 4 houses of influence and 1 space still open.",
+    "A first visit to Dumfries Cathedral is worth a card: 3 points for certain, or 5 with a condition.",
+    "Another space would score 5 now, but a castle is worth 5 at the end and may not be free next turn."
+   ],
+   "what": [
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Isla 4.",
+    "First visit to Dumfries Cathedral: Isla draws a secret mission, Most Ports.",
+    "It is the first tile beside Caerlaverock Castle, so Isla takes the castle."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "The border",
+     "text": "Five spaces touch England. One mission counts them. The castle on the border is not one of them."
+    },
+    {
+     "kind": "strategy",
+     "title": "Keep your missions quiet",
+     "text": "Most missions compare you with the others, and ties pay. Being level is enough, so spend the spare tiles elsewhere."
+    }
+   ],
+   "options": [
+    {
+     "id": "-2,7",
+     "mark": "B",
+     "text": "Beside Armadale Castle. It scores 5 now and takes Armadale Castle, but leaves Caerlaverock Castle empty for Rory."
+    },
+    {
+     "id": "-2,14",
+     "mark": "C",
+     "text": "Beside Glasgow Cathedral and Culzean Castle. It gains influence in a settlement and takes Culzean Castle and draws a mission at Glasgow Cathedral, but leaves Caerlaverock Castle empty for Rory."
+    }
+   ],
+   "scores": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-2,14",
+    "handIndex": 0
+   },
+   "title": "Rory places a 3-house settlement beside Glasgow Cathedral and Culzean Castle",
+   "why": [
+    "Rory gets into this settlement first, with 3 houses of influence and 2 spaces still open.",
+    "Culzean Castle was still free: 5 points at the end if Rory can hold it.",
+    "Rory has not visited Glasgow Cathedral yet, so this also draws a mission.",
+    "Another space would score 4 now, but this settlement can pay more once it fills."
+   ],
+   "what": [
+    "The settlement has 2 empty spaces left, so it does not score yet. Influence so far: Rory 3.",
+    "First visit to Glasgow Cathedral: Rory draws a secret mission, Cathedral Bonus.",
+    "It is the first tile beside Culzean Castle, so Rory takes the castle."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Cathedral Bonus",
+     "text": "Seven of the 32 cards simply pay 3 points. The other 25 pay 5, but only if you meet their condition."
+    }
+   ],
+   "options": [
+    {
+     "id": "-2,7",
+     "mark": "B",
+     "text": "Beside Armadale Castle. It scores 4 now and takes Armadale Castle, but leaves the settlement at A to Isla."
+    },
+    {
+     "id": "-2,9",
+     "mark": "C",
+     "text": "Beside Oban Cathedral and Duart Castle. It takes Duart Castle and gains influence in a settlement and draws a mission at Oban Cathedral, but leaves the settlement at A to Isla."
+    }
+   ],
+   "scores": [
+    2,
+    2
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-3,14",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Glasgow Cathedral and Culzean Castle",
+   "why": [
+    "It takes Culzean Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5.",
+    "A first visit to Glasgow Cathedral is worth a card: 3 points for certain, or 5 with a condition."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "First visit to Glasgow Cathedral: Isla draws a secret mission, Most Cathedrals.",
+    "Culzean Castle changes hands: the tiles beside it are level at 1, and Isla has more farms, 1 to 0."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Blank spaces",
+     "text": "A plain green space takes either kind of farm. Food also goes on barley, and energy also goes on hills. If a farm’s own spaces and the blanks are all full, it may use the other kind’s spaces."
+    },
+    {
+     "kind": "rule",
+     "title": "Taking a castle",
+     "text": "A castle moves as soon as someone else has more tiles beside it than its owner. It can change hands many times."
+    },
+    {
+     "kind": "strategy",
+     "title": "A stolen castle counts twice",
+     "text": "You gain 5 and your rival loses 5. With two players that is a swing of 10, more than most farms pay."
+    }
+   ],
+   "options": [
+    {
+     "id": "-2,8",
+     "mark": "B",
+     "text": "Beside Duart Castle. It scores 2 now and takes Duart Castle, but leaves Culzean Castle with Rory."
+    },
+    {
+     "id": "-2,12",
+     "mark": "C",
+     "text": "Beside Inveraray Castle and Glasgow Cathedral. It scores 1 now and takes Inveraray Castle and draws a mission at Glasgow Cathedral, but leaves Culzean Castle with Rory."
+    }
+   ],
+   "scores": [
+    3,
+    2
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-2,16",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside Dumfries Cathedral and Caerlaverock Castle",
+   "why": [
+    "Isla was holding Caerlaverock Castle. Taking it moves 5 points from one side to the other.",
+    "Rory has not visited Dumfries Cathedral yet, so this also draws a mission.",
+    "It helps the secret mission Most Castles: 4 against 4."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "First visit to Dumfries Cathedral: Rory draws a secret mission, Cathedral Bonus.",
+    "Caerlaverock Castle changes hands: the tiles beside it are level at 1, and Rory has more farms, 1 to 0."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Level at a castle",
+     "text": "When the tiles beside a castle are level, the player with more farms among them takes it. Settlements count as tiles, but they lose this tie."
+    }
+   ],
+   "options": [
+    {
+     "id": "-1,11",
+     "mark": "B",
+     "text": "Beside Inveraray Castle. It scores 2 now and takes Inveraray Castle, but leaves Caerlaverock Castle with Isla."
+    },
+    {
+     "id": "-2,15",
+     "mark": "C",
+     "text": "Beside Culzean Castle. It scores 1 now and takes Culzean Castle from Isla, but leaves Caerlaverock Castle with Isla."
+    }
+   ],
+   "scores": [
+    3,
+    3
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "2,12",
+    "handIndex": 0
+   },
+   "title": "Isla places a 4-house settlement beside Edinburgh Cathedral",
+   "why": [
+    "Isla leads this settlement 4 to 2, with 1 space still open.",
+    "A first visit to Edinburgh Cathedral is worth a card: 3 points for certain, or 5 with a condition.",
+    "It helps the secret mission Most Ports: 1 against 0.",
+    "Another space would score 8 now, but Isla wants a place in this settlement first."
+   ],
+   "what": [
+    "The port scores 1 at once.",
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Isla 4, Rory 2.",
+    "First visit to Edinburgh Cathedral: Isla draws a secret mission, Inveraray Castle."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Ports",
+     "text": "The +1 is a port. It pays 1 extra point the moment you build there, whatever happens to the settlement later."
+    }
+   ],
+   "options": [
+    {
+     "id": "0,17",
+     "mark": "B",
+     "text": "Beside Hermitage Castle. It finishes a settlement for 8 and takes Hermitage Castle, but leaves the settlement at A to Rory."
+    },
+    {
+     "id": "2,9",
+     "mark": "C",
+     "text": "Beside Blair Castle and Perth Cathedral. It scores 4 now and takes Blair Castle and draws a mission at Perth Cathedral, but leaves the settlement at A to Rory."
+    }
+   ],
+   "scores": [
+    4,
+    3
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-2,15",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside Culzean Castle",
+   "why": [
+    "Isla was holding Culzean Castle. Taking it moves 5 points from one side to the other.",
+    "It helps the secret mission Most Castles: 5 against 3.",
+    "The farm still has room, so the next energy tile joined to it would score 3."
+   ],
+   "what": [
+    "The energy farm is now 2 tiles, so it scores 2.",
+    "Culzean Castle changes hands: Rory now has 2 tiles beside it to 1.",
+    "Rory moves into the lead, 5 to 4."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Growing a farm",
+     "text": "Every tile you add scores the whole farm again. Building one farm of five pays 1, 2, 3, 4 and 5: that is 15 points. Five separate farms pay 5."
+    },
+    {
+     "kind": "strategy",
+     "title": "Feed one big farm",
+     "text": "The fifth tile of a farm is worth five times the first. Choose a place with room around it and keep coming back."
+    }
+   ],
+   "options": [
+    {
+     "id": "4,6",
+     "mark": "B",
+     "text": "Beside Inverness Castle. It scores 1 now and takes Inverness Castle from Isla, but leaves Culzean Castle with Isla."
+    },
+    {
+     "id": "-1,11",
+     "mark": "C",
+     "text": "Beside Inveraray Castle. It scores 2 now and takes Inveraray Castle, but leaves Culzean Castle with Isla."
+    }
+   ],
+   "scores": [
+    4,
+    5
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-3,18",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Caerlaverock Castle",
+   "why": [
+    "It takes Caerlaverock Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "Caerlaverock Castle changes hands: Isla now has 2 tiles beside it to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-2,8",
+     "mark": "B",
+     "text": "Beside Duart Castle. It scores 2 now and takes Duart Castle, but leaves Caerlaverock Castle with Rory."
+    },
+    {
+     "id": "1,9",
+     "mark": "C",
+     "text": "Beside Blair Castle and Perth Cathedral. It scores 1 now and takes Blair Castle and draws a mission at Perth Cathedral, but leaves Caerlaverock Castle with Rory."
+    }
+   ],
+   "scores": [
+    5,
+    5
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,14",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside Neidpath Castle",
+   "why": [
+    "Neidpath Castle was still free: 5 points at the end if Rory can hold it.",
+    "3 points is the best score on the board this turn.",
+    "The farm still has room, so the next energy tile joined to it would score 4."
+   ],
+   "what": [
+    "The energy farm is now 3 tiles, so it scores 3.",
+    "It is the first tile beside Neidpath Castle, so Rory takes the castle."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "4,6",
+     "mark": "B",
+     "text": "Beside Inverness Castle. It scores 1 now and takes Inverness Castle from Isla, but leaves Neidpath Castle empty for Isla."
+    },
+    {
+     "id": "-1,11",
+     "mark": "C",
+     "text": "Beside Inveraray Castle. It scores 2 now and takes Inveraray Castle, but leaves Neidpath Castle empty for Isla."
+    }
+   ],
+   "scores": [
+    5,
+    8
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-4,16",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Culzean Castle",
+   "why": [
+    "It takes Culzean Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Culzean Castle changes hands: the tiles beside it are level at 2, and Isla has more farms, 2 to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "5,6",
+     "mark": "B",
+     "text": "Beside Aberdeen Castle. It scores 2 now, but leaves Culzean Castle with Rory."
+    },
+    {
+     "id": "1,9",
+     "mark": "C",
+     "text": "Beside Blair Castle and Perth Cathedral. It scores 1 now and takes Blair Castle and draws a mission at Perth Cathedral, but leaves Culzean Castle with Rory."
+    }
+   ],
+   "scores": [
+    6,
+    8
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "4,6",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside Inverness Castle",
+   "why": [
+    "Isla was holding Inverness Castle. Taking it moves 5 points from one side to the other.",
+    "It helps the secret mission Most Castles: 5 against 4.",
+    "Another space would score 4 now, but a swing of 10 is worth more."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "Inverness Castle changes hands: the tiles beside it are level at 1, and Rory has more farms, 1 to 0."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "0,13",
+     "mark": "B",
+     "text": "Beside Edinburgh Cathedral and Neidpath Castle. It scores 4 now, but leaves Inverness Castle with Isla."
+    },
+    {
+     "id": "-1,11",
+     "mark": "C",
+     "text": "Beside Inveraray Castle. It scores 2 now and takes Inveraray Castle, but leaves Inverness Castle with Isla."
+    }
+   ],
+   "scores": [
+    6,
+    9
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Opening",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "0,17",
+    "handIndex": 0
+   },
+   "title": "Isla places a 1-house settlement beside Hermitage Castle",
+   "why": [
+    "Isla is alone here, so finishing it collects all 8 points before Rory can join in.",
+    "Hermitage Castle was still free: 5 points at the end if Isla can hold it.",
+    "It helps the secret mission Medium Settlements Ownership: 1 against 0."
+   ],
+   "what": [
+    "That fills the settlement, so it scores now. Influence: Isla 5. Points: 8 to Isla.",
+    "Nobody else is here, so one player collects every prize.",
+    "It is the first tile beside Hermitage Castle, so Isla takes the castle.",
+    "Isla moves into the lead, 14 to 9."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Settlement prizes",
+     "text": "Most influence takes the first prize and second place takes the next. Two spaces pay 5 and 3. Three pay 8 and 5. Ireland’s four-space settlement pays 12, 8 and 5."
+    },
+    {
+     "kind": "rule",
+     "title": "Alone in a settlement",
+     "text": "If there are fewer players than prizes, the leader also takes the prizes nobody claims."
+    },
+    {
+     "kind": "strategy",
+     "title": "Count before you finish",
+     "text": "The last tile sets off the scoring for everyone and loses ties. Finish a settlement when you win it. Otherwise make your rival do it."
+    }
+   ],
+   "options": [
+    {
+     "id": "-2,10",
+     "mark": "B",
+     "text": "Beside Oban Cathedral and Inveraray Castle. It takes Inveraray Castle and gains influence in a settlement, but leaves the settlement at A open."
+    },
+    {
+     "id": "5,4",
+     "mark": "C",
+     "text": "Beside Elgin Cathedral and Inverness Castle. It takes Inverness Castle from Rory and gains influence in a settlement, but leaves the settlement at A open."
+    }
+   ],
+   "scores": [
+    14,
+    9
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-3,17",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Caerlaverock Castle",
+   "why": [
+    "Isla was holding Caerlaverock Castle. Taking it moves 5 points from one side to the other.",
+    "It helps the secret mission Most Castles: 6 against 4."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Caerlaverock Castle changes hands: the tiles beside it are level at 2, and Rory has more farms, 2 to 1.",
+    "Caerlaverock Castle is locked: nobody can take it now."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Locked castles",
+     "text": "The lock is a help from this table, not a rule. It appears when the empty spaces beside a castle can no longer change its owner."
+    }
+   ],
+   "options": [
+    {
+     "id": "1,6",
+     "mark": "B",
+     "text": "Beside Inverness Cathedral and Invergarry Castle. It scores 2 now, but leaves Caerlaverock Castle with Isla."
+    },
+    {
+     "id": "-3,16",
+     "mark": "C",
+     "text": "Beside Culzean Castle. It scores 1 now and takes Culzean Castle from Isla, but leaves Caerlaverock Castle with Isla."
+    }
+   ],
+   "scores": [
+    14,
+    10
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "1,9",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Blair Castle and Perth Cathedral",
+   "why": [
+    "Blair Castle was empty, and one tile is enough to take it.",
+    "A first visit to Perth Cathedral is worth a card: 3 points for certain, or 5 with a condition.",
+    "It helps the secret mission Most Cathedrals: 7 against 5."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "It is the first tile beside Blair Castle, so Isla takes the castle.",
+    "First visit to Perth Cathedral: Isla draws a secret mission, Largest Food Farm."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-2,8",
+     "mark": "B",
+     "text": "Beside Duart Castle. It scores 2 now and takes Duart Castle, but leaves Blair Castle empty for Rory."
+    },
+    {
+     "id": "-1,11",
+     "mark": "C",
+     "text": "Beside Inveraray Castle. It scores 1 now and takes Inveraray Castle, but leaves Blair Castle empty for Rory."
+    }
+   ],
+   "scores": [
+    15,
+    10
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-3,16",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Culzean Castle",
+   "why": [
+    "Isla was holding Culzean Castle. Taking it moves 5 points from one side to the other.",
+    "It helps the secret mission Most Castles: 7 against 4."
+   ],
+   "what": [
+    "The food farm is now 2 tiles, so it scores 2.",
+    "Culzean Castle changes hands: Rory now has 3 tiles beside it to 2.",
+    "Culzean Castle is locked: nobody can take it now."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "1,15",
+     "mark": "B",
+     "text": "Beside Hermitage Castle. It scores 1 now and takes Hermitage Castle from Isla, but leaves Culzean Castle with Isla."
+    },
+    {
+     "id": "-1,10",
+     "mark": "C",
+     "text": "Beside Oban Cathedral and Inveraray Castle. It scores 1 now and takes Inveraray Castle and draws a mission at Oban Cathedral, but leaves Culzean Castle with Isla."
+    }
+   ],
+   "scores": [
+    15,
+    12
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,10",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Oban Cathedral and Inveraray Castle",
+   "why": [
+    "Nobody held Inveraray Castle, so this tile brings a castle with it.",
+    "It helps the secret mission Inveraray Castle: 1 against 0."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "It is the first tile beside Inveraray Castle, so Isla takes the castle."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "A second visit",
+     "text": "Each cathedral gives you one card, however many tiles you place beside it."
+    }
+   ],
+   "options": [
+    {
+     "id": "5,6",
+     "mark": "B",
+     "text": "Beside Aberdeen Castle. It scores 2 now, but leaves Inveraray Castle empty for Rory."
+    },
+    {
+     "id": "2,14",
+     "mark": "C",
+     "text": "Beside Edinburgh Castle. It scores 1 now and takes Edinburgh Castle from Rory, but leaves Inveraray Castle empty for Rory."
+    }
+   ],
+   "scores": [
+    16,
+    12
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "1,15",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Hermitage Castle",
+   "why": [
+    "Isla was holding Hermitage Castle. Taking it moves 5 points from one side to the other."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Hermitage Castle changes hands: the tiles beside it are level at 1, and Rory has more farms, 1 to 0."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "1,6",
+     "mark": "B",
+     "text": "Beside Inverness Cathedral and Invergarry Castle. It scores 2 now, but leaves Hermitage Castle with Isla."
+    },
+    {
+     "id": "3,4",
+     "mark": "C",
+     "text": "Beside Dornoch Castle and Inverness Cathedral. It scores 1 now and takes Dornoch Castle, but leaves Hermitage Castle with Isla."
+    }
+   ],
+   "scores": [
+    16,
+    13
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "2,15",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Hermitage Castle",
+   "why": [
+    "It takes Hermitage Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Hermitage Castle changes hands: Isla now has 2 tiles beside it to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "5,6",
+     "mark": "B",
+     "text": "Beside Aberdeen Castle. It scores 2 now, but leaves Hermitage Castle with Rory."
+    },
+    {
+     "id": "2,14",
+     "mark": "C",
+     "text": "Beside Edinburgh Castle. It scores 1 now and takes Edinburgh Castle from Rory, but leaves Hermitage Castle with Rory."
+    }
+   ],
+   "scores": [
+    17,
+    13
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-2,9",
+    "handIndex": 0
+   },
+   "title": "Rory places a 4-house settlement beside Oban Cathedral and Duart Castle",
+   "why": [
+    "Nobody held Duart Castle, so this tile brings a castle with it.",
+    "Rory gets into this settlement first, with 4 houses of influence and 1 space still open.",
+    "Rory has not visited Oban Cathedral yet, so this also draws a mission.",
+    "Another space would score 8 now, but an empty castle will not wait."
+   ],
+   "what": [
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Rory 4.",
+    "First visit to Oban Cathedral: Rory draws a secret mission, Cathedral Bonus.",
+    "It is the first tile beside Duart Castle, so Rory takes the castle."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "3,12",
+     "mark": "B",
+     "text": "Beside Edinburgh Castle. It finishes a settlement for 8, but it pays Isla 5 as well."
+    },
+    {
+     "id": "7,5",
+     "mark": "C",
+     "text": "Beside Aberdeen Cathedral and Aberdeen Castle. It gains influence in a settlement and draws a mission at Aberdeen Cathedral, but leaves Duart Castle empty for Isla."
+    }
+   ],
+   "scores": [
+    17,
+    13
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-2,8",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Duart Castle",
+   "why": [
+    "It takes Duart Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5.",
+    "The farm still has room, so the next energy tile joined to it would score 3."
+   ],
+   "what": [
+    "The energy farm is now 2 tiles, so it scores 2.",
+    "Duart Castle changes hands: the tiles beside it are level at 1, and Isla has more farms, 1 to 0."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "4,2",
+     "mark": "B",
+     "text": "Beside Dornoch Castle. It scores 1 now and takes Dornoch Castle, but leaves Duart Castle with Rory."
+    },
+    {
+     "id": "-1,6",
+     "mark": "C",
+     "text": "Beside Armadale Castle. It scores 1 now and takes Armadale Castle, but leaves Duart Castle with Rory."
+    }
+   ],
+   "scores": [
+    19,
+    13
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "7,5",
+    "handIndex": 0
+   },
+   "title": "Rory places a 1-house settlement beside Aberdeen Cathedral and Aberdeen Castle",
+   "why": [
+    "Rory gets into this settlement first, with 1 house of influence and 2 spaces still open.",
+    "Rory has not visited Aberdeen Cathedral yet, so this also draws a mission.",
+    "It closes in on Aberdeen Castle: Isla has 1 tile there and Rory has 1.",
+    "Another space would score 8 now, but this settlement can pay more once it fills."
+   ],
+   "what": [
+    "The settlement has 2 empty spaces left, so it does not score yet. Influence so far: Rory 1.",
+    "First visit to Aberdeen Cathedral: Rory draws a secret mission, Dumfries Cathedral.",
+    "Aberdeen Castle stays with Isla: the tiles are level at 1, but Rory does not have more farms."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "When everything is level",
+     "text": "If tiles and farms are both level, or you are level on tiles with fewer farms, the castle stays where it is."
+    }
+   ],
+   "options": [
+    {
+     "id": "-2,10",
+     "mark": "B",
+     "text": "Beside Oban Cathedral and Inveraray Castle. It finishes a settlement for 8, but leaves the settlement at A to Isla."
+    },
+    {
+     "id": "5,4",
+     "mark": "C",
+     "text": "Beside Elgin Cathedral and Inverness Castle. It draws a mission at Elgin Cathedral and gains influence in a settlement, but leaves the settlement at A to Isla."
+    }
+   ],
+   "scores": [
+    19,
+    13
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "4,2",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Dornoch Castle",
+   "why": [
+    "Nobody held Dornoch Castle, so this tile brings a castle with it.",
+    "Another space would score 3 now, but a castle is worth 5 at the end and may not be free next turn."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "It is the first tile beside Dornoch Castle, so Isla takes the castle."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-1,7",
+     "mark": "B",
+     "text": "Beside Invergarry Castle. It scores 3 now, but leaves Dornoch Castle empty for Rory."
+    },
+    {
+     "id": "-1,6",
+     "mark": "C",
+     "text": "Beside Armadale Castle. It scores 1 now and takes Armadale Castle, but leaves Dornoch Castle empty for Rory."
+    }
+   ],
+   "scores": [
+    20,
+    13
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "0,16",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Hermitage Castle and Dumfries Cathedral",
+   "why": [
+    "Isla was holding Hermitage Castle. Taking it moves 5 points from one side to the other.",
+    "It helps the secret mission Most Castles: 8 against 6.",
+    "It helps the secret mission Dumfries Cathedral: 2 against 1."
+   ],
+   "what": [
+    "The food farm is now 2 tiles, so it scores 2.",
+    "Hermitage Castle changes hands: the tiles beside it are level at 2, and Rory has more farms, 2 to 1.",
+    "Hermitage Castle is locked: nobody can take it now."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-4,10",
+     "mark": "B",
+     "text": "Beside Duart Castle. It scores 1 now and takes Duart Castle from Isla, but leaves Hermitage Castle with Isla."
+    },
+    {
+     "id": "5,6",
+     "mark": "C",
+     "text": "Beside Aberdeen Castle. It scores 1 now and takes Aberdeen Castle from Isla, but leaves Hermitage Castle with Isla."
+    }
+   ],
+   "scores": [
+    20,
+    15
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "7,6",
+    "handIndex": 0
+   },
+   "title": "Isla places a 2-house settlement beside Aberdeen Cathedral and Aberdeen Castle",
+   "why": [
+    "Isla leads this settlement 2 to 1, with 1 space still open.",
+    "A first visit to Aberdeen Cathedral is worth a card: 3 points for certain, or 5 with a condition.",
+    "It makes Aberdeen Castle safer: 2 to 1, with 3 spaces left beside it.",
+    "Another space would score 8 now, but Isla wants a place in this settlement first."
+   ],
+   "what": [
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Isla 2, Rory 1.",
+    "First visit to Aberdeen Cathedral: Isla draws a secret mission, Edinburgh Cathedral."
+   ],
+   "notes": [
+    {
+     "kind": "strategy",
+     "title": "Lead by two",
+     "text": "A lead of one tile can vanish in a single move, because a rival who draws level with more farms takes the castle. A lead of two is much safer."
+    }
+   ],
+   "options": [
+    {
+     "id": "3,12",
+     "mark": "B",
+     "text": "Beside Edinburgh Castle. It finishes a settlement for 8, but it pays Rory 5 as well."
+    },
+    {
+     "id": "5,4",
+     "mark": "C",
+     "text": "Beside Elgin Cathedral and Inverness Castle. It takes Inverness Castle from Rory and gains influence in a settlement, but leaves the settlement at A to Rory."
+    }
+   ],
+   "scores": [
+    20,
+    15
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "5,4",
+    "handIndex": 0
+   },
+   "title": "Rory places a 2-house settlement beside Elgin Cathedral and Inverness Castle",
+   "why": [
+    "Rory has not visited Elgin Cathedral yet, so this also draws a mission.",
+    "Rory gets into this settlement first, with 2 houses of influence and 1 space still open.",
+    "It makes Inverness Castle safer: 2 to 1, with 2 spaces left beside it.",
+    "Another space would score 9 now, but a mission card pays 3 or 5 later."
+   ],
+   "what": [
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Rory 2.",
+    "First visit to Elgin Cathedral: Rory draws a secret mission, Oban Cathedral."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "6,7",
+     "mark": "B",
+     "text": "Beside Aberdeen Castle. It scores 1 now and finishes a settlement for 8, but it pays Isla 5 as well."
+    },
+    {
+     "id": "3,6",
+     "mark": "C",
+     "text": "Beside Inverness Castle. It gains influence in a settlement, but does not visit Elgin Cathedral."
+    }
+   ],
+   "scores": [
+    20,
+    15
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,6",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Armadale Castle",
+   "why": [
+    "Armadale Castle was empty, and one tile is enough to take it.",
+    "Another space would score 3 now, but a castle is worth 5 at the end and may not be free next turn."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "It is the first tile beside Armadale Castle, so Isla takes the castle."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-1,7",
+     "mark": "B",
+     "text": "Beside Invergarry Castle. It scores 3 now, but leaves Armadale Castle empty for Rory."
+    },
+    {
+     "id": "0,13",
+     "mark": "C",
+     "text": "Beside Edinburgh Cathedral and Neidpath Castle. It scores 1 now, but leaves Armadale Castle empty for Rory."
+    }
+   ],
+   "scores": [
+    21,
+    15
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,15",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside Neidpath Castle and Dumfries Cathedral",
+   "why": [
+    "4 points is the best score on the board this turn.",
+    "The farm still has room, so the next energy tile joined to it would score 5.",
+    "It makes Neidpath Castle safer: 2 to 0, with 3 spaces left beside it."
+   ],
+   "what": [
+    "The energy farm is now 4 tiles, so it scores 4."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "0,8",
+     "mark": "B",
+     "text": "Beside Invergarry Castle and Oban Cathedral. It scores 1 now, but that is 3 fewer."
+    },
+    {
+     "id": "3,7",
+     "mark": "C",
+     "text": "Beside Blair Castle. It scores 2 now, but that is 2 fewer."
+    }
+   ],
+   "scores": [
+    21,
+    19
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,4",
+    "handIndex": 0
+   },
+   "title": "Isla places a 2-house settlement north of Armadale Castle",
+   "why": [
+    "Isla gets into this settlement first, with 2 houses of influence and 1 space still open.",
+    "It helps the secret mission Medium Settlements Presence: 2 against 2.",
+    "It helps the secret mission Most Ports: 2 against 0.",
+    "Another space would score 9 now, but Isla wants a place in this settlement first."
+   ],
+   "what": [
+    "The port scores 1 at once.",
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Isla 2."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "6,7",
+     "mark": "B",
+     "text": "Beside Aberdeen Castle. It scores 1 now and finishes a settlement for 8, but it pays Rory 5 as well."
+    },
+    {
+     "id": "-2,5",
+     "mark": "C",
+     "text": "Beside Armadale Castle. It gains influence in a settlement, but that is 1 fewer."
+    }
+   ],
+   "scores": [
+    22,
+    19
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-4,10",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Duart Castle",
+   "why": [
+    "Isla was holding Duart Castle. Taking it moves 5 points from one side to the other.",
+    "It helps the secret mission Most Castles: 9 against 6.",
+    "Another space would score 3 now, but a swing of 10 is worth more."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Duart Castle changes hands: Rory now has 2 tiles beside it to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "2,14",
+     "mark": "B",
+     "text": "Beside Edinburgh Castle. It scores 3 now, but leaves Duart Castle with Isla."
+    },
+    {
+     "id": "1,6",
+     "mark": "C",
+     "text": "Beside Inverness Cathedral and Invergarry Castle. It scores 2 now, but leaves Duart Castle with Isla."
+    }
+   ],
+   "scores": [
+    22,
+    20
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "2,14",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Edinburgh Castle",
+   "why": [
+    "It takes Edinburgh Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5.",
+    "It helps the secret mission Largest Food Farm: 2 against 2.",
+    "The farm still has room, so the next food tile joined to it would score 3."
+   ],
+   "what": [
+    "The food farm is now 2 tiles, so it scores 2.",
+    "Edinburgh Castle changes hands: the tiles beside it are level at 1, and Isla has more farms, 1 to 0."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-3,10",
+     "mark": "B",
+     "text": "Beside Duart Castle. It scores 1 now and takes Duart Castle from Rory, but leaves Edinburgh Castle with Rory."
+    },
+    {
+     "id": "5,6",
+     "mark": "C",
+     "text": "Beside Aberdeen Castle. It scores 2 now, but leaves Edinburgh Castle with Rory."
+    }
+   ],
+   "scores": [
+    24,
+    20
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "4,12",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Edinburgh Castle",
+   "why": [
+    "Isla was holding Edinburgh Castle. Taking it moves 5 points from one side to the other.",
+    "It helps the secret mission Most Castles: 9 against 6.",
+    "Another space would score 3 now, but the castle matters more."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Edinburgh Castle changes hands: Rory now has 2 tiles beside it to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "1,14",
+     "mark": "B",
+     "text": "Beside Edinburgh Cathedral and Neidpath Castle. It scores 3 now, but leaves Edinburgh Castle with Isla."
+    },
+    {
+     "id": "1,6",
+     "mark": "C",
+     "text": "Beside Inverness Cathedral and Invergarry Castle. It scores 2 now, but leaves Edinburgh Castle with Isla."
+    }
+   ],
+   "scores": [
+    24,
+    21
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "5,5",
+    "handIndex": 0
+   },
+   "title": "Isla places a 4-house settlement beside Elgin Cathedral and Inverness Castle",
+   "why": [
+    "Isla has the most influence, so finishing it now secures 5 against Rory’s 3.",
+    "It helps the secret mission Medium Settlements Presence: 3 against 2.",
+    "Another space would score 9 now, but this settlement is better settled now."
+   ],
+   "what": [
+    "That fills the settlement, so it scores now. Influence: Isla 4, Rory 2. Points: 5 to Isla, 3 to Rory.",
+    "Inverness Castle stays with Rory: the tiles are level at 2, but Isla does not have more farms."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "6,7",
+     "mark": "B",
+     "text": "Beside Aberdeen Castle. It scores 1 now and finishes a settlement for 8, but it pays Rory 5 as well."
+    },
+    {
+     "id": "-1,12",
+     "mark": "C",
+     "text": "Beside Glasgow Cathedral. It gains influence in a settlement, but leaves the settlement at A open."
+    }
+   ],
+   "scores": [
+    29,
+    24
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-2,10",
+    "handIndex": 0
+   },
+   "title": "Rory places a 2-house settlement beside Oban Cathedral and Inveraray Castle",
+   "why": [
+    "Rory is alone here, so finishing it collects all 8 points before Isla can join in.",
+    "It helps the secret mission Oban Cathedral: 2 against 2.",
+    "It closes in on Inveraray Castle: Isla has 1 tile there and Rory has 1."
+   ],
+   "what": [
+    "That fills the settlement, so it scores now. Influence: Rory 6. Points: 8 to Rory.",
+    "Nobody else is here, so one player collects every prize.",
+    "Inveraray Castle stays with Isla: the tiles are level at 1, but Rory does not have more farms.",
+    "Rory moves into the lead, 32 to 29."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "6,7",
+     "mark": "B",
+     "text": "Beside Aberdeen Castle. It scores 1 now and finishes a settlement for 8, but it pays Isla 5 as well."
+    },
+    {
+     "id": "2,6",
+     "mark": "C",
+     "text": "Beside Inverness Cathedral. It gains influence in a settlement, but leaves the settlement at A open."
+    }
+   ],
+   "scores": [
+    29,
+    32
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "3,14",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Edinburgh Castle",
+   "why": [
+    "It takes Edinburgh Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5.",
+    "No other space scores more this turn: 3 points.",
+    "It helps the secret mission Largest Food Farm: 3 against 2."
+   ],
+   "what": [
+    "The food farm is now 3 tiles, so it scores 3.",
+    "Edinburgh Castle changes hands: the tiles beside it are level at 2, and Isla has more farms, 2 to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-3,10",
+     "mark": "B",
+     "text": "Beside Duart Castle. It scores 1 now and takes Duart Castle from Rory, but leaves Edinburgh Castle with Rory."
+    },
+    {
+     "id": "1,14",
+     "mark": "C",
+     "text": "Beside Edinburgh Cathedral and Neidpath Castle. It scores 3 now, but leaves Edinburgh Castle with Rory."
+    }
+   ],
+   "scores": [
+    32,
+    32
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "4,13",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Edinburgh Castle",
+   "why": [
+    "Isla was holding Edinburgh Castle. Taking it moves 5 points from one side to the other.",
+    "It also blocks Isla, who could have scored 4 here.",
+    "It helps the secret mission Most Castles: 9 against 6."
+   ],
+   "what": [
+    "The food farm is now 2 tiles, so it scores 2.",
+    "Edinburgh Castle changes hands: Rory now has 3 tiles beside it to 2.",
+    "Edinburgh Castle is locked: nobody can take it now."
+   ],
+   "notes": [
+    {
+     "kind": "strategy",
+     "title": "The space your rival wants",
+     "text": "A space that would score a lot for your rival is worth more than its points to you. Taking it costs them that score."
+    }
+   ],
+   "options": [
+    {
+     "id": "1,14",
+     "mark": "B",
+     "text": "Beside Edinburgh Cathedral and Neidpath Castle. It scores 3 now, but leaves Edinburgh Castle with Isla."
+    },
+    {
+     "id": "-3,11",
+     "mark": "C",
+     "text": "Beside Inveraray Castle. It scores 1 now and takes Inveraray Castle from Isla, but leaves Edinburgh Castle with Isla."
+    }
+   ],
+   "scores": [
+    32,
+    34
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-3,10",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Duart Castle",
+   "why": [
+    "It takes Duart Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5.",
+    "Another space would score 4 now, but moving a castle across the table is worth more."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Duart Castle changes hands: the tiles beside it are level at 2, and Isla has more farms, 2 to 1.",
+    "Duart Castle is locked: nobody can take it now."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "1,14",
+     "mark": "B",
+     "text": "Beside Edinburgh Cathedral and Neidpath Castle. It scores 4 now, but leaves Duart Castle with Rory."
+    },
+    {
+     "id": "-3,11",
+     "mark": "C",
+     "text": "Beside Inveraray Castle. It scores 1 now, but leaves Duart Castle with Rory."
+    }
+   ],
+   "scores": [
+    33,
+    34
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "2,6",
+    "handIndex": 0
+   },
+   "title": "Rory places a 4-house settlement beside Inverness Cathedral",
+   "why": [
+    "Rory leads this settlement 4 to 1, with 1 space still open.",
+    "It helps the secret mission Inverness Cathedral: 2 against 1.",
+    "Another space would score 9 now, but this settlement can pay more once it fills."
+   ],
+   "what": [
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Isla 1, Rory 4."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "6,7",
+     "mark": "B",
+     "text": "Beside Aberdeen Castle. It scores 1 now and finishes a settlement for 8, but it pays Isla 5 as well."
+    },
+    {
+     "id": "-2,5",
+     "mark": "C",
+     "text": "Beside Armadale Castle. It finishes a settlement for 5, but it pays Isla 3 as well."
+    }
+   ],
+   "scores": [
+    33,
+    34
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "3,6",
+    "handIndex": 0
+   },
+   "title": "Isla places a 3-house settlement beside Inverness Castle",
+   "why": [
+    "It takes Inverness Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5.",
+    "Another space would score 9 now, but a swing of 10 is worth more."
+   ],
+   "what": [
+    "That fills the settlement, so it scores now. Influence: Isla 4, Rory 4. Points: 8 to Rory, 5 to Isla.",
+    "The influence is tied, and whoever finishes the settlement loses the tie.",
+    "Inverness Castle changes hands: Isla now has 3 tiles beside it to 2.",
+    "Inverness Castle is locked: nobody can take it now."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Ties in a settlement",
+     "text": "Whoever places the last tile loses every tie. Any other tie goes to the tied player who sits first clockwise from them."
+    }
+   ],
+   "options": [
+    {
+     "id": "6,7",
+     "mark": "B",
+     "text": "Beside Aberdeen Castle. It scores 1 now and finishes a settlement for 8, but it pays Rory 5 as well."
+    },
+    {
+     "id": "-2,5",
+     "mark": "C",
+     "text": "Beside Armadale Castle. It finishes a settlement for 8, but leaves Inverness Castle with Rory."
+    }
+   ],
+   "scores": [
+    38,
+    42
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-3,11",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Inveraray Castle",
+   "why": [
+    "Isla was holding Inveraray Castle. Taking it moves 5 points from one side to the other.",
+    "It helps the secret mission Most Castles: 8 against 7.",
+    "Another space would score 3 now, but moving a castle across the table is worth more."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Inveraray Castle changes hands: Rory now has 2 tiles beside it to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "1,14",
+     "mark": "B",
+     "text": "Beside Edinburgh Cathedral and Neidpath Castle. It scores 3 now, but leaves Inveraray Castle with Isla."
+    },
+    {
+     "id": "1,6",
+     "mark": "C",
+     "text": "Beside Inverness Cathedral and Invergarry Castle. It scores 2 now, but leaves Inveraray Castle with Isla."
+    }
+   ],
+   "scores": [
+    38,
+    43
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,11",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Inveraray Castle",
+   "why": [
+    "It takes Inveraray Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5.",
+    "It helps the secret mission Inveraray Castle: 2 against 2.",
+    "Another space would score 4 now, but the castle matters more."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "Inveraray Castle changes hands: the tiles beside it are level at 2, and Isla has more farms, 2 to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-1,7",
+     "mark": "B",
+     "text": "Beside Invergarry Castle. It scores 4 now, but leaves Inveraray Castle with Rory."
+    },
+    {
+     "id": "0,13",
+     "mark": "C",
+     "text": "Beside Edinburgh Cathedral and Neidpath Castle. It scores 1 now, but leaves Inveraray Castle with Rory."
+    }
+   ],
+   "scores": [
+    39,
+    43
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-2,12",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside Inveraray Castle and Glasgow Cathedral",
+   "why": [
+    "Isla was holding Inveraray Castle. Taking it moves 5 points from one side to the other.",
+    "It helps the secret mission Most Castles: 8 against 7.",
+    "Another space would score 5 now, but a swing of 10 is worth more."
+   ],
+   "what": [
+    "The energy farm stands alone, so it scores 1.",
+    "Inveraray Castle changes hands: Rory now has 3 tiles beside it to 2."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "0,13",
+     "mark": "B",
+     "text": "Beside Edinburgh Cathedral and Neidpath Castle. It scores 5 now, but leaves Inveraray Castle with Isla."
+    },
+    {
+     "id": "0,8",
+     "mark": "C",
+     "text": "Beside Invergarry Castle and Oban Cathedral. It scores 1 now, but leaves Inveraray Castle with Isla."
+    }
+   ],
+   "scores": [
+    39,
+    44
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-2,5",
+    "handIndex": 0
+   },
+   "title": "Isla places a 3-house settlement beside Armadale Castle",
+   "why": [
+    "Isla is alone here, so finishing it collects all 8 points before Rory can join in.",
+    "It helps the secret mission Medium Settlements Ownership: 2 against 1.",
+    "It makes Armadale Castle safer: 2 to 0, with 2 spaces left beside it."
+   ],
+   "what": [
+    "That fills the settlement, so it scores now. Influence: Isla 5. Points: 8 to Isla.",
+    "Nobody else is here, so one player collects every prize.",
+    "Armadale Castle is locked: nobody can take it now.",
+    "Isla moves into the lead, 47 to 44."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "6,7",
+     "mark": "B",
+     "text": "Beside Aberdeen Castle. It scores 1 now and finishes a settlement for 8, but it pays Rory 5 as well."
+    },
+    {
+     "id": "-1,12",
+     "mark": "C",
+     "text": "Beside Glasgow Cathedral. It gains influence in a settlement, but leaves the settlement at A open."
+    }
+   ],
+   "scores": [
+    47,
+    44
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Middle game",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "0,13",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside Edinburgh Cathedral and Neidpath Castle",
+   "why": [
+    "5 points is the best score on the board this turn.",
+    "The farm still has room, so the next energy tile joined to it would score 6."
+   ],
+   "what": [
+    "The energy farm is now 5 tiles, so it scores 5.",
+    "Neidpath Castle is locked: nobody can take it now.",
+    "Rory moves into the lead, 49 to 47."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "0,8",
+     "mark": "B",
+     "text": "Beside Invergarry Castle and Oban Cathedral. It scores 1 now, but that is 4 fewer."
+    },
+    {
+     "id": "3,7",
+     "mark": "C",
+     "text": "Beside Blair Castle. It scores 2 now, but that is 3 fewer."
+    }
+   ],
+   "scores": [
+    47,
+    49
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-3,12",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Inveraray Castle",
+   "why": [
+    "It takes Inveraray Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5.",
+    "It helps the secret mission Inveraray Castle: 3 against 3.",
+    "Another space would score 4 now, but a swing of 10 is worth more."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Inveraray Castle changes hands: the tiles beside it are level at 3, and Isla has more farms, 3 to 2.",
+    "Inveraray Castle is locked: nobody can take it now."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "1,14",
+     "mark": "B",
+     "text": "Beside Edinburgh Cathedral and Neidpath Castle. It scores 4 now, but leaves Inveraray Castle with Rory."
+    },
+    {
+     "id": "5,6",
+     "mark": "C",
+     "text": "Beside Aberdeen Castle. It scores 2 now, but leaves Inveraray Castle with Rory."
+    }
+   ],
+   "scores": [
+    48,
+    49
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "0,12",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside Stirling Castle",
+   "why": [
+    "7 points is the best score on the board this turn.",
+    "The farm still has room, so the next energy tile joined to it would score 8.",
+    "It makes Stirling Castle safer: 2 to 0, with 3 spaces left beside it."
+   ],
+   "what": [
+    "It joins energy farms of 1 and 5 into one farm of 7 tiles, so it scores 7."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "Joining farms",
+     "text": "One tile can connect two farms. It scores the full size of the joined farm."
+    }
+   ],
+   "options": [
+    {
+     "id": "1,12",
+     "mark": "B",
+     "text": "Beside Stirling Castle and Edinburgh Cathedral. It scores 6 now, but leaves the farm less room to grow."
+    },
+    {
+     "id": "0,8",
+     "mark": "C",
+     "text": "Beside Invergarry Castle and Oban Cathedral. It scores 1 now, but that is 6 fewer."
+    }
+   ],
+   "scores": [
+    48,
+    56
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,7",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Invergarry Castle",
+   "why": [
+    "No other space scores more this turn: 4 points.",
+    "The farm still has room, so the next energy tile joined to it would score 5.",
+    "It makes Invergarry Castle safer: 2 to 0, with 4 spaces left beside it."
+   ],
+   "what": [
+    "It joins energy farms of 1 and 2 into one farm of 4 tiles, so it scores 4."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "1,12",
+     "mark": "B",
+     "text": "Beside Stirling Castle and Edinburgh Cathedral. It scores 1 now, but that is 3 fewer."
+    },
+    {
+     "id": "0,10",
+     "mark": "C",
+     "text": "Beside Perth Cathedral. It scores 3 now, but that is 1 fewer."
+    }
+   ],
+   "scores": [
+    52,
+    56
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "0,6",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Invergarry Castle",
+   "why": [
+    "It also blocks Isla, who could have scored 5 here.",
+    "It closes in on Invergarry Castle: Isla has 2 tiles there and Rory has 1."
+   ],
+   "what": [
+    "The food farm is now 2 tiles, so it scores 2.",
+    "Invergarry Castle stays with Isla, 2 to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "1,14",
+     "mark": "B",
+     "text": "Beside Edinburgh Cathedral and Neidpath Castle. It scores 3 now, but leaves Isla a space worth 5."
+    },
+    {
+     "id": "0,9",
+     "mark": "C",
+     "text": "Beside Oban Cathedral. It scores 1 now, but that is 1 fewer."
+    }
+   ],
+   "scores": [
+    52,
+    58
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "0,5",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Eilean Donan Castle",
+   "why": [
+    "No other space scores more this turn: 5 points.",
+    "It closes in on Eilean Donan Castle: Rory has 1 tile there and Isla has 1."
+   ],
+   "what": [
+    "The energy farm is now 5 tiles, so it scores 5.",
+    "Eilean Donan Castle stays with Rory: the tiles are level at 1, but Isla does not have more farms."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "1,12",
+     "mark": "B",
+     "text": "Beside Stirling Castle and Edinburgh Cathedral. It scores 1 now, but that is 4 fewer."
+    },
+    {
+     "id": "0,10",
+     "mark": "C",
+     "text": "Beside Perth Cathedral. It scores 3 now, but that is 2 fewer."
+    }
+   ],
+   "scores": [
+    57,
+    58
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "2,4",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Eilean Donan Castle and Inverness Cathedral",
+   "why": [
+    "3 points is the best score on the board this turn.",
+    "It helps the secret mission Eilean Donan Castle: 2 against 1.",
+    "It makes Eilean Donan Castle safer: 2 to 1, with 3 spaces left beside it."
+   ],
+   "what": [
+    "The food farm is now 3 tiles, so it scores 3."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "0,9",
+     "mark": "B",
+     "text": "Beside Oban Cathedral. It scores 1 now, but that is 2 fewer."
+    },
+    {
+     "id": "1,8",
+     "mark": "C",
+     "text": "Beside Blair Castle. It scores 1 now, but that is 2 fewer."
+    }
+   ],
+   "scores": [
+    57,
+    61
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "6,7",
+    "handIndex": 0
+   },
+   "title": "Isla places a 1-house settlement beside Aberdeen Castle",
+   "why": [
+    "Isla has the most influence, so finishing it now secures 8 against Rory’s 5.",
+    "It makes Aberdeen Castle safer: 3 to 1, with 2 spaces left beside it."
+   ],
+   "what": [
+    "The port scores 1 at once.",
+    "That fills the settlement, so it scores now. Influence: Isla 3, Rory 1. Points: 8 to Isla, 5 to Rory."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-1,12",
+     "mark": "B",
+     "text": "Beside Glasgow Cathedral. It gains influence in a settlement, but leaves the settlement at A open."
+    },
+    {
+     "id": "-2,7",
+     "mark": "C",
+     "text": "Beside Armadale Castle. It scores 2 now, but leaves the settlement at A open."
+    }
+   ],
+   "scores": [
+    66,
+    66
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "3,12",
+    "handIndex": 0
+   },
+   "title": "Rory places a 3-house settlement beside Edinburgh Castle",
+   "why": [
+    "Rory has the most influence, so finishing it now secures 8 against Isla’s 5."
+   ],
+   "what": [
+    "That fills the settlement, so it scores now. Influence: Isla 4, Rory 5. Points: 8 to Rory, 5 to Isla."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "2,9",
+     "mark": "B",
+     "text": "Beside Blair Castle and Perth Cathedral. It scores 3 now, but leaves the settlement at A open."
+    },
+    {
+     "id": "7,1",
+     "mark": "C",
+     "text": "North-east of Dornoch Castle. It scores 4 now, but leaves the settlement at A open."
+    }
+   ],
+   "scores": [
+    71,
+    74
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "0,4",
+    "handIndex": 0
+   },
+   "title": "Isla places an energy farm beside Eilean Donan Castle",
+   "why": [
+    "No other space scores more this turn: 6 points.",
+    "It closes in on Eilean Donan Castle: Rory has 2 tiles there and Isla has 2."
+   ],
+   "what": [
+    "The energy farm is now 6 tiles, so it scores 6.",
+    "Eilean Donan Castle stays with Rory: the tiles are level at 2, but Isla does not have more farms.",
+    "Isla moves into the lead, 77 to 74."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "1,12",
+     "mark": "B",
+     "text": "Beside Stirling Castle and Edinburgh Cathedral. It scores 1 now, but that is 5 fewer."
+    },
+    {
+     "id": "0,10",
+     "mark": "C",
+     "text": "Beside Perth Cathedral. It scores 3 now, but that is 3 fewer."
+    }
+   ],
+   "scores": [
+    77,
+    74
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "1,12",
+    "handIndex": 0
+   },
+   "title": "Rory places an energy farm beside Stirling Castle and Edinburgh Cathedral",
+   "why": [
+    "8 points is the best score on the board this turn."
+   ],
+   "what": [
+    "The energy farm is now 8 tiles, so it scores 8.",
+    "Stirling Castle is locked: nobody can take it now.",
+    "Rory moves into the lead, 82 to 77."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "1,3",
+     "mark": "B",
+     "text": "Beside Eilean Donan Castle. It scores 1 now, but that is 7 fewer."
+    },
+    {
+     "id": "3,7",
+     "mark": "C",
+     "text": "Beside Blair Castle. It scores 2 now, but that is 6 fewer."
+    }
+   ],
+   "scores": [
+    77,
+    82
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,12",
+    "handIndex": 0
+   },
+   "title": "Isla places a 2-house settlement beside Glasgow Cathedral",
+   "why": [
+    "Isla is behind here, 2 to 3, but second place pays too.",
+    "Another space would score 3 now, but Isla wants a place in this settlement first."
+   ],
+   "what": [
+    "The settlement has 1 empty space left, so it does not score yet. Influence so far: Isla 2, Rory 3."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "-2,7",
+     "mark": "B",
+     "text": "Beside Armadale Castle. It scores 3 now, but leaves the settlement at A to Rory."
+    },
+    {
+     "id": "5,2",
+     "mark": "C",
+     "text": "Beside Dornoch Castle. It scores 2 now, but leaves the settlement at A to Rory."
+    }
+   ],
+   "scores": [
+    77,
+    82
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "2,9",
+    "handIndex": 0
+   },
+   "title": "Rory places a 4-house settlement beside Blair Castle and Perth Cathedral",
+   "why": [
+    "It closes in on Blair Castle: Isla has 1 tile there and Rory has 1."
+   ],
+   "what": [
+    "A one-space settlement scores its houses at once: 4 points.",
+    "Blair Castle stays with Isla: the tiles are level at 1, but Rory does not have more farms."
+   ],
+   "notes": [
+    {
+     "kind": "rule",
+     "title": "One-space settlements",
+     "text": "A settlement with a single space scores its houses straight away."
+    }
+   ],
+   "options": [
+    {
+     "id": "-1,13",
+     "mark": "B",
+     "text": "Beside Glasgow Cathedral. It finishes a settlement for 8, but it pays Isla 5 as well."
+    },
+    {
+     "id": "7,1",
+     "mark": "C",
+     "text": "North-east of Dornoch Castle. It scores 5 now, but puts no pressure on Blair Castle."
+    }
+   ],
+   "scores": [
+    77,
+    86
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "1,14",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Edinburgh Cathedral and Neidpath Castle",
+   "why": [
+    "No other space scores more this turn: 4 points.",
+    "It helps the secret mission Largest Food Farm: 4 against 3.",
+    "It helps the secret mission Edinburgh Cathedral: 2 against 3."
+   ],
+   "what": [
+    "The food farm is now 4 tiles, so it scores 4.",
+    "Neidpath Castle stays with Rory, 3 to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "1,6",
+     "mark": "B",
+     "text": "Beside Inverness Cathedral and Invergarry Castle. It scores 1 now, but that is 3 fewer."
+    },
+    {
+     "id": "1,8",
+     "mark": "C",
+     "text": "Beside Blair Castle. It scores 1 now, but that is 3 fewer."
+    }
+   ],
+   "scores": [
+    81,
+    86
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "-1,13",
+    "handIndex": 0
+   },
+   "title": "Rory places a 1-house settlement beside Glasgow Cathedral",
+   "why": [
+    "Rory has the most influence, so finishing it now secures 8 against Isla’s 5."
+   ],
+   "what": [
+    "That fills the settlement, so it scores now. Influence: Isla 2, Rory 4. Points: 8 to Rory, 5 to Isla."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "7,1",
+     "mark": "B",
+     "text": "North-east of Dornoch Castle. It scores 2 now, but leaves the settlement at A open."
+    },
+    {
+     "id": "5,2",
+     "mark": "C",
+     "text": "Beside Dornoch Castle. It scores 1 now, but leaves the settlement at A open."
+    }
+   ],
+   "scores": [
+    86,
+    94
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "1,6",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Inverness Cathedral and Invergarry Castle",
+   "why": [
+    "It also blocks Rory, who could have scored 4 here.",
+    "It makes Invergarry Castle safer: 3 to 1, with 2 spaces left beside it."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Invergarry Castle is locked: nobody can take it now."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "5,6",
+     "mark": "B",
+     "text": "Beside Aberdeen Castle. It scores 2 now, but leaves Rory a space worth 4."
+    },
+    {
+     "id": "1,8",
+     "mark": "C",
+     "text": "Beside Blair Castle. It scores 1 now, but leaves Rory a space worth 4."
+    }
+   ],
+   "scores": [
+    87,
+    94
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "7,1",
+    "handIndex": 0
+   },
+   "title": "Rory places a 1-house settlement north-east of Dornoch Castle",
+   "why": [
+    "There is no strong place for this tile now, so Rory takes a small one for 2 points."
+   ],
+   "what": [
+    "A one-space settlement scores its houses at once: 1 point, plus 1 for the port."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "5,2",
+     "mark": "B",
+     "text": "Beside Dornoch Castle. It scores 1 now, but that is 1 fewer."
+    }
+   ],
+   "scores": [
+    87,
+    96
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "-2,7",
+    "handIndex": 0
+   },
+   "title": "Isla places a 3-house settlement beside Armadale Castle",
+   "why": [
+    "No other space scores more this turn: 4 points."
+   ],
+   "what": [
+    "A one-space settlement scores its houses at once: 3 points, plus 1 for the port."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "5,2",
+     "mark": "B",
+     "text": "Beside Dornoch Castle. It scores 3 now, but that is 1 fewer."
+    }
+   ],
+   "scores": [
+    91,
+    96
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "1,8",
+    "handIndex": 0
+   },
+   "title": "Rory places a food farm beside Blair Castle",
+   "why": [
+    "Isla was holding Blair Castle. Taking it moves 5 points from one side to the other.",
+    "It helps the secret mission Most Castles: 8 against 7.",
+    "Another space would score 4 now, but the castle matters more."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Blair Castle changes hands: Rory now has 2 tiles beside it to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "3,4",
+     "mark": "B",
+     "text": "Beside Dornoch Castle and Inverness Cathedral. It scores 4 now, but leaves Blair Castle with Isla."
+    },
+    {
+     "id": "0,9",
+     "mark": "C",
+     "text": "Beside Oban Cathedral. It scores 1 now, but leaves Blair Castle with Isla."
+    }
+   ],
+   "scores": [
+    91,
+    97
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 0,
+   "action": {
+    "type": "place",
+    "spaceId": "2,7",
+    "handIndex": 0
+   },
+   "title": "Isla places a food farm beside Blair Castle",
+   "why": [
+    "It takes Blair Castle from Rory. That is worth 10: Isla gains 5 and Rory loses 5."
+   ],
+   "what": [
+    "The food farm stands alone, so it scores 1.",
+    "Blair Castle changes hands: the tiles beside it are level at 2, and Isla has more farms, 2 to 1."
+   ],
+   "notes": [],
+   "options": [
+    {
+     "id": "5,6",
+     "mark": "B",
+     "text": "Beside Aberdeen Castle. It scores 2 now, but leaves Blair Castle with Rory."
+    },
+    {
+     "id": "3,4",
+     "mark": "C",
+     "text": "Beside Dornoch Castle and Inverness Cathedral. It scores 1 now, but leaves Blair Castle with Rory."
+    }
+   ],
+   "scores": [
+    92,
+    97
+   ]
+  },
+  {
+   "type": "move",
+   "chapter": "Endgame",
+   "seat": 1,
+   "action": {
+    "type": "place",
+    "spaceId": "5,2",
+    "handIndex": 0
+   },
+   "title": "Rory places a 3-house settlement beside Dornoch Castle",
+   "why": [
+    "3 points is the best score on the board this turn.",
+    "It closes in on Dornoch Castle: Isla has 1 tile there and Rory has 1."
+   ],
+   "what": [
+    "A one-space settlement scores its houses at once: 3 points.",
+    "Dornoch Castle stays with Isla: the tiles are level at 1, but Rory does not have more farms.",
+    "That was the last tile. Now the end-of-game points are added."
+   ],
+   "notes": [],
+   "options": [],
+   "scores": [
+    92,
+    100
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "Final scoring",
+   "title": "Unfinished settlements",
+   "text": [
+    "A settlement that was never filled pays no prizes. Each tile in one scores its houses instead.",
+    "Every settlement with a tile in it was finished, so nobody scores here.",
+    "Score: Isla 92, Rory 100."
+   ],
+   "scores": [
+    92,
+    100
+   ],
+   "over": true
+  },
+  {
+   "type": "talk",
+   "chapter": "Final scoring",
+   "title": "Castles",
+   "text": [
+    "Each castle pays 5. Isla holds 8 for 40, and Rory holds 7 for 35.",
+    "Score: Isla 132, Rory 135."
+   ],
+   "scores": [
+    132,
+    135
+   ],
+   "over": true
+  },
+  {
+   "type": "talk",
+   "chapter": "Final scoring",
+   "title": "Secret missions",
+   "text": [
+    "Isla, Cathedral Bonus: 3 points.",
+    "Isla, Medium Settlements Ownership: 2 against 1, 5 points.",
+    "Isla, Medium Settlements Presence: 3 against 2, 5 points.",
+    "Isla, Most Ports: 4 against 1, 5 points.",
+    "Isla, Most Cathedrals: 8 against 8, 5 points.",
+    "Isla, Inveraray Castle: 3 against 3, 5 points.",
+    "Isla, Largest Food Farm: 4 against 3, 5 points.",
+    "Isla, Edinburgh Cathedral: 2 against 3, no points.",
+    "Rory, Inverness Cathedral: 3 against 2, 5 points.",
+    "Rory, Eilean Donan Castle: 2 against 2, 5 points.",
+    "Rory, Most Castles: 7 against 8, no points.",
+    "Rory, Cathedral Bonus: 3 points.",
+    "Rory, Cathedral Bonus: 3 points.",
+    "Rory, Cathedral Bonus: 3 points.",
+    "Rory, Dumfries Cathedral: 3 against 1, 5 points.",
+    "Rory, Oban Cathedral: 2 against 2, 5 points.",
+    "Score: Isla 165, Rory 164."
+   ],
+   "scores": [
+    165,
+    164
+   ],
+   "over": true
+  },
+  {
+   "type": "talk",
+   "chapter": "Final scoring",
+   "title": "Isla wins, 165 to 164",
+   "text": [
+    "If the leaders are level, the one who holds Edinburgh Castle wins. If none of them does, whoever holds Stirling Castle wins, even from behind."
+   ],
+   "scores": [
+    165,
+    164
+   ],
+   "over": true
+  },
+  {
+   "type": "talk",
+   "chapter": "Final scoring",
+   "title": "Where the points came from",
+   "text": [
+    "Farms: Isla 41, Rory 51.",
+    "Castles: Isla 40, Rory 35.",
+    "Everything else, mostly settlements and missions: Isla 84, Rory 78."
+   ],
+   "scores": [
+    165,
+    164
+   ],
+   "over": true
+  },
+  {
+   "type": "talk",
+   "chapter": "Final scoring",
+   "title": "Rules this game did not need",
+   "text": [
+    "When a farm has nowhere to go. If every space of a farm’s own kind and every blank is full, that farm may go on the other kind’s spaces. This is rare."
+   ],
+   "scores": [
+    165,
+    164
+   ],
+   "over": true
+  },
+  {
+   "type": "talk",
+   "chapter": "Final scoring",
+   "title": "What to remember",
+   "text": [
+    "Grow one or two big farms instead of many small ones.",
+    "Look for spaces that do two jobs: a farm that also touches a castle, a cathedral or a tower.",
+    "Taking a castle from a rival counts twice. Lead by two where you want to keep one.",
+    "Use big settlement tiles where you compete, and small ones where you are alone.",
+    "Before you finish a settlement, count the influence. You lose ties.",
+    "Visit cathedrals early, then let your missions decide between two close moves."
+   ],
+   "scores": [
+    165,
+    164
+   ],
+   "over": true
+  }
+ ]
+}

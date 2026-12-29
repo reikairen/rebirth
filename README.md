@@ -19,6 +19,12 @@ Open http://localhost:8834 . Host a table and send the link (`/?t=CODE`), or pla
 
 Where a forum note and the rulebook disagree, this table follows the rulebook. The open choices and their flags are listed in `rebirth-implementation-notes.md`.
 
+## Learn
+
+`/learn.html` has the rules with pictures, 14 short lessons, and one full game on each map with the reason for every move. The lessons and the games run on the real rules code.
+
+The two games are recorded in `public/walkthrough-*.json`. After a rules change, write them again with `node tools/make-walkthrough.js scotland 5004` and `node tools/make-walkthrough.js ireland 5009`. The tests replay both.
+
 ## Seats
 
 A player who has been gone for 20 seconds, or whose decision runs out of time, is played by the computer until they return. Leaving gives the seat to the computer for good. The computer sees only what its seat may see.
