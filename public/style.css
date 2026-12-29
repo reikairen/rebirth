@@ -32,6 +32,7 @@ button {
 
 button.primary { background: var(--rust); color: #f6efe4; border-color: var(--rust); }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
+.hand button:disabled { opacity: 1; cursor: default; }
 button.picked { outline: 3px solid var(--pine); }
 
 .top {
@@ -79,6 +80,20 @@ input, select {
 .turn { grid-column: 1 / -1; margin: 0; font-size: 1.15rem; }
 .board-scroll { overflow: auto; max-height: calc(100vh - 8rem); border: 1px solid var(--line); background: #d5ddd8; }
 .board-wrap { position: relative; }
+.board-side { min-width: 0; }
+.board-wrap text { pointer-events: none; }
+.site { font-size: 7px; text-anchor: middle; }
+.extra { font-size: 9px; font-weight: 700; text-anchor: middle; }
+.coast { fill: #2b7fb0; stroke: #f6efe4; }
+.border { fill: #b3261e; stroke: #f6efe4; }
+.group { fill: none; stroke: #241c16; stroke-width: 4; stroke-linecap: round; pointer-events: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0.5rem 0 0; padding: 0; list-style: none; font-size: 0.9rem; }
+.key { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.35rem; vertical-align: -0.1rem; }
+.key.group { border: 3px solid var(--ink); }
+.key.coast { background: #2b7fb0; border-radius: 50%; }
+.key.border { background: #b3261e; }
+.key.secured { border: 3px solid #1f6b45; }
+.aside p { margin: 0; }
 .hits { position: absolute; inset: 0; }
 .hex-hit {
   position: absolute;
@@ -96,6 +111,7 @@ input, select {
 .hand { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .log { max-height: 14rem; overflow: auto; }
 .missions li { margin: 0.35rem 0; }
+.missions small { display: block; }
 
 .chat { display: grid; gap: 0.4rem; }
 .chat input { flex: 1; }

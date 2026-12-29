@@ -13,9 +13,11 @@ const GROUND = {
   energy: '#b7c7d4',
   settlement: '#f7f1e6',
   castle: '#5c4636',
-  cathedral: '#7a3b38',
-  tower: '#3e4c68',
+  cathedral: '#5f3f73',
+  tower: '#6b6459',
 };
+/** Neighbour across each side of a hex, in the order hexCorners lists the corners. */
+const SIDES = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]];
 const BONUS = { second: '2nd', score3: '+3', thirteen: '13', double: 'x2', draw3: 'draw', mission: 'card' };
 
 const ui = {
@@ -207,7 +209,9 @@ helpBtn.addEventListener('click', () => {
 leaveBtn.addEventListener('click', () => {
   openSheet({
     title: 'Leave this table?',
-    body: h('p', {}, 'Your seat stays in the game and the computer plays it until you come back by the same link.'),
+    body: h('p', {}, ui.game && !ui.game.over
+      ? 'The computer takes your seat for the rest of this game, and you cannot take it back. To step away and return, close the page and open the same link later.'
+      : 'You give up your seat at this table.'),
     ok: 'Leave',
     danger: true,
     onOk: () => send({ t: 'leave' }),
@@ -354,11 +358,41 @@ function center(q, r) {
   return [SIZE * (Math.sqrt(3) * q + (Math.sqrt(3) / 2) * r), SIZE * 1.5 * r];
 }
 
-function hexPoints(cx, cy) {
+function hexCorners(cx, cy) {
   return Array.from({ length: 6 }, (_, i) => {
     const angle = (Math.PI / 180) * (60 * i - 30);
-    return `${(cx + SIZE * Math.cos(angle)).toFixed(1)},${(cy + SIZE * Math.sin(angle)).toFixed(1)}`;
-  }).join(' ');
+    return [(cx + SIZE * Math.cos(angle)).toFixed(1), (cy + SIZE * Math.sin(angle)).toFixed(1)];
+  });
+}
+
+function shape(tag, attrs, text) {
+  const node = document.createElementNS(SVG, tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+/** The outline round a settlement: every side that does not lead to a space of the same settlement. */
+function outline(space, byId) {
+  const corners = hexCorners(...center(space.q, space.r));
+  return SIDES.flatMap(([dq, dr], side) => {
+    if (byId.get(`${space.q + dq},${space.r + dr}`)?.settlement === space.settlement) return [];
+    return [`M${corners[side].join(' ')}L${corners[(side + 1) % 6].join(' ')}`];
+  }).join('');
+}
+
+/** Everything the missions ask about a space, for its tooltip and for screen readers. */
+function spaceTitle(space, game) {
+  const parts = [space.name || spaceLabel(space).replace(/^an? /, '')];
+  if (space.settlement) parts.push(`settlement of ${space.settlementSize}`);
+  if (space.port && !space.name) parts.push('port +1');
+  if (space.offshore) parts.push(`${space.kind} space, +1`);
+  if (space.coast) parts.push('coast');
+  if (space.border) parts.push('English border');
+  if (space.kind === 'castle') parts.push(space.holder == null ? 'nobody holds it' : `held by ${game.names[space.holder]}`);
+  if (space.visitors.length) parts.push(`visited by ${space.visitors.map((seat) => game.names[seat]).join(', ')}`);
+  if (space.tile) parts.push(`${tileLabel(space.tile)}, ${game.names[space.tile.player]}`);
+  return parts.join(', ');
 }
 
 function markOf(space) {
@@ -368,9 +402,7 @@ function markOf(space) {
   }
   if (space.kind === 'food') return 'F';
   if (space.kind === 'energy') return 'E';
-  if (space.kind === 'settlement') return space.port ? 'P' : '';
   if (space.kind === 'tower') return BONUS[space.bonus] || '';
-  if (space.offshore) return 'O';
   return '';
 }
 
@@ -388,6 +420,8 @@ function board(game) {
   svg.setAttribute('role', 'img');
   svg.setAttribute('aria-label', game.mapId === 'ireland' ? 'Ireland' : 'Scotland');
   const hand = myHand(game);
+  const byId = new Map(spaces.map((space) => [space.id, space]));
+  const over = [];
   const legal = new Map();
   if (game.you === game.turn && (game.phase === 'play' || game.phase === 'bonus')) {
     for (const option of game.options) {
@@ -397,20 +431,22 @@ function board(game) {
   for (const space of spaces) {
     const [cx, cy] = center(space.q, space.r);
     const poly = document.createElementNS(SVG, 'polygon');
-    poly.setAttribute('points', hexPoints(cx, cy));
+    poly.setAttribute('points', hexCorners(cx, cy).join(' '));
     const fill = space.tile ? CLANS[space.tile.player] : (GROUND[space.kind] || GROUND.blank);
     poly.setAttribute('fill', fill);
     poly.setAttribute('stroke', space.secured ? '#1f6b45' : '#241c16');
     poly.setAttribute('stroke-width', space.secured ? '3' : '1.2');
     const title = document.createElementNS(SVG, 'title');
-    title.textContent = space.name || spaceLabel(space);
+    title.textContent = spaceTitle(space, game);
     poly.append(title);
     svg.append(poly);
     const text = document.createElementNS(SVG, 'text');
     text.setAttribute('x', String(cx));
     text.setAttribute('y', String(cy + 4));
     text.setAttribute('text-anchor', 'middle');
-    text.setAttribute('fill', space.tile ? INK[space.tile.player] : '#241c16');
+    const dark = space.kind === 'castle' || space.kind === 'cathedral' || space.kind === 'tower';
+    const ink = space.tile ? INK[space.tile.player] : dark ? '#f6efe4' : '#241c16';
+    text.setAttribute('fill', ink);
     text.textContent = markOf(space);
     svg.append(text);
     if (space.holder != null && space.kind === 'castle') {
@@ -419,9 +455,21 @@ function board(game) {
       flag.setAttribute('cy', String(cy - 10));
       flag.setAttribute('r', '4');
       flag.setAttribute('fill', CLANS[space.holder]);
+      flag.setAttribute('stroke', '#f6efe4');
       svg.append(flag);
     }
+    if (dark && space.name && space.name !== 'Round tower') {
+      svg.append(shape('text', { x: cx, y: cy + (space.kind === 'tower' ? 14 : 6), class: 'site', fill: ink }, space.name.replace(/ (Castle|Cathedral)$/, '')));
+    }
+    space.visitors.forEach((seat, index) => {
+      svg.append(shape('circle', { cx: cx + (index - (space.visitors.length - 1) / 2) * 9, cy: cy - 10, r: 3.5, fill: CLANS[seat], stroke: '#f6efe4' }));
+    });
+    if (space.port || space.offshore) svg.append(shape('text', { x: cx, y: cy - 11, class: 'extra', fill: ink }, '+1'));
+    if (space.coast) svg.append(shape('circle', { cx: cx - 7, cy: cy + 15, r: 3, class: 'coast' }));
+    if (space.border) svg.append(shape('rect', { x: cx + 4, y: cy + 12, width: 6, height: 6, class: 'border' }));
+    if (space.settlement) over.push(shape('path', { d: outline(space, byId), class: 'group' }));
   }
+  svg.append(...over);
   const hits = h('div', { class: 'hits' });
   for (const [id, option] of legal) {
     const space = spaces.find((item) => item.id === id);
@@ -438,7 +486,30 @@ function board(game) {
   wrap.style.width = `${Math.ceil(maxX - minX)}px`;
   wrap.style.height = `${Math.ceil(maxY - minY)}px`;
   wrap.append(svg, hits);
-  return h('div', { class: 'board-scroll' }, wrap);
+  return h('div', { class: 'board-side' }, h('div', { class: 'board-scroll' }, wrap), legend(game));
+}
+
+function legend(game) {
+  const item = (mark, text) => h('li', {}, h('i', { class: `key ${mark}` }), text);
+  return h('ul', { class: 'legend' },
+    item('group', 'One settlement'),
+    item('coast', 'Coast'),
+    game.mapId === 'scotland' ? item('border', 'English border') : null,
+    h('li', {}, h('b', {}, '+1 '), game.mapId === 'ireland' ? 'Offshore farm' : 'Port'),
+    item('secured', 'Castle nobody can take'),
+    game.mapId === 'scotland' ? h('li', {}, 'Dots on a cathedral: who has drawn there') : null,
+  );
+}
+
+/** The tiles set aside at the start. Only their owner sees them. */
+function setAside(game) {
+  const tiles = game.reserve?.[game.you];
+  if (game.over || !tiles || (Array.isArray(tiles) && !tiles.length)) return null;
+  if (typeof tiles === 'number') return h('p', {}, `${tiles} ${tiles === 1 ? 'tile' : 'tiles'} set aside, face down.`);
+  return h('div', { class: 'aside' },
+    h('h2', {}, game.mapId === 'ireland' ? 'Set aside for second-tile towers' : 'Set aside, out of this game'),
+    h('p', {}, tiles.map(tileLabel).join(' · ')),
+    game.mapId === 'ireland' ? h('p', { class: 'note' }, 'Look now. They turn face down when you place your first tile.') : null);
 }
 
 function side(game) {
@@ -447,6 +518,7 @@ function side(game) {
   const mine = you === game.turn;
   const handButtons = hand.map((tile, index) => h('button', {
     type: 'button',
+    disabled: !mine,
     class: index === ui.handIndex ? 'picked' : '',
     'aria-pressed': index === ui.handIndex ? 'true' : 'false',
     onclick: () => {
@@ -454,7 +526,6 @@ function side(game) {
       render();
     },
   }, tileLabel(tile)));
-  const discard = mine && game.options.some((option) => option.type === 'discard');
   const marks = mine && game.phase === 'mark'
     ? game.options.filter((option) => option.type === 'mark').map((option) => h('button', {
       type: 'button',
@@ -481,13 +552,13 @@ function side(game) {
       h('b', {}, String(game.scores[seat])),
       h('small', {}, `${game.supply[seat]} in supply`),
     ))),
-    mine && !game.over ? h('div', { class: 'hand' },
-      h('h2', {}, game.phase === 'bonus' ? 'Second tile' : 'Your tile'),
+    (mine || hand.length) && !game.over ? h('div', { class: 'hand' },
+      h('h2', {}, !mine ? 'Your next turn' : game.phase === 'bonus' ? 'Second tile' : 'Your tile'),
       ...handButtons,
-      discard ? h('button', { type: 'button', class: 'primary', onclick: () => act({ type: 'discard', handIndex: 0 }) }, 'Discard') : null,
       ...marks,
       ...picks,
     ) : null,
+    setAside(game),
     game.you < 0 && !game.over ? h('p', {}, 'You are watching.') : null,
     missionList(game),
     h('h2', {}, 'Log'),
@@ -504,7 +575,7 @@ function missionList(game) {
     parts.push(h('h2', {}, 'Public missions'));
     parts.push(h('ul', { class: 'missions' }, ...game.public.map((card) => h('li', {},
       h('strong', {}, card.title),
-      ` ${card.first}/${card.second}`,
+      ` ${card.first}/${card.second} · ${card.text}`,
       card.marker.length ? ` · marker ${card.marker.map((seat) => game.names[seat]).join(', ')}` : '',
       card.claims.length ? h('small', {}, card.claims.map((claim) => `${game.names[claim.seat]} ${claim.points}`).join(', ')) : null,
     ))));
