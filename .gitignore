@@ -1,0 +1,13 @@
+node_modules/
+# Rulebooks, scans, spreadsheets, audio and other people's files. Kept on disk, never published.
+*.pdf
+*.doc
+*.docx
+*.jpg
+*.jpeg
+*.png
+*.xlsx
+*.xls
+*.mp3
+*.rar
+*.jar

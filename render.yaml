@@ -1,0 +1,22 @@
+# One Node service. Tables live in memory on that single process.
+services:
+  - type: web
+    name: rebirth
+    runtime: node
+    # Free: no charge, but the service sleeps after about 15 minutes without visitors and takes
+    # up to a minute to wake. Change to "starter" for a server that stays awake.
+    plan: free
+    region: frankfurt
+    # Never raise this. A second instance would not know about the first one's tables.
+    numInstances: 1
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    # A deploy restarts the process and ends every live table. Push when nobody is playing.
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: SESSION_SECRET
+        generateValue: true
+      - fromGroup: game-zone # GAME_ZONE_URL and GAME_ZONE_KEY, already set up in Render.
