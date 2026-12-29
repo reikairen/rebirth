@@ -1,25 +1,11 @@
+import { rawMap } from '/shared/board.js';
+import { SIZE, TOWER_TEXT, boardArt, center, keyArt, missionArt, picture, tileArt, tokenArt } from './art.js';
+
 const app = document.querySelector('#app');
 const leaveBtn = document.querySelector('#leave');
 const helpBtn = document.querySelector('#help');
 const sheet = document.querySelector('#sheet');
 const params = new URLSearchParams(location.search);
-const SVG = 'http://www.w3.org/2000/svg';
-const SIZE = 26;
-const CLANS = ['#8f3d3a', '#2f5d50', '#3e4c68', '#a67c2d'];
-const INK = ['#f6efe4', '#f6efe4', '#f4efe4', '#241c16'];
-const GROUND = {
-  blank: '#efe4d0',
-  food: '#e4c56a',
-  energy: '#b7c7d4',
-  settlement: '#f7f1e6',
-  castle: '#5c4636',
-  cathedral: '#5f3f73',
-  tower: '#6b6459',
-};
-/** Neighbour across each side of a hex, in the order hexCorners lists the corners. */
-const SIDES = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]];
-const BONUS = { second: '2nd', score3: '+3', thirteen: '13', double: 'x2', draw3: 'draw', mission: 'card' };
-
 const ui = {
   name: localStorage.getItem('rebirth-name') || '',
   token: localStorage.getItem('rebirth-token') || '',
@@ -31,6 +17,11 @@ const ui = {
   error: '',
   handIndex: 0,
   stamp: '',
+  zoom: 1,
+  aim: '',
+  draft: '',
+  keyOpen: false,
+  fx: { at: 0, tiles: new Set(), castles: new Set(), gains: [], last: '' },
 };
 
 let ws;
@@ -110,6 +101,7 @@ function connect() {
     }
     if (msg.t === 'state') {
       ui.room = msg.room;
+      noteChanges(ui.game, msg.game);
       ui.game = msg.game;
       ui.you = msg.you;
       ui.skew = msg.now - Date.now();
@@ -135,6 +127,7 @@ function connect() {
       if (stamp !== ui.stamp) {
         ui.stamp = stamp;
         ui.handIndex = 0;
+        ui.aim = '';
       }
       render();
     }
@@ -267,7 +260,8 @@ function home() {
       if (code) send({ t: 'join', code, name: ui.name });
     },
   }, h('label', {}, 'Your name', field), code ? h('button', { type: 'submit', class: 'primary' }, 'Join') : null);
-  return h('section', { class: 'home' },
+  return h('section', { class: 'front' }, preview('scotland'), h('div', { class: 'panel' },
+    h('h1', {}, 'Rebuild the islands'),
     h('p', { class: 'lead' }, 'Scotland scores secret missions from its cathedrals. Ireland races for public missions and the bonuses on its round towers.'),
     form,
     h('div', { class: 'actions' },
@@ -289,11 +283,20 @@ function home() {
     ),
     code ? h('p', { class: 'note' }, `Table ${code.toUpperCase()} is open. Enter joins it.`) : null,
     ui.error ? h('p', { class: 'error', role: 'alert' }, ui.error) : null,
-  );
+  ));
 }
 
 function chatBox() {
-  const field = h('input', { name: 'chat', maxlength: '240', placeholder: 'Message the table', 'aria-label': 'Message' });
+  const field = h('input', {
+    id: 'chat',
+    name: 'chat',
+    value: ui.draft,
+    maxlength: '240',
+    autocomplete: 'off',
+    placeholder: 'Message the table',
+    'aria-label': 'Message',
+    oninput: (event) => { ui.draft = event.target.value; },
+  });
   return h('form', {
     class: 'chat',
     onsubmit: (event) => {
@@ -301,6 +304,7 @@ function chatBox() {
       const text = field.value.trim();
       if (!text) return;
       send({ t: 'chat', text });
+      ui.draft = '';
       field.value = '';
     },
   },
@@ -326,13 +330,13 @@ function lobby() {
     value: String(value),
     selected: room.settings.timer === value,
   }, value ? `${value / 60} min` : 'No clock')));
-  return h('section', { class: 'lobby' },
-    h('p', { class: 'code' }, room.code),
+  return h('section', { class: 'front' }, preview(room.settings.mapId), h('div', { class: 'panel' },
+    h('h1', { class: 'code' }, room.code),
     h('p', { class: 'note' }, 'Send this page’s address. Anyone with the link can take an empty seat.'),
     h('ul', { class: 'seats' }, ...room.seats.map((seat) => h('li', {},
-      seat.name,
+      h('span', {}, seat.name,
       seat.yours ? ' (you)' : '',
-      seat.bot ? '' : seat.connected ? '' : ' (away)',
+      seat.bot ? '' : seat.connected ? '' : ' (away)'),
       host && seat.bot ? h('button', { type: 'button', onclick: () => send({ t: 'remove-bot', id: seat.botId }) }, 'Remove') : null,
     ))),
     h('div', { class: 'settings' },
@@ -351,261 +355,299 @@ function lobby() {
     ) : h('p', {}, 'Waiting for the host to start.'),
     ui.error ? h('p', { class: 'error', role: 'alert' }, ui.error) : null,
     chatBox(),
-  );
-}
-
-function center(q, r) {
-  return [SIZE * (Math.sqrt(3) * q + (Math.sqrt(3) / 2) * r), SIZE * 1.5 * r];
-}
-
-function hexCorners(cx, cy) {
-  return Array.from({ length: 6 }, (_, i) => {
-    const angle = (Math.PI / 180) * (60 * i - 30);
-    return [(cx + SIZE * Math.cos(angle)).toFixed(1), (cy + SIZE * Math.sin(angle)).toFixed(1)];
-  });
-}
-
-function shape(tag, attrs, text) {
-  const node = document.createElementNS(SVG, tag);
-  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
-  if (text != null) node.textContent = text;
-  return node;
-}
-
-/** The outline round a settlement: every side that does not lead to a space of the same settlement. */
-function outline(space, byId) {
-  const corners = hexCorners(...center(space.q, space.r));
-  return SIDES.flatMap(([dq, dr], side) => {
-    if (byId.get(`${space.q + dq},${space.r + dr}`)?.settlement === space.settlement) return [];
-    return [`M${corners[side].join(' ')}L${corners[(side + 1) % 6].join(' ')}`];
-  }).join('');
+  ));
 }
 
 /** Everything the missions ask about a space, for its tooltip and for screen readers. */
 function spaceTitle(space, game) {
   const parts = [space.name || spaceLabel(space).replace(/^an? /, '')];
+  if (space.kind === 'tower' && space.bonus) parts.push(TOWER_TEXT[space.bonus]);
   if (space.settlement) parts.push(`settlement of ${space.settlementSize}`);
   if (space.port && !space.name) parts.push('port +1');
   if (space.offshore) parts.push(`${space.kind} space, +1`);
   if (space.coast) parts.push('coast');
   if (space.border) parts.push('English border');
   if (space.kind === 'castle') parts.push(space.holder == null ? 'nobody holds it' : `held by ${game.names[space.holder]}`);
+  if (space.secured) parts.push('nobody can take it now');
   if (space.visitors.length) parts.push(`visited by ${space.visitors.map((seat) => game.names[seat]).join(', ')}`);
   if (space.tile) parts.push(`${tileLabel(space.tile)}, ${game.names[space.tile.player]}`);
   return parts.join(', ');
 }
 
-function markOf(space) {
-  if (space.tile) {
-    if (space.tile.kind === 'settlement') return String(space.tile.houses);
-    return space.tile.kind === 'food' ? 'F' : 'E';
-  }
-  if (space.kind === 'food') return 'F';
-  if (space.kind === 'energy') return 'E';
-  if (space.kind === 'tower') return BONUS[space.bonus] || '';
-  return '';
+function art(svg, cls = '') {
+  const node = h('span', { class: `art ${cls}` });
+  node.innerHTML = svg;
+  return node;
 }
 
+/* The stage holds the board. It stays in the page between updates, so a pinch or a scroll is not cut off. */
+const scroller = h('div', { class: 'stage-scroll' });
+const stage = h('div', { class: 'stage' }, scroller, h('div', { class: 'zoom' },
+  h('button', { type: 'button', 'aria-label': 'Zoom in', onclick: () => setZoom(ui.zoom * 1.35) }, '+'),
+  h('button', { type: 'button', 'aria-label': 'Zoom out', onclick: () => setZoom(ui.zoom / 1.35) }, '−'),
+  h('button', { type: 'button', class: 'fit', onclick: () => setZoom(1) }, 'Fit')));
+let sheetBox = null;
+
+/** The board fits the stage at zoom 1. The point under the fingers, or the middle, stays where it is. */
+function setZoom(zoom, clientX, clientY) {
+  const wrap = scroller.firstElementChild;
+  if (!wrap || !sheetBox) return;
+  const view = scroller.getBoundingClientRect();
+  const before = wrap.getBoundingClientRect();
+  const px = clientX ?? view.left + view.width / 2;
+  const py = clientY ?? view.top + view.height / 2;
+  const fx = (px - before.left) / (before.width || 1);
+  const fy = (py - before.top) / (before.height || 1);
+  ui.zoom = Math.min(4, Math.max(1, zoom));
+  const fit = Math.min(view.width / sheetBox.w, view.height / sheetBox.h) * ui.zoom;
+  wrap.style.width = `${Math.floor(sheetBox.w * fit)}px`;
+  wrap.style.height = `${Math.floor(sheetBox.h * fit)}px`;
+  const after = wrap.getBoundingClientRect();
+  scroller.scrollLeft += after.left + fx * after.width - px;
+  scroller.scrollTop += after.top + fy * after.height - py;
+  stage.classList.toggle('zoomed', ui.zoom > 1);
+}
+
+new ResizeObserver(() => setZoom(ui.zoom)).observe(scroller);
+scroller.addEventListener('wheel', (event) => {
+  if (!event.ctrlKey) return;
+  event.preventDefault();
+  setZoom(ui.zoom * Math.exp(-event.deltaY / 250), event.clientX, event.clientY);
+}, { passive: false });
+let pinch = null;
+const spread = (touches) => Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
+scroller.addEventListener('touchstart', (event) => {
+  pinch = event.touches.length === 2 ? { from: spread(event.touches), zoom: ui.zoom } : null;
+}, { passive: true });
+scroller.addEventListener('touchmove', (event) => {
+  if (!pinch || event.touches.length !== 2) return;
+  event.preventDefault();
+  const [a, b] = event.touches;
+  setZoom(pinch.zoom * (spread(event.touches) / pinch.from), (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+}, { passive: false });
+
+/** Works out what the last update changed, so only that moves. A big jump, such as a reconnect, does not animate. */
+function noteChanges(before, after) {
+  const same = before && after && before.mapId === after.mapId && before.names.join() === after.names.join() && after.log.length >= before.log.length;
+  if (!same) {
+    ui.fx = { at: 0, tiles: new Set(), castles: new Set(), gains: [], last: '' };
+    return;
+  }
+  const old = new Map(before.spaces.map((space) => [space.id, space]));
+  const tiles = after.spaces.filter((space) => space.tile && !old.get(space.id)?.tile).map((space) => space.id);
+  const castles = after.spaces.filter((space) => space.holder != null && space.holder !== old.get(space.id)?.holder).map((space) => space.id);
+  const gains = after.scores.map((score, seat) => score - before.scores[seat]);
+  if (!tiles.length && !castles.length && gains.every((gain) => !gain)) return;
+  if (tiles.length > 4 || after.over) {
+    ui.fx = { at: 0, tiles: new Set(), castles: new Set(), gains: [], last: '' };
+    return;
+  }
+  ui.fx = { at: performance.now(), tiles: new Set(tiles), castles: new Set(castles), gains, last: tiles.at(-1) ?? ui.fx.last };
+}
+
+function boardFx(game) {
+  const age = performance.now() - ui.fx.at;
+  // A redraw part way through picks the movement up where it was.
+  const wrap = (kind, id, body) => {
+    const moves = age < 1600 && (kind === 'tile' ? ui.fx.tiles : ui.fx.castles).has(id);
+    return moves ? `<g class="${kind}-in" style="animation-delay:${Math.round((kind === 'tile' ? 0 : 260) - age)}ms">${body}</g>` : body;
+  };
+  let over = '';
+  const spot = game.spaces.find((space) => space.id === ui.fx.last);
+  const gain = spot?.tile ? ui.fx.gains[spot.tile.player] : 0;
+  if (gain > 0 && age < 1600) {
+    const [x, y] = center(spot.q, spot.r);
+    over = `<g transform="translate(${x.toFixed(1)} ${(y - 22).toFixed(1)})"><text class="gain" style="animation-delay:${Math.round(180 - age)}ms">+${gain}</text></g>`;
+  }
+  return { wrap, over, last: ui.fx.last };
+}
+
+const roughPointer = matchMedia('(pointer: coarse)');
+
 function board(game) {
-  const spaces = game.spaces;
-  const points = spaces.map((space) => center(space.q, space.r));
-  const minX = Math.min(...points.map((p) => p[0])) - SIZE - 8;
-  const minY = Math.min(...points.map((p) => p[1])) - SIZE - 8;
-  const maxX = Math.max(...points.map((p) => p[0])) + SIZE + 8;
-  const maxY = Math.max(...points.map((p) => p[1])) + SIZE + 8;
-  const svg = document.createElementNS(SVG, 'svg');
-  svg.setAttribute('viewBox', `${minX} ${minY} ${maxX - minX} ${maxY - minY}`);
-  svg.setAttribute('width', String(Math.ceil(maxX - minX)));
-  svg.setAttribute('height', String(Math.ceil(maxY - minY)));
-  svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', game.mapId === 'ireland' ? 'Ireland' : 'Scotland');
   const hand = myHand(game);
-  const byId = new Map(spaces.map((space) => [space.id, space]));
-  const over = [];
+  const byId = new Map(game.spaces.map((space) => [space.id, space]));
   const legal = new Map();
   if (game.you === game.turn && (game.phase === 'play' || game.phase === 'bonus')) {
     for (const option of game.options) {
       if (option.type === 'place' && (option.handIndex ?? 0) === ui.handIndex) legal.set(option.spaceId, option);
     }
   }
-  for (const space of spaces) {
-    const [cx, cy] = center(space.q, space.r);
-    const poly = document.createElementNS(SVG, 'polygon');
-    poly.setAttribute('points', hexCorners(cx, cy).join(' '));
-    const fill = space.tile ? CLANS[space.tile.player] : (GROUND[space.kind] || GROUND.blank);
-    poly.setAttribute('fill', fill);
-    poly.setAttribute('stroke', space.secured ? '#1f6b45' : '#241c16');
-    poly.setAttribute('stroke-width', space.secured ? '3' : '1.2');
-    const title = document.createElementNS(SVG, 'title');
-    title.textContent = spaceTitle(space, game);
-    poly.append(title);
-    svg.append(poly);
-    const text = document.createElementNS(SVG, 'text');
-    text.setAttribute('x', String(cx));
-    text.setAttribute('y', String(cy + 4));
-    text.setAttribute('text-anchor', 'middle');
-    const dark = space.kind === 'castle' || space.kind === 'cathedral' || space.kind === 'tower';
-    const ink = space.tile ? INK[space.tile.player] : dark ? '#f6efe4' : '#241c16';
-    text.setAttribute('fill', ink);
-    text.textContent = markOf(space);
-    svg.append(text);
-    if (space.holder != null && space.kind === 'castle') {
-      const flag = document.createElementNS(SVG, 'circle');
-      flag.setAttribute('cx', String(cx));
-      flag.setAttribute('cy', String(cy - 10));
-      flag.setAttribute('r', '4');
-      flag.setAttribute('fill', CLANS[space.holder]);
-      flag.setAttribute('stroke', '#f6efe4');
-      svg.append(flag);
-    }
-    if (dark && space.name && space.name !== 'Round tower') {
-      svg.append(shape('text', { x: cx, y: cy + (space.kind === 'tower' ? 14 : 6), class: 'site', fill: ink }, space.name.replace(/ (Castle|Cathedral)$/, '')));
-    }
-    space.visitors.forEach((seat, index) => {
-      svg.append(shape('circle', { cx: cx + (index - (space.visitors.length - 1) / 2) * 9, cy: cy - 10, r: 3.5, fill: CLANS[seat], stroke: '#f6efe4' }));
-    });
-    if (space.port || space.offshore) svg.append(shape('text', { x: cx, y: cy - 11, class: 'extra', fill: ink }, '+1'));
-    if (space.coast) svg.append(shape('circle', { cx: cx - 7, cy: cy + 15, r: 3, class: 'coast' }));
-    if (space.border) svg.append(shape('rect', { x: cx + 4, y: cy + 12, width: 6, height: 6, class: 'border' }));
-    if (space.settlement) over.push(shape('path', { d: outline(space, byId), class: 'group' }));
-  }
-  svg.append(...over);
-  const hits = h('div', { class: 'hits' });
+  if (!legal.has(ui.aim)) ui.aim = '';
+  const label = game.mapId === 'ireland' ? 'Ireland' : 'Scotland';
+  const { box, svg, over } = boardArt(game.mapId, game.spaces, { label, titleOf: (space) => spaceTitle(space, game), fx: boardFx(game) });
+  sheetBox = box;
+  const wrap = art(svg, 'board-wrap');
+  const ghost = legal.size ? picture(tileArt(hand[ui.handIndex], game.you)) : '';
   for (const [id, option] of legal) {
-    const space = spaces.find((item) => item.id === id);
+    const space = byId.get(id);
     const [cx, cy] = center(space.q, space.r);
-    hits.append(h('button', {
+    const width = Math.sqrt(3) * SIZE;
+    const button = h('button', {
       type: 'button',
-      class: 'hex-hit',
-      style: `left:${cx - minX - SIZE}px;top:${cy - minY - SIZE}px;width:${SIZE * 2}px;height:${SIZE * 2}px`,
-      'aria-label': `Place ${tileLabel(hand[ui.handIndex])} on ${spaceLabel(space)}`,
-      onclick: () => act({ type: 'place', spaceId: option.spaceId, handIndex: option.handIndex ?? 0 }),
-    }));
+      class: `hex-hit${ui.aim === id ? ' aimed' : ''}`,
+      style: `left:${((cx - width / 2 - box.x) / box.w) * 100}%;top:${((cy - SIZE - box.y) / box.h) * 100}%;width:${(width / box.w) * 100}%;height:${((SIZE * 2) / box.h) * 100}%`,
+      'aria-label': `Place ${tileLabel(hand[ui.handIndex])} on ${spaceTitle(space, game)}`,
+      title: spaceTitle(space, game),
+      onclick: () => {
+        // Hexes are small under a finger, so the first tap shows the tile and the second places it.
+        if (roughPointer.matches && ui.aim !== id) {
+          ui.aim = id;
+          render();
+          return;
+        }
+        ui.aim = '';
+        act({ type: 'place', spaceId: option.spaceId, handIndex: option.handIndex ?? 0 });
+      },
+    });
+    button.innerHTML = `<svg class="ring" viewBox="0 0 45 52" aria-hidden="true"><path class="casing" d="M22.5 4L41 14.8V37.2L22.5 48L4 37.2V14.8Z"/><path d="M22.5 4L41 14.8V37.2L22.5 48L4 37.2V14.8Z"/></svg><span class="ghost">${ghost}</span>`;
+    wrap.append(button);
   }
-  const wrap = h('div', { class: 'board-wrap' });
-  wrap.style.width = `${Math.ceil(maxX - minX)}px`;
-  wrap.style.height = `${Math.ceil(maxY - minY)}px`;
-  wrap.append(svg, hits);
-  return h('div', { class: 'board-side' }, h('div', { class: 'board-scroll' }, wrap), legend(game));
+  wrap.insertAdjacentHTML('beforeend', over);
+  scroller.replaceChildren(wrap);
+  return stage;
 }
 
-function legend(game) {
-  const item = (mark, text) => h('li', {}, h('i', { class: `key ${mark}` }), text);
-  return h('ul', { class: 'legend' },
-    item('group', 'One settlement'),
-    item('coast', 'Coast'),
-    game.mapId === 'scotland' ? item('border', 'English border') : null,
-    h('li', {}, h('b', {}, '+1 '), game.mapId === 'ireland' ? 'Offshore farm' : 'Port'),
-    item('secured', 'Castle nobody can take'),
-    game.mapId === 'scotland' ? h('li', {}, 'Dots on a cathedral: who has drawn there') : null,
-  );
+function key(game) {
+  return h('details', { class: 'key', id: 'key', open: ui.keyOpen, ontoggle: (event) => { ui.keyOpen = event.target.open; } },
+    h('summary', {}, 'Map key'),
+    h('ul', {}, ...keyArt(game.mapId).map(([svg, text]) => h('li', {}, art(svg), text))));
+}
+
+function token(seat) {
+  return art(picture(tokenArt(seat, 1), 46), 'token');
 }
 
 /** The tiles set aside at the start. Only their owner sees them. */
 function setAside(game) {
   const tiles = game.reserve?.[game.you];
   if (game.over || !tiles || (Array.isArray(tiles) && !tiles.length)) return null;
-  if (typeof tiles === 'number') return h('p', {}, `${tiles} ${tiles === 1 ? 'tile' : 'tiles'} set aside, face down.`);
+  if (typeof tiles === 'number') return h('p', { class: 'aside' }, `${tiles} ${tiles === 1 ? 'tile' : 'tiles'} set aside, face down.`);
   return h('div', { class: 'aside' },
-    h('h2', {}, game.mapId === 'ireland' ? 'Set aside for second-tile towers' : 'Set aside, out of this game'),
-    h('p', {}, tiles.map(tileLabel).join(' · ')),
-    game.mapId === 'ireland' ? h('p', { class: 'note' }, 'Look now. They turn face down when you place your first tile.') : null);
+    h('p', {}, game.mapId === 'ireland' ? 'Set aside for second-tile towers. Look now: they turn face down when you place your first tile.' : 'Set aside, out of this game'),
+    h('div', { class: 'aside-tiles' }, ...tiles.map((tile) => h('span', { role: 'img', 'aria-label': tileLabel(tile), title: tileLabel(tile) }, art(picture(tileArt(tile, game.you)))))));
 }
 
-function side(game) {
-  const you = game.you;
-  const hand = myHand(game);
-  const mine = you === game.turn;
-  const handButtons = hand.map((tile, index) => h('button', {
-    type: 'button',
-    disabled: !mine,
-    class: index === ui.handIndex ? 'picked' : '',
-    'aria-pressed': index === ui.handIndex ? 'true' : 'false',
-    onclick: () => {
-      ui.handIndex = index;
-      render();
-    },
-  }, tileLabel(tile)));
-  const marks = mine && game.phase === 'mark'
-    ? game.options.filter((option) => option.type === 'mark').map((option) => h('button', {
-      type: 'button',
-      onclick: () => act({ type: 'mark', missionId: option.missionId }),
-    }, `Marker on ${option.title}`))
-    : [];
-  const picks = mine && game.phase === 'pick'
-    ? game.options.filter((option) => option.type === 'pick').map((option) => h('button', {
-      type: 'button',
-      onclick: () => act({ type: 'pick', handIndex: option.handIndex }),
-    }, tileLabel(option.tile)))
-    : [];
-  const winners = game.over
-    ? h('p', { class: 'result' }, game.winners.length > 1
+function status(game) {
+  const age = performance.now() - ui.fx.at;
+  const who = game.over
+    ? game.winners.length > 1
       ? `${game.winners.map((seat) => game.names[seat]).join(' and ')} share the win.`
-      : `${game.names[game.winners[0]]} wins.`)
-    : null;
-  return h('aside', { class: 'side' },
-    h('p', { id: 'clock', class: 'clock' }, clockText()),
-    winners,
-    h('ol', { class: 'scores' }, ...game.names.map((name, seat) => h('li', {},
-      h('i', { style: `background:${CLANS[seat]}` }),
-      h('span', {}, name),
-      h('b', {}, String(game.scores[seat])),
-      h('small', {}, `${game.supply[seat]} in supply`),
-    ))),
-    (mine || hand.length) && !game.over ? h('div', { class: 'hand' },
-      h('h2', {}, !mine ? 'Your next turn' : game.phase === 'bonus' ? 'Second tile' : 'Your tile'),
-      ...handButtons,
-      ...marks,
-      ...picks,
-    ) : null,
-    setAside(game),
-    game.you < 0 && !game.over ? h('p', {}, 'You are watching.') : null,
-    missionList(game),
-    h('h2', {}, 'Log'),
-    h('ol', { class: 'log' }, ...game.log.slice(-12).map((line) => h('li', {}, line.text))),
+      : `${game.names[game.winners[0]]} wins.`
+    : game.you === game.turn ? 'Your turn' : `${game.names[game.turn].replace(' (computer)', '')} to play`;
+  return h('section', { class: 'status' },
+    h('div', { class: 'turn' }, h('h1', {}, who), h('p', { id: 'clock', class: 'clock' }, clockText())),
+    h('ol', { class: 'scores' }, ...game.names.map((name, seat) => {
+      const gain = age < 1900 ? ui.fx.gains[seat] : 0;
+      return h('li', { class: seat === game.turn && !game.over ? 'now' : '' },
+        token(seat),
+        h('span', { class: 'who' }, name.replace(' (computer)', ''), name.endsWith(' (computer)') ? h('span', { class: 'bot' }, ' (computer)') : null, h('small', {}, `${game.supply[seat]} left`)),
+        gain > 0 ? h('span', { class: 'plus', style: `animation-delay:${Math.round(180 - age)}ms` }, `+${gain}`) : null,
+        h('b', {}, String(game.scores[seat])));
+    })),
     ui.you?.host && game.over ? h('button', { type: 'button', class: 'primary', onclick: () => send({ t: 'rematch' }) }, 'Play again') : null,
-    ui.error ? h('p', { class: 'error', role: 'alert' }, ui.error) : null,
-    chatBox(),
   );
+}
+
+function tileButton(tile, seat, attrs) {
+  return h('button', { type: 'button', ...attrs, class: `piece ${attrs.class ?? ''}` }, art(picture(tileArt(tile, seat), 47)), h('span', {}, tileLabel(tile)));
+}
+
+/** Your tile and any choice you owe. On a phone it stays at the bottom of the screen. */
+function dock(game) {
+  if (game.you < 0) return h('section', { class: 'dock' }, h('p', {}, game.over ? 'The game is over.' : 'You are watching.'));
+  if (game.over) return null;
+  const hand = myHand(game);
+  const mine = game.you === game.turn;
+  const marks = mine && game.phase === 'mark' ? game.options.filter((option) => option.type === 'mark') : [];
+  const picks = mine && game.phase === 'pick' ? game.options.filter((option) => option.type === 'pick') : [];
+  const heading = marks.length ? 'Put your ×2 marker on a mission'
+    : picks.length ? 'Choose your second tile'
+      : !mine ? 'Your next tile'
+        : game.phase === 'bonus' ? 'Place your second tile'
+          : hand.length > 1 ? 'Choose one of these tiles' : 'Place your tile';
+  return h('section', { class: `dock${mine ? ' mine' : ''}` },
+    h('h2', {}, heading),
+    h('div', { class: `hand${marks.length ? ' marks' : ''}` },
+      ...hand.map((tile, index) => tileButton(tile, game.you, {
+        disabled: !mine,
+        class: mine && index === ui.handIndex ? 'picked' : '',
+        'aria-pressed': index === ui.handIndex ? 'true' : 'false',
+        onclick: () => {
+          ui.handIndex = index;
+          render();
+        },
+      })),
+      ...picks.map((option) => tileButton(option.tile, game.you, { onclick: () => act({ type: 'pick', handIndex: option.handIndex }) })),
+      ...marks.map((option) => h('button', { type: 'button', class: 'mark', onclick: () => act({ type: 'mark', missionId: option.missionId }) }, `Marker on ${option.title}`))),
+    ui.aim ? h('p', { class: 'hint' }, 'Tap the same space again to place it.') : null,
+    setAside(game),
+    ui.error ? h('p', { class: 'error', role: 'alert' }, ui.error) : null,
+  );
+}
+
+function missionCard(card, game, isPublic) {
+  const { ground, svg } = missionArt(card);
+  const first = card.claims?.some((claim) => claim.first);
+  return h('li', { class: 'mission' },
+    h('div', { class: 'mission-art', style: `background:${ground}` }, art(svg),
+      h('span', { class: 'coins' }, isPublic
+        ? [h('b', { class: first ? 'gone' : '', title: 'For the first clan' }, String(card.first)), h('b', { class: 'later', title: 'For everyone after' }, String(card.second))]
+        : h('b', {}, String(card.points ?? card.first)))),
+    h('strong', {}, card.title),
+    h('p', {}, card.text),
+    isPublic && (card.marker.length || card.claims.length) ? h('ul', { class: 'claims' },
+      ...card.marker.map((seat) => h('li', { title: `${game.names[seat]}’s ×2 marker` }, token(seat), '×2')),
+      ...card.claims.map((claim) => h('li', { title: `${game.names[claim.seat]} scored ${claim.points}` }, token(claim.seat), String(claim.points)))) : null);
 }
 
 function missionList(game) {
   const parts = [];
-  if (game.public?.length) {
-    parts.push(h('h2', {}, 'Public missions'));
-    parts.push(h('ul', { class: 'missions' }, ...game.public.map((card) => h('li', {},
-      h('strong', {}, card.title),
-      ` ${card.first}/${card.second} · ${card.text}`,
-      card.marker.length ? ` · marker ${card.marker.map((seat) => game.names[seat]).join(', ')}` : '',
-      card.claims.length ? h('small', {}, card.claims.map((claim) => `${game.names[claim.seat]} ${claim.points}`).join(', ')) : null,
-    ))));
-  }
+  const group = (title, cards, isPublic) => parts.push(h('h2', {}, title), h('ul', { class: 'missions' }, ...cards.map((card) => missionCard(card, game, isPublic))));
   const mine = game.missions?.[game.you];
-  if (Array.isArray(mine) && mine.length) {
-    parts.push(h('h2', {}, game.mapId === 'ireland' ? 'Private missions' : 'Your missions'));
-    parts.push(h('ul', { class: 'missions' }, ...mine.map((card) => h('li', {}, h('strong', {}, card.title), ` ${card.text}`))));
-  } else if (typeof mine === 'number' && mine) {
-    parts.push(h('p', {}, `${mine} secret ${mine === 1 ? 'mission' : 'missions'}.`));
-  }
+  if (game.public?.length) group('Public missions', game.public, true);
+  if (Array.isArray(mine) && mine.length) group(game.mapId === 'ireland' ? 'Private missions' : 'Your missions', mine, false);
+  else if (typeof mine === 'number' && mine) parts.push(h('p', {}, `${mine} secret ${mine === 1 ? 'mission' : 'missions'}.`));
+  else if (game.mapId === 'scotland' && game.you >= 0) parts.push(h('h2', {}, 'Your missions'), h('p', { class: 'note' }, 'Build beside a cathedral to draw your first secret mission.'));
   return parts;
 }
 
 function table() {
   const game = ui.game;
-  const who = game.over ? 'The game is over.' : `${game.names[game.turn]} to play.`;
   return h('section', { class: 'table' },
-    h('p', { class: 'turn' }, who),
+    status(game),
     board(game),
-    side(game),
+    dock(game),
+    h('aside', { class: 'info', id: 'info' },
+      missionList(game),
+      key(game),
+      h('h2', {}, 'Log'),
+      h('ol', { class: 'log', id: 'log' }, ...game.log.slice(-12).reverse().map((line) => h('li', {}, line.text))),
+      chatBox()),
   );
 }
 
+/** A quiet picture of the country, before a game has started. */
+function preview(mapId) {
+  const bare = rawMap(mapId).map((space) => ({ ...space, bonus: '', tile: null, holder: null, visitors: [], secured: false }));
+  const { svg, over } = boardArt(mapId, bare, { label: mapId === 'ireland' ? 'Map of Ireland' : 'Map of Scotland' });
+  return art(svg + over, 'preview');
+}
+
 function render() {
+  const held = document.activeElement?.id;
+  const places = ['info', 'log'].map((id) => [id, document.getElementById(id)?.scrollTop ?? 0]);
+  const [left, top] = [scroller.scrollLeft, scroller.scrollTop];
+  document.body.classList.toggle('playing', Boolean(ui.room && ui.game));
   if (!ui.room) show(home());
   else if (!ui.game) show(lobby());
   else show(table());
-  const clock = document.querySelector('#clock');
-  if (clock) clock.textContent = clockText();
+  if (ui.game) {
+    setZoom(ui.zoom);
+    scroller.scrollTo(left, top);
+  }
+  for (const [id, place] of places) if (place) document.getElementById(id)?.scrollTo(0, place);
+  if (held) document.getElementById(held)?.focus({ preventScroll: true });
 }
 
 setInterval(() => {

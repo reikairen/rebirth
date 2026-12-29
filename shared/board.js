@@ -162,6 +162,11 @@ export function rawMap(mapId) {
   return maps()[mapId];
 }
 
+/** The hexes just over the English border. Nobody builds there; the client draws them as land. */
+export function englandCells(mapId) {
+  return mapId === 'scotland' ? ENGLAND.map(([row, column]) => hexAt(row, column)) : [];
+}
+
 /** What the rulebook and the cards fix about each map: [full board, 2 players]. */
 const PUBLISHED = {
   scotland: { castle: [21, 15], cathedral: [8, 8], tower: [0, 0], covered: 32, sizes: { 1: [6, 5], 2: [9, 4], 3: [4, 4], 4: [0, 0] }, port: 8, offshore: 0, border: 5 },
