@@ -513,25 +513,33 @@ function seatsAt(values, target) {
 
 export function missionMet(state, seat, card) {
   if (card.kind === 'bonus') return true;
-  if (card.kind === 'adjacent') return most(state, seat, (who) => adjacentTo(state, who, card.spaceId));
-  if (card.kind === 'most-cathedrals') return most(state, seat, (who) => cathedralsVisited(state, who));
-  if (card.kind === 'most-castles') return most(state, seat, (who) => castlesHeld(state, who));
-  if (card.kind === 'most-ports') return most(state, seat, (who) => countSpaces(state, who, (s) => s.port));
-  if (card.kind === 'longest-coast') return most(state, seat, (who) => longestRun(state, who, (s) => s.coast, sharesShore));
-  if (card.kind === 'border') return most(state, seat, (who) => countSpaces(state, who, (s) => s.border));
-  if (card.kind === 'small-own') return most(state, seat, (who) => settlementCount(state, who, 1, true));
-  if (card.kind === 'medium-own') return most(state, seat, (who) => settlementCount(state, who, 2, true));
-  if (card.kind === 'medium-presence') return most(state, seat, (who) => settlementCount(state, who, 2, false));
-  if (card.kind === 'large-presence') return most(state, seat, (who) => settlementCount(state, who, 3, false));
-  if (card.kind === 'largest') return most(state, seat, (who) => maxCluster(state, who, card.farm));
-  if (card.kind === 'most-clusters') return most(state, seat, (who) => clusters(state, who, card.farm).filter((size) => size >= 3).length);
-  if (card.kind === 'count-settlements') return settlementCount(state, seat, card.size, card.own) >= card.n;
-  if (card.kind === 'coast-run') return longestRun(state, seat, (s) => s.coast, sharesShore) >= card.n;
-  if (card.kind === 'offshore') return countSpaces(state, seat, (s) => s.offshore) >= card.n;
-  if (card.kind === 'around-one') return bestAround(state, seat, card.site) >= card.n;
-  if (card.kind === 'link') return bestLink(state, seat, card.site) >= card.n;
-  if (card.kind === 'clusters-n') return clusters(state, seat, card.farm).filter((size) => size >= 3).length >= card.n;
-  return false;
+  if (card.n != null) return missionCount(state, seat, card) >= card.n;
+  return most(state, seat, (who) => missionCount(state, who, card));
+}
+
+/** The number a mission compares: against the other clans, or against its own target `n`. */
+export function missionCount(state, seat, card) {
+  switch (card.kind) {
+    case 'adjacent': return adjacentTo(state, seat, card.spaceId);
+    case 'most-cathedrals': return cathedralsVisited(state, seat);
+    case 'most-castles': return castlesHeld(state, seat);
+    case 'most-ports': return countSpaces(state, seat, (s) => s.port);
+    case 'longest-coast':
+    case 'coast-run': return longestRun(state, seat, (s) => s.coast, sharesShore);
+    case 'border': return countSpaces(state, seat, (s) => s.border);
+    case 'small-own': return settlementCount(state, seat, 1, true);
+    case 'medium-own': return settlementCount(state, seat, 2, true);
+    case 'medium-presence': return settlementCount(state, seat, 2, false);
+    case 'large-presence': return settlementCount(state, seat, 3, false);
+    case 'largest': return maxCluster(state, seat, card.farm);
+    case 'most-clusters':
+    case 'clusters-n': return clusters(state, seat, card.farm).filter((size) => size >= 3).length;
+    case 'count-settlements': return settlementCount(state, seat, card.size, card.own);
+    case 'offshore': return countSpaces(state, seat, (s) => s.offshore);
+    case 'around-one': return bestAround(state, seat, card.site);
+    case 'link': return bestLink(state, seat, card.site);
+    default: return 0;
+  }
 }
 
 function missionPoints(state, seat, card) {
