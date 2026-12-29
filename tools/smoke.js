@@ -37,9 +37,9 @@ ws.send(JSON.stringify({ t: 'practice', name: 'Ada', mapId: 'scotland', players:
 let state = await wait((msg) => msg.t === 'state' && msg.game);
 check(state.room.settings.listed === false, 'practice is unlisted');
 check(app.rooms.waitingTables().length === 0, 'zone list empty');
-const action = chooseAction(state.game);
 const id = 'smoke-move';
 if (state.game.turn === state.you.seat) {
+  const action = chooseAction(state.game);
   ws.send(JSON.stringify({ t: 'act', id, ...action }));
   ws.send(JSON.stringify({ t: 'act', id, ...action }));
   const acks = [];

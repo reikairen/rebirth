@@ -4,7 +4,7 @@ Place farms and settlements, and take the castles beside them.
 
 An unofficial table for Reiner Knizia's Rebirth, for 2 to 4 players, each in their own browser. Empty seats can be computers. Scotland and Ireland are both here. It uses none of the published artwork.
 
-The hex maps are reconstructions. They match the published counts of settlements, castles, cathedrals, towers, ports and the named tie-break sites, including an energy space between Neidpath and Edinburgh Cathedral. They are not tracings of the printed boards. The mix of settlement house values, five 1s, four 2s, two 3s and one 4, is a reconstruction as well.
+The hex maps follow the printed boards, transcribed from the pictures in the rulebook, with the covered spaces for 2 players.
 
 ## Play
 

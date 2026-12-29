@@ -2,13 +2,15 @@
 
 Extracted from a BoardGameGeek forum export (247 threads, exported 2026-12-29). This is not the rulebook. It is strong on rulings and edge cases and weak on raw component data.
 
+**Checked against the English rulebook (v1.1) and the card pictures on 2026-12-29.** Where the forum export and the rulebook differed, the text below now follows the rulebook and says "rulebook". The maps in `shared/board.js` were transcribed from the board pictures on rulebook pages 2 and 6.
+
 ## 0. Instructions for the LLM using this file
 
 1. Read the existing v1 code first. Nothing here assumes how v1 is structured, what it already gets right, or what its data model looks like.
 2. Audit v1 rule by rule against sections 2 to 10. For each rule, decide whether v1 matches, differs, or lacks it, then fix it.
 3. Decide the open items in section 14 yourself. Each has a recommended default. Where a rule is tagged [U], implement the default behind a named config flag so it can be flipped once the rulebook is checked. Do not stop to ask the user unless you are blocked.
 4. Turn section 13 into automated tests. Most cases come straight from rulings in the forum.
-5. Do not change v1's board data (hex layout, space types, castle and cathedral positions) on the strength of this file. The export contains no board topology. Use the counts in section 2 only as sanity checks.
+5. The board data comes from the rulebook pictures, not from this file. `auditMap` checks it against the published counts. Do not change it on the strength of a forum post.
 
 Confidence tags:
 - **[C]** confirmed: rulebook text quoted in a thread, a publisher reply (Harry Apart or Max Kosek of Mighty Boards), or several users agreeing.
@@ -35,7 +37,7 @@ Rules threads that exported empty. Their titles show where players get confused,
 
 - Players: 2 to 4. No official solo mode (a fan-made one exists, section 11).
 - **Tiles per player: 36** [C] (#118). Split 12 food farms, 12 energy farms, 12 settlements [L]. The 12/12 farm split is inferred from players' arithmetic (splits of "3/9" and "1/11", a "twelve cluster", and 42 points at stake for the 9th to 12th farm, #146). Settlements are the remainder.
-- Settlement tiles show 1 to 4 houses [C] (#33, #204). Distribution across values is [U]. Known: at least one each of 2, 3 and 4 (removed at 4 players), and several 1-house tiles.
+- Settlement tiles: 3 each of 1, 2, 3 and 4 houses [C] (rulebook page 1, tile picture). Farms: 12 food and 12 energy [C] (same).
 - Castle pieces: 14 per player in the first printing and Kickstarter edition, 12 in later printings [C] (#213, publisher).
 - Cathedral pieces: 8 per player [L] (one per cathedral space). On Ireland they mark public missions a player has scored (#95, #19).
 - One ×2 marker per player, Ireland only [C] (#191, #235).
@@ -58,7 +60,7 @@ Rules threads that exported empty. Their titles show where players get confused,
 6. Resulting supply sizes and normal turn counts [C] (#118): Scotland 34 at 2 or 3 players, 25 at 4. Ireland 32 at 2 or 3 players, 23 at 4, plus up to 4 bonus placements.
 7. Each player draws 1 tile as their hand [L] (#168).
 8. Scotland: shuffle the mission deck face down.
-9. Ireland: 8 of the 12 mission cards, chosen at random, are laid face up as public missions. The other 4 are the private deck [L] (#33, #19). Tower bonus tiles go on the 14 tower spaces; whether placement is random or fixed is [U] (a house variant flips them face down, which implies they are normally face up from the start, #146).
+9. Ireland: 8 of the 12 mission cards, chosen at random, are laid face up as public missions. The other 4 are the private deck [L] (#33, #19). Tower bonus tiles are shuffled, placed at random on the 14 tower spaces and flipped face up [C] (rulebook page 6).
 10. Start player is random; play runs clockwise [L] (#146).
 
 ## 4. Turn structure
@@ -70,9 +72,9 @@ Scotland [C] (#224, #14, #4):
 
 The game ends when every player has placed all their supply tiles [C] (#118). Everyone gets the same number of turns.
 
-If a tile has no legal space it cannot be played [L] (#157). With correct setup this should never happen; the thread's cause was a setup error. One review says the game also ends when no legal move exists (#25). Default: skip the placement, discard the tile, continue.
+If a tile has no legal space it cannot be played [L] (#157). With correct setup this should never happen; the thread's cause was a setup error. One review says the game also ends when no legal move exists (#25). It cannot happen here: on both maps, at 2, 3 and 4 players, there are at least as many settlement spaces as settlement tiles, and as many farm spaces (food, energy and blank together) as farm tiles, set-aside tiles included. `createGame` checks this and throws if it ever fails, so there is no discard move.
 
-Whether the hand tile is visible to opponents is [U].
+The hand tile is private [C] (rulebook page 2, setup step 9).
 
 ## 5. Placement rules
 
@@ -80,7 +82,8 @@ Whether the hand tile is visible to opponents is [U].
 - Food farm: a food-symbol space or a blank space [C] (#14, #33, #245).
 - Energy farm: an energy-symbol space or a blank space [C] (same).
 - Settlement tile: a settlement space only [C] (same).
-- Forgetting that farms may use blank spaces is the most common beginner error (#245, #11, #157). One poster in #157 wrote that a food tile can go on energy spaces; every other source contradicts this, so treat it as a slip.
+- Exception: when no space of a farm's own type and no blank space is left anywhere, that farm may go on the other farm type's space [C] (rulebook page 2).
+- Forgetting that farms may use blank spaces is the most common beginner error (#245, #11, #157). One poster in #157 wrote that a food tile can go on energy spaces; that is true only under the exception above.
 - Castle, cathedral and tower spaces never hold tiles.
 
 ## 6. Scoring a placement
@@ -107,7 +110,7 @@ Whether the hand tile is visible to opponents is [U].
 | Large, 3 spaces | 8 | 5 | 0 | [C] #216, #244 |
 | 4 spaces, Ireland | 12 | 8 | 5 | [L] #199 |
 
-- Unclaimed places go to the winner. Alone in a medium: 8. Alone in a large: 13 [C] (#204 publisher, #216). In a 4-space settlement with only two players, the winner gets 12 + 5 = 17 and the other gets 8 [C] (#199 citing the rulebook). Alone in a 4-space settlement: 25 by extension [U].
+- Unclaimed places go to the winner. Alone in a medium: 8. Alone in a large: 13 [C] (#204 publisher, #216). In a 4-space settlement with only two players, the winner gets 12 + 5 = 17 and the other gets 8 [C] (#199 citing the rulebook). Alone in a 4-space settlement: 25 [C] (rulebook page 7).
 - **Ties** [C] (rulebook quoted in #121): the player who completed the settlement loses all ties. Remaining ties favour players in clockwise order starting from that player. Tied players do not share; they take consecutive places (#216).
 - **End of game:** in each incomplete settlement every player scores their own influence there [C] (#214 publisher, #169).
 - The English rulebook's page 3 graphic for a large settlement wrongly shows 5 and 3. The correct values are 8 and 5 [C] (#244, publisher).
@@ -123,7 +126,7 @@ Whether the hand tile is visible to opponents is [U].
 - Control can flip repeatedly. Swap the piece each time.
 - A tile next to both a castle and a cathedral triggers both [C] (#85). A tile next to two castles would resolve both, though no such space exists on the official maps (#85).
 - End of game: 5 points per castle you control [C] (#14, #33).
-- No rule was found for a player running out of castle pieces [U]. Default: no cap.
+- No rule covers a player running out of castle pieces [U]. No cap: the pieces are only markers, and the publisher calls 12 each more than enough (#213).
 
 Sufficient algorithm (the placing player is the only one whose count rises):
 
@@ -161,16 +164,16 @@ UI idea from #9: show a castle as "secured" once no opponent can still overtake 
 ### Card types attested in the export (not the full deck)
 - Most spaces adjacent to a named cathedral: Dumfries, Perth, Aberdeen (#126, #208, #91).
 - Most spaces adjacent to a named castle (#126, #91).
-- Longest contiguous coastline. The card shows which spaces count; castles do not (#34, #219). Details are [U] (#178 and #221 are empty).
+- Longest contiguous coastline. The spaces that count are all those that touch the sea; castles do not (#34, #219). The run follows the shore and does not cut across land [L] (RulesPal, community consensus, no official ruling). In code, two coast spaces are linked only if they are neighbours and one sea position touches both. Castles, cathedrals and covered spaces count as land.
 - Most castles (#19).
-- Largest farm (#47). A "most number of farms" card may also exist (#165 title only) [U].
+- Largest farm (#47), and most farms of 3 or more tiles, for each farm type [C] (card pictures). A 6-tile farm is one farm, not two [L] (RulesPal, community consensus).
 - Most ports (#204).
 - Medium Settlements Presence and Large Settlements Presence: number of settlements of that size where you have at least one tile. Incomplete settlements count [C] (#231, #214 publisher).
 - Medium Settlements Ownership: number of medium settlements you fully occupy. Incomplete ones do not count [C] (#214 publisher).
 - Small Settlements Ownership: number of small settlements you occupy (#231).
-- A card about touching the most cathedrals (#95), and one involving the English border (#204) [U].
+- Most cathedrals visited, and most of the five English border spaces, not counting the castle there [C] (card pictures).
 
-Several castles and cathedrals share a name or have similar names (Invergarry and Inveraray; places with both a castle and a cathedral) (#91). Key cards to space IDs, not display names.
+Several castles and cathedrals share a name or have similar names (Invergarry and Inveraray; places with both a castle and a cathedral) (#91). Cards are keyed to space IDs, not display names. The names in `shared/board.js` were checked against overhead photos of both boards (boardgamereview.co.uk).
 
 ## 9. Ireland
 
@@ -189,40 +192,40 @@ Same core rules, with these changes: no cathedrals, round towers instead, public
 | Draw 3 tiles | 2 | At end of turn draw 3 instead of 1 and choose one to play next turn [L] (#14, #172; count from the title of #192). |
 | Draw a mission | 1 | Draw 1 private mission card. Once only, however many spaces you hold next to it [C] (#167). |
 
-- At most one bonus placement per turn. A second tile cannot grant a third [C] (#172, #146).
+- At most one bonus placement per turn. A second tile cannot grant a third [C] (rulebook page 8, #172, #146). The ability is ignored and the tower is used up for that player: bonuses fire the first time you are adjacent, and that time has passed. Decided 2026-12-29 on the literal wording; no publisher ruling on this case was found.
 - The second tile is scored normally and can trigger other tower types, for example a ×2 tower [L] (#172).
-- Whether the clan-board tile is chosen or drawn blind is [U]. One player describes it as a tile you don't fully know (#146).
-- Whether ×2 can go on a mission you have already scored is [U] (#238 empty).
+- The clan-board tile is drawn at random from those left [C] (rulebook page 8). The owner looks at all four during setup, then shuffles them face down [C] (page 6). Looking again later is probably not allowed [L] (RulesPal, unconfirmed), so the table hides them once that player has placed a first tile.
+- ×2 goes only on a public mission you have not completed yet, and doubles it if you complete it later in the game [C] (rulebook page 8). It never doubles a mission that the marker-earning tile itself completed. A second tile on the same turn is a later placement, so if it completes the marked mission, that scores double. Decided 2026-12-29 by joining two publisher rulings reported by RulesPal (missions score when the completing tile goes down; the first tile is scored before the second is drawn). Neither was seen first-hand, and no ruling covers this exact case.
 
 ### Turn timing on Ireland
-Best-supported sequence, summarised by a user from a publisher ruling that the ×2 marker can apply to a mission completed on the same turn [L] (#172):
+The rulebook lists public missions before round towers in step 2 of the turn. An earlier version of these notes put towers first, on the strength of one user's summary in #172; that was wrong.
 
 1. Place tile.
-2. Castles and towers. Bonus placements and bonus draws are deferred to steps 5 and 6.
-3. Score the tile.
-4. Check and score public missions.
-5. If a second tile was granted, repeat 1 to 4 once.
+2. Score the tile and check castles.
+3. Check and score public missions.
+4. Tower bonuses, including placing the ×2 marker. Bonus placements and bonus draws are deferred to steps 5 and 6.
+5. If a second tile was granted, repeat 1 to 4 once. A marker placed after the first tile doubles a mission the second tile completes.
 6. Draw (3 if a Draw 3 tower fired, keep 1).
 
-The publisher's reply in that thread is ambiguous, and one group house-rules missions before towers. Make the order of steps 2 to 4 a config option.
+The old order is still available: `irelandTimingOrder: 'towers-first'` together with `x2SameTurn: true`.
 
 ### Public missions
 - 8 face up. All players can complete them. Claim on your own turn as soon as you meet the condition [L] (#33, #14).
 - Each card has two values: a higher one for the first player to complete it and a lower one for later players [L] (#14, #33, #11).
-- Whether every later player scores or only one more is [U]. Two reviews say all later players score less (#14, #33); one says at most two players can complete a card (#25).
+- Every later player scores the lower value, once per card [C] (rulebook page 7).
 - Mark completion with a cathedral piece (#95, #19).
 - Players sort the cards by trigger type (settlements, food farms, energy farms, towers, castles, ocean), and the cards are colour-coded that way (#32). Use the same grouping to decide which missions to re-check after a placement.
 
 Missions attested in the export:
-- Occupy 4 contiguous coastline spaces. One connected group of four on the coast spaces highlighted on the card. Any tile type. Castles do not count [C] (#236, #188).
+- Occupy 4 contiguous coastline spaces. One connected group of four on the coast spaces highlighted on the card. Any tile type. Castles do not count [C] (#236, #188). RulesPal words it as one uninterrupted shoreline group (community consensus), so it uses the same shore link as Longest Coastline.
 - Occupy contiguous spaces that link 4 castles. One connected group of your tiles touching four different castles. Who controls the castles is irrelevant [C] (#189, #125).
 - Occupy 4 spaces adjacent to 1 tower (#146).
-- Occupy contiguous spaces that link 4 towers. One of only two 12-point missions (#146).
+- Occupy contiguous spaces that link 4 towers. One of only two 12-point missions (#146). Both are 12/8 [C] (rulebook pages 6 and 7); fan lists that say 12/5 for the towers card are wrong.
 - Occupy three small settlements. 6 points for the first player (#11).
 - Some missions reward splitting farms into separate clusters (#146); details are [U].
 
 ### Private missions
-Drawn from the 4 cards left over. When they score is [U]. Default: game end, as on Scotland.
+Drawn from the 4 cards left over. They score the higher value at game end [C] (rulebook page 8).
 
 ### Missed triggers
 Forgotten tower bonuses and public missions are a known problem at the table (#239, #32). A digital version should resolve them automatically.
@@ -239,7 +242,7 @@ Highest total wins.
 Tie-break [L]:
 - Scotland: the tied player who controls Edinburgh Castle, then Stirling Castle (#11, #211).
 - Ireland: tied to Blarney and the Hill of Tara tower. The solo designer describes it as most tiles adjacent to the Hill of Tara tower (#11, #146, #211).
-- One review reads the rule as letting the holder of the second castle win even if that player is not among those tied (#33). Treat as [U]; #180 is empty.
+- The holder of the second site wins even if not among those tied for first [C] (rulebook pages 4 and 8). A tie at the Hill of Tara is a shared win.
 
 ## 11. Fan-made solo bot ("Rebirth Alone", #11)
 
@@ -309,7 +312,8 @@ Ireland
 30. Adjacent to both Score 3 towers: 6 in total. Adjacent to two of the three 13 towers: nothing yet (#190).
 31. A second, third or fourth tile next to the Draw Mission tower gives no further card (#167).
 32. A placed ×2 marker cannot be moved (#191).
-33. A second tile placed next to another Place a second tile tower does not grant a third placement that turn (#172, #146).
+33. A second tile placed next to another Place a second tile tower does not grant a third placement that turn (#172, #146), and that tower gives that player nothing later.
+33a. A ×2 marker does not double a mission completed by the tile that earned it. It does double one completed by the second tile that turn.
 34. "Link 4 castles" succeeds when the castles belong to other players (#125).
 35. Four coast tiles with gaps between them do not complete "4 contiguous coastline spaces" (#236).
 
@@ -317,19 +321,19 @@ Ireland
 
 | # | Question | Default | Flag |
 |---|---|---|---|
-| 1 | Settlement tile distribution by house value | Keep v1's values; check against the physical tiles | n/a |
-| 2 | Alone in a 4-space settlement | 25 (12 + 8 + 5) | `soloFourSpaceScore` |
-| 3 | Unplayable tile | Discard and continue | `unplayableTilePolicy` |
-| 4 | Is the hand tile public | Hidden from opponents | `openHands` |
-| 5 | Does zero satisfy a "most" mission | No, for every card | `zeroSatisfiesMost` |
-| 6 | Ireland: clan-board tile for a second placement | Random among those remaining | `secondTileChoice` |
-| 7 | Ireland: second tile lands next to another second-tile tower | No bonus now; that tower stays unactivated for the player | `secondTileTowerPolicy` |
-| 8 | Ireland: step order for towers, scoring, missions | Section 9 sequence | `irelandTimingOrder` |
-| 9 | Ireland: ×2 on a mission already scored | Not allowed | `x2OnScoredMission` |
-| 10 | Ireland: how many players can score one public mission | All; first gets the higher value | `publicMissionMaxScorers` |
-| 11 | Ireland: when private missions score | Game end | `privateMissionTiming` |
-| 12 | Ireland: tower bonus layout | Random, face up at setup | `towerLayout` |
-| 13 | Castle piece limit | None | `castlePieceLimit` |
-| 14 | Final tie-break when no tied player holds either named castle | Shared win | `finalTieBreak` |
-| 15 | Draw 3 tiles: fate of the two not chosen | Back into the supply, reshuffled | n/a |
-| 16 | Full mission card lists and values for both maps | Keep v1's data; mark for verification | n/a |
+| 1 | Settlement tile distribution by house value | Rulebook: 3 of each value | n/a |
+| 2 | Alone in a 4-space settlement | Rulebook: 25 (12 + 8 + 5) | `soloFourSpaceScore` |
+| 3 | Unplayable tile | Cannot happen; checked at setup | n/a |
+| 4 | Is the hand tile public | Rulebook: hidden from opponents | `openHands` |
+| 5 | Does zero satisfy a "most" mission | No, for every card (RulesPal lists this as a publisher ruling) | `zeroSatisfiesMost` |
+| 6 | Ireland: clan-board tile for a second placement | Rulebook: random among those remaining | `secondTileChoice` |
+| 7 | Ireland: second tile lands next to another second-tile tower | Decided: no bonus, and that tower is used up for the player (`spent`) | `secondTileTowerPolicy` |
+| 8 | Ireland: step order for towers, scoring, missions | Decided: missions, then towers (`missions-first`); no ×2 for the tile that earns the marker, but yes for a second tile | `irelandTimingOrder`, `x2SameTurn` |
+| 9 | Ireland: ×2 on a mission already scored | Rulebook: not allowed | `x2OnScoredMission` |
+| 10 | Ireland: how many players can score one public mission | Rulebook: all; first gets the higher value | `publicMissionMaxScorers` |
+| 11 | Ireland: when private missions score | Rulebook: game end (`immediate` pays when met) | `privateMissionTiming` |
+| 12 | Ireland: tower bonus layout | Rulebook: random, face up at setup (`fixed` skips the shuffle) | `towerLayout` |
+| 13 | Castle piece limit | None, the pieces are only markers | `castlePieceLimit` |
+| 14 | Final tie-break when no tied player holds either named castle | Rulebook: shared win. In Ireland the Hill of Tara decides first | `finalTieBreak` |
+| 15 | Draw 3 tiles: fate of the two not chosen | Rulebook: back into the supply, reshuffled | n/a |
+| 16 | Full mission card lists and values for both maps | Checked against the card pictures | n/a |

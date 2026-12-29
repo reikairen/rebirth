@@ -26,7 +26,7 @@ function actionFrom(msg) {
 
 function fallbackAction(view) {
   const option = view?.options?.[0];
-  if (!option) return { type: 'discard', handIndex: 0 };
+  if (!option) return { type: 'none' };
   return { type: option.type, spaceId: option.spaceId, handIndex: option.handIndex ?? 0, missionId: option.missionId };
 }
 

@@ -53,14 +53,29 @@ function scoresOf(state) {
   return state.scores.slice();
 }
 
-test('both reconstructed maps match the published counts', () => {
+test('both maps match the published counts, and every site can be reached', () => {
   assert.deepEqual(auditMap('scotland').spaces > 0, true);
   const scotland = auditMap('scotland');
   const ireland = auditMap('ireland');
-  assert.equal(scotland.spaces, 137);
-  assert.equal(ireland.spaces, 136);
-  assert.ok(scotland.placeable >= 102);
-  assert.ok(ireland.placeable >= 92);
+  assert.deepEqual(scotland, { spaces: 143, placeable: 114 });
+  assert.deepEqual(ireland, { spaces: 150, placeable: 124 });
+  for (const mapId of ['scotland', 'ireland']) {
+    for (const players of [2, 3, 4]) {
+      const map = getMap(mapId, players);
+      const open = (s) => ['food', 'energy', 'blank', 'settlement'].includes(s.kind);
+      const near = (s) => map.neighbors[s.id].map((id) => map.byId[id]);
+      for (const site of map.spaces.filter((s) => !open(s))) {
+        assert.ok(near(site).some(open), `${mapId} ${players}: ${site.name} ${site.id}`);
+      }
+      assert.ok(map.spaces.filter(open).every((s) => near(s).filter((n) => n.kind === 'castle').length <= 1));
+    }
+  }
+  const full = getMap('scotland', 4);
+  const beside = (s, name) => full.neighbors[s.id].some((id) => full.byId[id].name === name);
+  assert.ok(full.spaces.some((s) => s.kind === 'energy' && beside(s, 'Neidpath Castle') && beside(s, 'Edinburgh Cathedral')));
+  for (const item of scotlandCards()) {
+    if (item.kind === 'adjacent') assert.equal(full.byId[item.spaceId].name, item.title);
+  }
   const two = getMap('scotland', 2);
   assert.equal(two.spaces.filter((s) => s.kind === 'castle').length, 15);
   assert.equal(two.spaces.some((s) => s.cover), false);
@@ -68,6 +83,10 @@ test('both reconstructed maps match the published counts', () => {
   assert.equal(card.kind, 'adjacent');
   assert.equal(scotlandCards().length, 32);
   assert.equal(irelandCards().length, 12);
+  for (const id of ['link-towers', 'link-castles']) {
+    const link = irelandCards().find((item) => item.id === id);
+    assert.deepEqual([link.first, link.second], [12, 8]);
+  }
 });
 
 test('farms score the size of the cluster, including a join', () => {
@@ -306,7 +325,7 @@ test('scotland missions use most, ignore zero, and ignore a second cathedral vis
     '-1,0': { player: 1, kind: 'food', houses: 0 },
     '-1,1': { player: 1, kind: 'food', houses: 0 },
   };
-  const dumfries = { id: 'dumfries', title: 'Dumfries', kind: 'adjacent', site: 'Dumfries Cathedral', points: 5 };
+  const dumfries = { id: 'dumfries', title: 'Dumfries', kind: 'adjacent', spaceId: '0,0', points: 5 };
   const state = game(spaces, { tiles, hands: [[food()], [food()]], supply: [[food()], [food()]] }, {}, ['A', 'B'], 'scotland');
   assert.equal(missionMet(state, 0, dumfries), true);
   assert.equal(missionMet(state, 1, dumfries), true);
@@ -375,7 +394,14 @@ test('setup removes the published tiles and keeps equal placements', () => {
   const pile = [...scotland.hand[0], ...scotland.supply[0], ...scotland.reserve[0]];
   assert.equal(pile.filter((t) => t.kind === 'food').length, 9);
   assert.equal(pile.filter((t) => t.kind === 'energy').length, 9);
-  assert.equal(pile.filter((t) => t.kind === 'settlement' && t.houses === 4).length, 0);
+  const houses = (tiles) => tiles.filter((t) => t.kind === 'settlement').map((t) => t.houses).sort().join('');
+  assert.equal(houses(pile), '111223344');
+  for (const names of [['A', 'B'], ['A', 'B', 'C']]) {
+    const whole = createGame({ names, mapId: 'scotland', seed: 2, first: 0 });
+    const set = [...whole.hand[0], ...whole.supply[0], ...whole.reserve[0]];
+    assert.equal(set.length, 36);
+    assert.equal(houses(set), '111222333444');
+  }
 
   const ireland = createGame({ names: ['A', 'B', 'C', 'D'], mapId: 'ireland', seed: 3, first: 0 });
   assert.equal(ireland.reserve[0].length, 4);
@@ -384,7 +410,14 @@ test('setup removes the published tiles and keeps equal placements', () => {
   assert.equal(ireland.privateDeck.length, 4);
   assert.equal(Object.keys(ireland.towerBonus).length, 14);
   const own = viewOf(ireland, 0);
-  assert.equal(typeof own.reserve[0], 'number');
+  assert.equal(own.reserve[0].length, 4);
+  assert.equal(own.reserve[1], 4);
+  assert.equal(viewOf(ireland, null).reserve[0], 4);
+  const begun = apply(ireland, 0, chooseAction(own)).state;
+  assert.equal(viewOf(begun, 0).reserve[0], begun.reserve[0].length);
+  assert.equal(viewOf(begun, 1).reserve[1].length, 4);
+  const north = apply(scotland, 0, chooseAction(viewOf(scotland, 0))).state;
+  assert.equal(viewOf(north, 0).reserve[0].length, 2);
   assert.equal(typeof own.hands[1], 'number');
   assert.ok(Array.isArray(own.hands[0]));
 });
@@ -428,32 +461,43 @@ test('ireland towers, the doubling marker and link missions', () => {
     cell(1, 0, { kind: 'tower' }),
     cell(0, 1, { kind: 'tower' }),
     cell(0, 0, { kind: 'blank', offshore: true }),
+    cell(1, 1, { kind: 'blank' }),
     cell(4, 0, { kind: 'blank' }),
   ];
   let marked = game(doubles, {
     hands: [[food()], [food()]],
     supply: [[food()], [food()]],
     towers: { '1,0': 'double', '0,1': 'double' },
-    public: [{ id: 'easy', title: 'Easy', kind: 'offshore', n: 1, first: 8, second: 5 }],
+    public: [
+      { id: 'easy', title: 'Easy', kind: 'offshore', n: 1, first: 8, second: 5 },
+      { id: 'later', title: 'Later', kind: 'around-one', site: 'tower', n: 2, first: 8, second: 5 },
+    ],
   }, {}, ['A', 'B'], 'ireland');
   marked = place(marked, '0,0');
   assert.equal(marked.phase, 'mark');
-  assert.equal(marked.scores[0], 2);
-  const chosen = apply(marked, 0, { type: 'mark', missionId: 'easy' });
+  assert.equal(marked.scores[0], 2 + 8);
+  assert.equal(apply(marked, 0, { type: 'mark', missionId: 'easy' }).ok, false);
+  const chosen = apply(marked, 0, { type: 'mark', missionId: 'later' });
   assert.equal(chosen.ok, true, chosen.error);
-  assert.equal(chosen.state.scores[0], 18);
-  const stuck = apply(chosen.state, chosen.state.turn, { type: 'mark', missionId: 'easy' });
+  assert.equal(chosen.state.scores[0], 10);
+  let later = place(chosen.state, '4,0');
+  const stuck = apply(later, 0, { type: 'mark', missionId: 'later' });
   assert.equal(stuck.ok, false);
+  later = place(later, '1,1');
+  assert.equal(later.marker[0], 'later');
+  assert.equal(later.phase, 'play');
+  assert.equal(later.scores[0], 10 + 1 + 16);
 
   let chained = game([
     cell(1, 0, { kind: 'tower' }),
     cell(2, 1, { kind: 'tower' }),
     cell(0, 1, { kind: 'blank' }),
     cell(2, 0, { kind: 'blank' }),
+    cell(3, 1, { kind: 'blank' }),
     cell(5, 0, { kind: 'blank' }),
   ], {
     hands: [[food()], [food()]],
-    supply: [[food()], [food()]],
+    supply: [[food(), food()], [food(), food()]],
     reserve: [[{ kind: 'energy', houses: 0 }, { kind: 'food', houses: 0 }], []],
     towers: { '1,0': 'second', '2,1': 'second' },
   }, {}, ['A', 'B'], 'ireland');
@@ -462,7 +506,11 @@ test('ireland towers, the doubling marker and link missions', () => {
   chained = place(chained, '2,0');
   assert.equal(chained.phase, 'play');
   assert.equal(chained.turn, 1);
-  assert.equal(chained.towersUsed[0].includes('2,1'), false);
+  assert.equal(chained.towersUsed[0].includes('2,1'), true);
+  assert.equal(chained.reserve[0].length, 1);
+  chained = place(chained, '5,0');
+  chained = place(chained, '3,1');
+  assert.equal(chained.phase, 'play');
   assert.equal(chained.reserve[0].length, 1);
 
   const castles = [];
@@ -476,19 +524,22 @@ test('ireland towers, the doubling marker and link missions', () => {
   }, {}, ['A', 'B'], 'ireland');
   assert.equal(missionMet(linked, 0, { kind: 'link', site: 'castle', n: 4 }), true);
 
-  const coast = [0, 1, 2, 3, 4, 5, 6].map((q) => cell(q, 0, { kind: 'blank', coast: q % 2 === 0 }));
+  const shore = (q) => [`${q},-1`, `${q + 1},-1`];
+  const coast = [0, 1, 2, 3, 4, 5, 6].map((q) => cell(q, 0, { kind: 'blank', coast: q % 2 === 0, sea: q % 2 ? [] : shore(q) }));
   const gapped = game(coast, {
     tiles: { '0,0': { player: 0, kind: 'food', houses: 0 }, '2,0': { player: 0, kind: 'food', houses: 0 }, '4,0': { player: 0, kind: 'food', houses: 0 }, '6,0': { player: 0, kind: 'food', houses: 0 } },
     hands: [[food()], [food()]],
     supply: [[food()], [food()]],
   }, {}, ['A', 'B'], 'ireland');
   assert.equal(missionMet(gapped, 0, { kind: 'coast-run', n: 4 }), false);
-  const run = game(coast.map((s) => ({ ...s, coast: true })), {
+  const run = game(coast.map((s) => ({ ...s, coast: true, sea: shore(s.q) })), {
     tiles: { '0,0': { player: 0, kind: 'food', houses: 0 }, '1,0': { player: 0, kind: 'food', houses: 0 }, '2,0': { player: 0, kind: 'food', houses: 0 }, '3,0': { player: 0, kind: 'food', houses: 0 } },
     hands: [[food()], [food()]],
     supply: [[food()], [food()]],
   }, {}, ['A', 'B'], 'ireland');
   assert.equal(missionMet(run, 0, { kind: 'coast-run', n: 4 }), true);
+  const split = { ...run, map: { ...run.map, byId: { ...run.map.byId, '2,0': { ...run.map.byId['2,0'], sea: ['2,1'] } } } };
+  assert.equal(missionMet(split, 0, { kind: 'coast-run', n: 4 }), false);
 });
 
 test('a food farm may use an energy space only when nothing else is open', () => {
@@ -505,9 +556,7 @@ test('a food farm may use an energy space only when nothing else is open', () =>
     supply: [[food()], [food()]],
   });
   assert.match(apply(stuck, 0, { type: 'place', spaceId: '0,0' }).error, /cannot/);
-  const discarded = apply(stuck, 0, { type: 'discard' });
-  assert.equal(discarded.ok, true, discarded.error);
-  assert.equal(discarded.state.hand[0].length, 1);
+  assert.equal(apply(stuck, 0, { type: 'discard' }).ok, false);
 });
 
 test('draw 3 returns the tiles that were not played', () => {
@@ -585,8 +634,112 @@ test('a food tile on an empty board scores 1', () => {
   assert.equal(state.scores[0], 1);
 });
 
-test('two computer players finish a game on each map', { timeout: 120_000 }, () => {
+test('a marker doubles a mission the second tile completes, but never one the first tile completed', () => {
+  const spaces = [
+    cell(1, 0, { kind: 'tower' }),
+    cell(0, 1, { kind: 'tower' }),
+    cell(1, -1, { kind: 'tower' }),
+    cell(0, 0, { kind: 'blank' }),
+    cell(5, 0, { kind: 'blank', offshore: true }),
+    cell(8, 0, { kind: 'blank' }),
+  ];
+  const start = (rules, map = spaces) => {
+    const state = game(map, {
+      hands: [[food()], [food()]],
+      supply: [[food()], [food()]],
+      reserve: [[food()], []],
+      towers: { '1,0': 'double', '0,1': 'double', '1,-1': 'second' },
+      public: [
+        { id: 'shore', title: 'Shore', kind: 'offshore', n: 1, first: 8, second: 5 },
+        { id: 'far', title: 'Far', kind: 'offshore', n: 9, first: 8, second: 5 },
+      ],
+    }, rules, ['A', 'B'], 'ireland');
+    return place(state, '0,0');
+  };
+  const run = (rules) => {
+    let state = start(rules);
+    state = apply(state, 0, { type: 'mark', missionId: 'shore' }).state;
+    assert.equal(state.phase, 'bonus');
+    return place(state, '5,0').scores[0];
+  };
+  assert.equal(run({}), 1 + 2 + 16);
+  const done = start({}, spaces.map((s) => (s.id === '0,0' ? { ...s, offshore: true } : s)));
+  assert.equal(done.scores[0], 2 + 8);
+  assert.equal(apply(done, 0, { type: 'mark', missionId: 'shore' }).ok, false);
+  assert.equal(run({ x2SameTurn: true, irelandTimingOrder: 'towers-first' }), 1 + 2 + 16);
+});
+
+test('the longest coastline follows the shore and does not cut across land', () => {
+  const card = scotlandCards().find((item) => item.id === 'coast');
+  for (const names of [['A', 'B', 'C'], ['A', 'B']]) {
+    const start = createGame({ names, mapId: 'scotland', seed: 1, first: 0 });
+    const own = (seat, ids) => Object.fromEntries(ids.map((id) => [id, { player: seat, kind: 'food', houses: 0 }]));
+    const met = (mine, theirs) => {
+      const state = { ...start, tiles: { ...own(0, mine), ...own(1, theirs) } };
+      return [missionMet(state, 0, card), missionMet(state, 1, card)];
+    };
+    const rival = ['-4,10', '-3,10'];
+    // Three spaces round the bay beside Edinburgh follow one shore.
+    assert.deepEqual(met(['2,12', '3,12', '4,12'], rival), [true, false]);
+    if (names.length === 2) continue;
+    // North and south of the neck beside Kilberry: neighbours, but on different shores.
+    assert.ok(start.map.neighbors['-4,12'].includes('-4,13'));
+    assert.deepEqual(met(['-4,12', '-4,13'], rival), [false, true]);
+    assert.deepEqual(met(['-5,12', '-4,12', '-4,13'], rival), [true, true]);
+  }
+});
+
+test('hints do not reveal the card a move would draw', () => {
+  const hints = (card) => viewOf(game([
+    cell(0, 0, { kind: 'cathedral', name: 'Perth Cathedral' }),
+    cell(1, 0, { kind: 'blank' }),
+    cell(4, 0, { kind: 'blank' }),
+  ], { hands: [[food()], [food()]], supply: [[food()], [food()]], deck: [card] }), 0).options.map((o) => o.hint);
+  const bonus = hints({ id: 'bonus-1', kind: 'bonus', points: 3 });
+  assert.deepEqual(hints({ id: 'ports', kind: 'most-ports', points: 5 }), bonus);
+  assert.deepEqual(hints({ id: 'most-cathedrals', kind: 'most-cathedrals', points: 5 }), bonus);
+  assert.ok(bonus[0] > bonus[1]);
+});
+
+test('every tile that can be dealt has a space', () => {
   for (const mapId of ['scotland', 'ireland']) {
+    for (const names of [['A', 'B'], ['A', 'B', 'C'], ['A', 'B', 'C', 'D']]) {
+      const state = createGame({ names, mapId, seed: 3, first: 0 });
+      const tiles = names.flatMap((_, seat) => [...state.hand[seat], ...state.supply[seat], ...state.reserve[seat]]);
+      const homes = (list) => list.filter((item) => item.kind === 'settlement').length;
+      const spaces = state.map.spaces.filter((s) => ['food', 'energy', 'blank', 'settlement'].includes(s.kind));
+      assert.ok(homes(tiles) <= homes(spaces), `${mapId} ${names.length} settlements`);
+      assert.ok(tiles.length - homes(tiles) <= spaces.length - homes(spaces), `${mapId} ${names.length} farms`);
+    }
+  }
+  assert.throws(() => createGame({ names: ['A', 'B'], map: { id: 'small', spaces: [cell(0, 0)] }, seed: 1 }), /too few spaces/);
+});
+
+test('the remaining rule settings change the game', () => {
+  const alone = (rules) => {
+    const spaces = [0, 1, 2, 3].map((q) => cell(q, 0, { kind: 'settlement', settlement: 'S', settlementSize: 4 }));
+    const tiles = Object.fromEntries([0, 1, 2].map((q) => [`${q},0`, { player: 0, kind: 'settlement', houses: 1 }]));
+    return place(game(spaces, { tiles, hands: [[house(1)], []] }, rules), '3,0').scores[0];
+  };
+  assert.equal(alone({}), 25);
+  assert.equal(alone({ soloFourSpaceScore: 12 }), 12);
+
+  const towers = (seed) => Object.values(createGame({ names: ['A', 'B'], mapId: 'ireland', seed, rules: { towerLayout: 'fixed' } }).towerBonus);
+  assert.deepEqual(towers(1), towers(2));
+
+  const met = { id: 'shore', title: 'Shore', kind: 'offshore', n: 1, first: 8, second: 5 };
+  const secret = (rules) => {
+    const state = place(game([cell(0, 0, { kind: 'blank', offshore: true }), cell(2, 0)], {
+      hands: [[food()], [food()]], missions: [[met], []],
+    }, rules, ['A', 'B'], 'ireland'), '0,0');
+    return [state.scores[0], place(state, '2,0').scores[0]];
+  };
+  assert.deepEqual(secret({}), [2, 10]);
+  assert.deepEqual(secret({ privateMissionTiming: 'immediate' }), [10, 10]);
+});
+
+for (const mapId of ['scotland', 'ireland']) {
+  test(`two computer players finish a game on ${mapId}`, { timeout: 120_000 }, () => {
     let state = createGame({ names: ['MacLeod (computer)', 'MacDonald (computer)'], mapId, seed: 11, first: 0 });
     for (let guard = 0; guard < 800 && state.phase !== 'over'; guard += 1) {
       const view = viewOf(state, state.turn);
@@ -598,5 +751,5 @@ test('two computer players finish a game on each map', { timeout: 120_000 }, () 
     assert.equal(state.phase, 'over');
     assert.ok(state.winners.length >= 1);
     assert.ok(state.scores.every((score) => Number.isFinite(score)));
-  }
-});
+  });
+}

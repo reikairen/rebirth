@@ -2,7 +2,7 @@
 
 export function chooseAction(view) {
   const options = view?.options ?? [];
-  if (!options.length) return { type: 'discard', handIndex: 0 };
+  if (!options.length) throw new Error('There is no legal move.');
   let best = options[0];
   for (const option of options) if (option.hint > best.hint) best = option;
   return {

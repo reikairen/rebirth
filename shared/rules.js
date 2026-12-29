@@ -34,6 +34,7 @@ export function createGame(spec) {
     phase: 'play',
     drawThree: false,
     wantBonus: false,
+    privateScored: [],
     afterMark: '',
     log: [],
     breakdown: null,
@@ -74,16 +75,30 @@ function deal(state) {
     state.hand[seat] = [tiles.pop()];
     state.supply[seat] = tiles;
   }
+  assertTilesFit(state);
   if (ireland) {
     const cards = shuffle(state.rng, irelandCards());
     state.public = cards.slice(0, 8).map((card) => ({ card, claims: [] }));
     state.privateDeck = cards.slice(8);
-    const bonuses = shuffle(state.rng, towerTiles());
+    const bonuses = state.rules.towerLayout === 'fixed' ? towerTiles() : shuffle(state.rng, towerTiles());
     state.map.spaces.filter((s) => s.kind === 'tower').forEach((tower, index) => {
       state.towerBonus[tower.id] = bonuses[index];
     });
   } else {
     state.deck = shuffle(state.rng, scotlandCards());
+  }
+}
+
+/**
+ * Every tile that could be played has a space, so no turn can start with an unplaceable tile.
+ * Settlements and farms never compete for a space, and a farm may use the other farm kind when its own are full.
+ */
+function assertTilesFit(state) {
+  const tiles = state.names.flatMap((_, seat) => [...state.hand[seat], ...state.supply[seat], ...state.reserve[seat]]);
+  const spaces = state.map.spaces.filter((s) => placeable(s.kind));
+  const homes = (list) => list.filter((item) => item.kind === 'settlement').length;
+  if (homes(tiles) > homes(spaces) || tiles.length - homes(tiles) > spaces.length - homes(spaces)) {
+    throw new Error(`${state.mapId} has too few spaces for the tiles of ${state.names.length} players.`);
   }
 }
 
@@ -120,7 +135,6 @@ export function apply(state, seat, action) {
 function mutate(state, seat, action) {
   if (state.phase === 'over') return 'The game is over.';
   if (seat !== state.turn) return 'It is not your turn.';
-  if (action.type === 'discard') return discard(state, seat);
   if (action.type === 'mark') return mark(state, seat, action);
   if (action.type === 'pick') return pick(state, seat, action);
   if (action.type === 'place') return place(state, seat, action);
@@ -135,17 +149,22 @@ function place(state, seat, action) {
   const space = state.map.byId[action.spaceId];
   if (!space || !legalSpaces(state, tile).some((s) => s.id === space.id)) return 'That tile cannot go on that space.';
   const fromBonus = state.phase === 'bonus';
-  const leftovers = hand.filter((_, index) => index !== (action.handIndex ?? 0));
-  if (leftovers.length) {
-    state.supply[seat].push(...leftovers);
-    shuffle(state.rng, state.supply[seat]);
-  }
-  state.hand[seat] = [];
+  returnOthers(state, seat, action.handIndex ?? 0);
   state.tiles[space.id] = { player: seat, kind: tile.kind, houses: tile.houses || 0 };
   say(state, seat, `${state.names[seat]} places ${tileName(tile)} on ${spaceName(space)}.`);
   if (state.mapId === 'ireland') resolveIreland(state, seat, space, fromBonus);
   else finishScotland(state, seat, space);
   return '';
+}
+
+/** Empties the hand. The tiles that were not chosen, after a draw of 3, go back into the supply. */
+function returnOthers(state, seat, chosen) {
+  const leftovers = state.hand[seat].filter((_, index) => index !== chosen);
+  if (leftovers.length) {
+    state.supply[seat].push(...leftovers);
+    shuffle(state.rng, state.supply[seat]);
+  }
+  state.hand[seat] = [];
 }
 
 function finishScotland(state, seat, space) {
@@ -164,9 +183,12 @@ function resolveIreland(state, seat, space, fromBonus) {
   const taken = updateCastles(state, seat, space.id);
   if (gained) say(state, seat, `${state.names[seat]} scores ${gained}.`);
   if (taken) say(state, seat, `${state.names[seat]} takes ${taken} ${taken === 1 ? 'castle' : 'castles'}.`);
-  const missionsFirst = state.rules.irelandTimingOrder === 'missions-first' || state.rules.x2SameTurn === false;
+  // Missions come before towers, so a new marker never doubles a mission this tile completed.
+  // A second tile is a later placement, so it can complete the marked mission for double.
+  const missionsFirst = state.rules.irelandTimingOrder === 'missions-first' || !state.rules.x2SameTurn;
   if (missionsFirst) scorePublic(state, seat);
   resolveTowers(state, seat, space.id, fromBonus);
+  if (state.rules.privateMissionTiming === 'immediate') scorePrivate(state, seat);
   if (state.wantMark) {
     state.wantMark = false;
     state.phase = 'mark';
@@ -209,18 +231,6 @@ function pick(state, seat, action) {
   return '';
 }
 
-function discard(state, seat) {
-  if (state.phase === 'mark' || state.phase === 'pick') return 'Finish the current choice first.';
-  if (state.hand[seat].some((tile) => legalSpaces(state, tile).length)) return 'A tile in your hand can still be placed.';
-  if (!state.hand[seat].length) return 'There is no tile to discard.';
-  say(state, seat, `${state.names[seat]} has nowhere to place and discards.`);
-  state.hand[seat] = [];
-  state.phase = 'play';
-  draw(state, seat);
-  advance(state);
-  return '';
-}
-
 function scoreTile(state, seat, space) {
   const tile = state.tiles[space.id];
   let personal = 0;
@@ -235,7 +245,7 @@ function scoreTile(state, seat, space) {
         const placed = state.tiles[id];
         influence[placed.player] += placed.houses;
       }
-      for (const [who, points] of rankSettlement(influence, seat, group.size)) {
+      for (const [who, points] of rankSettlement(influence, seat, group.size, state.rules.soloFourSpaceScore)) {
         state.scores[who] += points;
         if (who === seat) awarded += points;
       }
@@ -246,7 +256,7 @@ function scoreTile(state, seat, space) {
   return personal + awarded;
 }
 
-export function rankSettlement(influence, completer, size) {
+export function rankSettlement(influence, completer, size, soloFour = DEFAULTS.soloFourSpaceScore) {
   const prizes = PRIZES[size] ? [...PRIZES[size]] : [];
   const contenders = influence
     .map((inf, seat) => ({ seat, inf }))
@@ -266,6 +276,7 @@ export function rankSettlement(influence, completer, size) {
     const extra = prizes.slice(contenders.length).reduce((sum, points) => sum + points, 0);
     awards.set(contenders[0].seat, awards.get(contenders[0].seat) + extra);
   }
+  if (size === 4 && contenders.length === 1) awards.set(contenders[0].seat, soloFour);
   return awards;
 }
 
@@ -334,7 +345,8 @@ function resolveTowers(state, seat, spaceId, fromBonus) {
     const bonus = state.towerBonus[tower.id];
     if (bonus === 'second') {
       if (fromBonus || granted) {
-        if (fromBonus && state.rules.secondTileTowerPolicy === 'spent') state.towersUsed[seat].push(tower.id);
+        // The first time beside this tower has now passed, so its ability is gone, not saved.
+        if (state.rules.secondTileTowerPolicy === 'spent') state.towersUsed[seat].push(tower.id);
         continue;
       }
       state.towersUsed[seat].push(tower.id);
@@ -390,6 +402,18 @@ function scorePublic(state, seat) {
     row.claims.push({ seat, points, first });
     state.scores[seat] += points;
     say(state, seat, `${state.names[seat]} scores ${points} for ${row.card.title}.`);
+  }
+}
+
+/** Only for the house rule that pays private missions as soon as they are met. */
+function scorePrivate(state, seat) {
+  for (const card of state.missions[seat]) {
+    if (state.privateScored.includes(card.id)) continue;
+    const points = missionPoints(state, seat, card);
+    if (!points) continue;
+    state.privateScored.push(card.id);
+    state.scores[seat] += points;
+    say(state, seat, `${state.names[seat]} scores ${points} for a private mission, ${card.title}.`);
   }
 }
 
@@ -489,11 +513,11 @@ function seatsAt(values, target) {
 
 export function missionMet(state, seat, card) {
   if (card.kind === 'bonus') return true;
-  if (card.kind === 'adjacent') return most(state, seat, (who) => adjacentToName(state, who, card.site));
+  if (card.kind === 'adjacent') return most(state, seat, (who) => adjacentTo(state, who, card.spaceId));
   if (card.kind === 'most-cathedrals') return most(state, seat, (who) => cathedralsVisited(state, who));
   if (card.kind === 'most-castles') return most(state, seat, (who) => castlesHeld(state, who));
   if (card.kind === 'most-ports') return most(state, seat, (who) => countSpaces(state, who, (s) => s.port));
-  if (card.kind === 'longest-coast') return most(state, seat, (who) => longestRun(state, who, (s) => s.coast));
+  if (card.kind === 'longest-coast') return most(state, seat, (who) => longestRun(state, who, (s) => s.coast, sharesShore));
   if (card.kind === 'border') return most(state, seat, (who) => countSpaces(state, who, (s) => s.border));
   if (card.kind === 'small-own') return most(state, seat, (who) => settlementCount(state, who, 1, true));
   if (card.kind === 'medium-own') return most(state, seat, (who) => settlementCount(state, who, 2, true));
@@ -502,7 +526,7 @@ export function missionMet(state, seat, card) {
   if (card.kind === 'largest') return most(state, seat, (who) => maxCluster(state, who, card.farm));
   if (card.kind === 'most-clusters') return most(state, seat, (who) => clusters(state, who, card.farm).filter((size) => size >= 3).length);
   if (card.kind === 'count-settlements') return settlementCount(state, seat, card.size, card.own) >= card.n;
-  if (card.kind === 'coast-run') return longestRun(state, seat, (s) => s.coast) >= card.n;
+  if (card.kind === 'coast-run') return longestRun(state, seat, (s) => s.coast, sharesShore) >= card.n;
   if (card.kind === 'offshore') return countSpaces(state, seat, (s) => s.offshore) >= card.n;
   if (card.kind === 'around-one') return bestAround(state, seat, card.site) >= card.n;
   if (card.kind === 'link') return bestLink(state, seat, card.site) >= card.n;
@@ -522,10 +546,8 @@ function most(state, seat, valueOf) {
   return state.names.every((_, other) => other === seat || mine >= valueOf(other));
 }
 
-function adjacentToName(state, seat, name) {
-  const site = state.map.spaces.find((s) => s.name === name);
-  if (!site) return 0;
-  return (state.map.neighbors[site.id] ?? []).filter((id) => state.tiles[id]?.player === seat).length;
+function adjacentTo(state, seat, spaceId) {
+  return (state.map.neighbors[spaceId] ?? []).filter((id) => state.tiles[id]?.player === seat).length;
 }
 
 function cathedralsVisited(state, seat) {
@@ -569,7 +591,12 @@ function clusterSize(state, spaceId, seat, kind) {
   return flood(state, spaceId, new Set(), (tile) => tile.player === seat && tile.kind === kind);
 }
 
-function longestRun(state, seat, pred) {
+/** Two neighbouring coast spaces follow the same shore when one sea position touches both of them. */
+function sharesShore(a, b) {
+  return a.sea.some((id) => b.sea.includes(id));
+}
+
+function longestRun(state, seat, pred, linked = () => true) {
   const ids = state.map.spaces.filter((s) => pred(s) && state.tiles[s.id]?.player === seat).map((s) => s.id);
   const set = new Set(ids);
   const seen = new Set();
@@ -583,7 +610,7 @@ function longestRun(state, seat, pred) {
       const cur = queue.pop();
       size += 1;
       for (const nb of state.map.neighbors[cur] ?? []) {
-        if (!set.has(nb) || seen.has(nb)) continue;
+        if (!set.has(nb) || seen.has(nb) || !linked(state.map.byId[cur], state.map.byId[nb])) continue;
         seen.add(nb);
         queue.push(nb);
       }
@@ -666,10 +693,10 @@ function optionsFor(state, seat) {
   state.hand[seat].forEach((tile, handIndex) => {
     for (const space of legalSpaces(state, tile)) options.push({ type: 'place', spaceId: space.id, handIndex, hint: 0 });
   });
-  if (!options.length && state.hand[seat].length) options.push({ type: 'discard', handIndex: 0, hint: 0 });
   return options;
 }
 
+/** Hints use only what the seat can see. A card drawn by the move counts as a card, never by its face. */
 function withHints(state, seat, options) {
   return options.map((option) => {
     if (option.type !== 'place') return option;
@@ -679,13 +706,13 @@ function withHints(state, seat, options) {
     let hint = after.scores[seat] - state.scores[seat];
     hint += 5 * (castlesHeld(after, seat) - castlesHeld(state, seat));
     hint += 2 * (after.missions[seat].length - state.missions[seat].length);
-    hint += missionOutlook(after, seat) - missionOutlook(state, seat);
+    hint += missionOutlook(after, seat, state.missions[seat]) - missionOutlook(state, seat, state.missions[seat]);
     return { ...option, hint };
   });
 }
 
-function missionOutlook(state, seat) {
-  return state.missions[seat].reduce((sum, card) => sum + missionPoints(state, seat, card), 0);
+function missionOutlook(state, seat, cards) {
+  return cards.reduce((sum, card) => sum + missionPoints(state, seat, card), 0);
 }
 
 export function viewOf(state, seat) {
@@ -729,12 +756,22 @@ export function viewOf(state, seat) {
     hands: state.hand.map((tiles, owner) => (reveal || state.rules.openHands || owner === you ? tiles : tiles.length)),
     missions: state.missions.map((cards, owner) => (reveal || owner === you ? cards : cards.length)),
     supply: state.supply.map((tiles) => tiles.length),
-    reserve: state.reserve.map((tiles, owner) => (state.mapId === 'scotland' && owner === you ? tiles : tiles.length)),
+    reserve: state.reserve.map((tiles, owner) => (owner === you && maySeeReserve(state, you) ? sorted(tiles) : tiles.length)),
     deck: state.deck.length,
     privateDeck: state.privateDeck.length,
     options,
     log: state.log.slice(-40),
   };
+}
+
+/** Scotland: the owner may look at any time. Ireland: only during setup, so until their first tile is down. */
+function maySeeReserve(state, seat) {
+  return state.mapId !== 'ireland' || !Object.values(state.tiles).some((tile) => tile.player === seat);
+}
+
+/** Sorted, so the list shows which tiles were set aside but not which comes next. */
+function sorted(tiles) {
+  return [...tiles].sort((a, b) => a.kind.localeCompare(b.kind) || a.houses - b.houses);
 }
 
 function secured(state, castleId) {
