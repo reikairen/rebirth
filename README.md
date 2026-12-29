@@ -31,4 +31,4 @@ You see your own hand and your own missions. Everyone else's stay hidden until t
 
 `render.yaml` is one free Node service in Frankfurt with a health check at `/healthz`. Add the repository in Render as a Blueprint. The `game-zone` environment group supplies `GAME_ZONE_URL` and `GAME_ZONE_KEY`. Without both, nothing is sent and the Zone switch stays hidden.
 
-In Zone the game id is `rebirth` and the join path is `/?t={code}`. The service name in the blueprint is `rebirth`. Render may give it a different public address than `https://rebirth.onrender.com`. Until that address exists, the Zone link is only a placeholder.
+In Zone the game id is `rebirth` and the join path is `/?t={code}`. The live service is https://rebirth-zwh1.onrender.com.
